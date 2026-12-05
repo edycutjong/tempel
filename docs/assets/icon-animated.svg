@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Tempel — A photocopy no phone has seen gets the violet stamp; its seller's agent answers — the seller runs no server.">
+<!-- STORYBOARD (dur 6s — must equal this file's single master dur)
+  0-10%   steady state: plate + the unverified sheet + a dashed grey "stamp here" slot (state token: before). Poster = the mark's silhouette.
+  10-30%  trigger:      the copier scan line crosses the sheet; toner grain lands — it is now a photocopy        data-story="beat-2"
+  30-50%  mechanism:    A photocopy no phone has seen gets the violet stamp; its seller's agent answers — the seller runs no server.   data-story="beat-3"
+                        (viewfinder corners close on the QR finder at 30-34%; the violet cap basah presses at 44%, 180 ms overshoot)
+  50-88%  resolution:   the stamp STAYS (residue); wet-ink breath around it; viewfinder lifts at 54%           data-story="beat-4"
+  88-100% breathe + seam fade: stamp and grain fade out by 97%, the grey slot returns — frame 0 again
+-->
+  <style>
+    .press { transform-box: fill-box; transform-origin: center; animation: ipress 6s infinite; }
+    @keyframes ipress { 0%, 43.9% { opacity: 0; transform: scale(1.38) rotate(-5deg); } 45.5% { opacity: 1; transform: scale(.95) rotate(1deg); }
+      47% { opacity: 1; transform: scale(1) rotate(0deg); } 94% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; transform: scale(1); } }
+    .finder { transform-box: fill-box; transform-origin: center; animation: ifind 6s infinite; }
+    @keyframes ifind { 0%, 29.9% { opacity: 0; transform: scale(1.7); } 34% { opacity: 1; transform: scale(1); } 52% { opacity: 1; transform: scale(1); } 55%, 100% { opacity: 0; transform: scale(1); } }
+    .breath { animation: ibreath 6s infinite; }
+    @keyframes ibreath { 0%, 47% { opacity: 0; } 60% { opacity: .5; } 74% { opacity: .12; } 84% { opacity: .38; } 94%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } [data-story].press { opacity: 1 !important; } .ghost { display: none; } }
+  </style>
+  <defs>
+    <filter id="iaink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+    <filter id="iawet" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <clipPath id="iaplate"><rect width="512" height="512" rx="112"/></clipPath>
+    <pattern id="iagrain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2.5" r=".9" fill="#5D5E58"/><circle cx="6.5" cy="6.8" r=".7" fill="#1C1C1A"/></pattern>
+    <linearGradient id="iascan" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".75" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".86" stop-color="#5D5E58" stop-opacity=".9"/><stop offset=".9" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" style="fill:var(--bg, #ECEDE8)"/>
+  <g transform="translate(232 262) rotate(-8)">
+      <rect x="-125" y="-177" width="250" height="354" rx="6" style="fill:var(--paper, #FBFBF8);stroke:var(--ink, #1C1C1A)" stroke-width="22" stroke-linejoin="round"/>
+      <g style="fill:var(--ink, #1C1C1A)">
+        <rect x="-98" y="-150" width="104" height="22" rx="3"/><rect x="-98" y="-116" width="78" height="14" rx="3"/>
+        <rect x="-98" y="-90" width="96" height="14" rx="3"/>
+        <path d="M34 -152h70v70h-70z M46 -140v46h46v-46z M57 -129h24v24h-24z" fill-rule="evenodd"/>
+        <rect x="-98" y="-56" width="200" height="6" rx="3" style="fill:#C8C9C2"/><rect x="-98" y="-34" width="200" height="6" rx="3" style="fill:#C8C9C2"/>
+        <rect x="-98" y="-12" width="200" height="6" rx="3" style="fill:#C8C9C2"/>
+      </g>
+    </g>
+  <circle class="ghost" cx="318" cy="350" r="96" fill="none" style="stroke:var(--before, #76776F)" stroke-width="8" stroke-dasharray="16 12">
+    <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.4;0.44;0.94;0.98;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <g clip-path="url(#iaplate)">
+    <g transform="translate(232 262) rotate(-8)" data-story="beat-2" opacity="0">
+      <animate attributeName="opacity" values="0;0;.85;.85;0;0" keyTimes="0;0.14;0.3;0.92;0.97;1" dur="6s" repeatCount="indefinite"/>
+      <rect x="-114" y="-166" width="228" height="332" fill="url(#iagrain)"/>
+    </g>
+    <g transform="translate(232 262) rotate(-8)" data-story="beat-2" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1;0.11;0.29;0.3;1" dur="6s" repeatCount="indefinite"/>
+      <rect x="-210" y="-200" width="90" height="400" fill="url(#iascan)">
+        <animate attributeName="x" values="-210;-210;150;150" keyTimes="0;0.1;0.3;1" dur="6s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+  </g>
+  <g transform="translate(232 262) rotate(-8)">
+    <g class="finder" data-story="beat-3" opacity="0" style="fill:none;stroke:var(--ink, #1C1C1A)" stroke-width="9" stroke-linecap="round">
+      <path d="M22 -140v-24h24 M92 -164h24v24 M116 -94v24h-24 M46 -70h-24v-24"/>
+    </g>
+  </g>
+  <g transform="translate(318 350)">
+    <circle class="breath" data-story="beat-4" opacity="0" r="104" fill="none" style="stroke:var(--accent, #5530A6)" stroke-width="40" filter="url(#iawet)"/>
+  </g>
+  <g class="press" data-story="beat-3" opacity="0"><g transform="translate(318 350) rotate(-14)">
+      <g filter="url(#iaink)" style="fill:none;stroke:var(--accent, #5530A6);mix-blend-mode:multiply">
+        <circle r="104" stroke-width="30"/>
+        <circle r="70" stroke-width="10"/>
+        <circle r="88" stroke-width="11" stroke-dasharray="4.5 6.5"/>
+        <g stroke="none" style="fill:var(--accent, #5530A6)"><rect x="-44" y="-27" width="88" height="20" rx="4"/><rect x="-52" y="5" width="104" height="20" rx="4"/></g>
+      </g>
+    </g></g>
+</svg>

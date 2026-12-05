@@ -2,6 +2,8 @@
   <h1>Tempel 🧾</h1>
   <p><em>An agent you can photocopy — a signed paper card that lets a stall with no website, no domain and no server join the open agentic web.</em></p>
 
+  <img src="docs/assets/readme-hero-animated.svg" alt="Tempel — A photocopy no phone has seen gets the violet stamp; its seller's agent answers — the seller runs no server." width="100%">
+
   <br/>
 
   [![Live Demo](https://img.shields.io/badge/🚀_Live-Demo-06b6d4?style=for-the-badge)](https://tempel.edycu.dev)
@@ -21,6 +23,10 @@
 ---
 
 ## 📸 See it in Action
+
+![Verify the card: a photocopied demo card, five checks in code with this card's real kid and digest, and the three verdict stamps — genuine, unknown issuer, revoked](docs/assets/devpost-gallery.png)
+
+The social card is itself a working card: the photocopy's kunci QR in [`docs/assets/og-image.png`](docs/assets/og-image.png) decodes from the image (jsQR, at 1200 and 2400 px wide), and opening the decoded URL on tempel.edycu.dev showed **SESUAI ASLINYA** (desktop Chromium, not a phone camera; [`evidence/social-card-qr.json`](evidence/social-card-qr.json)).
 
 Screenshots from the end-to-end runs are in [`evidence/p1b/`](evidence/p1b) (for example `judge-tour.png`, `consent-card.png`, `order-review.png`). Run the zero-key tour yourself: open **https://tempel.edycu.dev/judge**, tap the three sample sheets (genuine, look-alike from an unknown issuer, revoked) and watch each one get a verdict stamp. That tour only verifies cards; it sends no chat.
 

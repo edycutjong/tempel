@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Tempel — a paper card with a violet verification stamp pressed on its typed fields">
+  <title>Tempel</title>
+  <defs><filter id="iink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>
+  <rect width="512" height="512" rx="112" style="fill:var(--bg, #ECEDE8)"/>
+  <g transform="translate(232 262) rotate(-8)">
+      <rect x="-125" y="-177" width="250" height="354" rx="6" style="fill:var(--paper, #FBFBF8);stroke:var(--ink, #1C1C1A)" stroke-width="22" stroke-linejoin="round"/>
+      <g style="fill:var(--ink, #1C1C1A)">
+        <rect x="-98" y="-150" width="104" height="22" rx="3"/><rect x="-98" y="-116" width="78" height="14" rx="3"/>
+        <rect x="-98" y="-90" width="96" height="14" rx="3"/>
+        <path d="M34 -152h70v70h-70z M46 -140v46h46v-46z M57 -129h24v24h-24z" fill-rule="evenodd"/>
+        <rect x="-98" y="-56" width="200" height="6" rx="3" style="fill:#C8C9C2"/><rect x="-98" y="-34" width="200" height="6" rx="3" style="fill:#C8C9C2"/>
+        <rect x="-98" y="-12" width="200" height="6" rx="3" style="fill:#C8C9C2"/>
+      </g>
+    </g>
+  <g transform="translate(318 350) rotate(-14)">
+      <g filter="url(#iink)" style="fill:none;stroke:var(--accent, #5530A6);mix-blend-mode:multiply">
+        <circle r="104" stroke-width="30"/>
+        <circle r="70" stroke-width="10"/>
+        <circle r="88" stroke-width="11" stroke-dasharray="4.5 6.5"/>
+        <g stroke="none" style="fill:var(--accent, #5530A6)"><rect x="-44" y="-27" width="88" height="20" rx="4"/><rect x="-52" y="5" width="104" height="20" rx="4"/></g>
+      </g>
+    </g>
+</svg>
