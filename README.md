@@ -90,7 +90,7 @@ flowchart LR
 | Agentic site | `pasar` (front agent) + `kasir` (internal agent) as one HOCON network, built with the sponsor's `build_network.mjs` | `site/pasar.hocon`, `site/pasar.network.json`, `site/agent-manifest.json` |
 | Runtime wiring | link slots bound to scanned cards, consent per stall, Service Worker pin | `site/js/runtime-wiring.js`, `site/sw.js` |
 | Default router | publisher-funded, capped, allow-listed `/api/llm` so a buyer needs no key; BYOK also works | `api/llm/`, `api/_caps.js` |
-| Revocation | signed list per issuer, replay and stale-list rejection | `api/trust/revocations`, `packages/paper-peer/src/revocation.js` |
+| Revocation | signed list per issuer, replayed and badly signed lists rejected; a stale list never finalises an order | `api/trust/revocations`, `packages/paper-peer/src/revocation.js` |
 | Second-origin consumer | an independent site that checks cards through Tempel's bridge | `consumer/tetangga/` |
 | Hosting | Vercel; the sponsor runtime is vendored at a pinned commit | `vercel.json`, `site/runtime.lock` |
 
