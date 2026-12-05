@@ -8,10 +8,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test \"packages/paper-peer/test/*.test.mjs\" \"test/*.test.mjs\"",
+    "test": "node --test \"packages/paper-peer/test/*.test.mjs\" \"test/*.test.mjs\" \"consumer/tetangga/tests/*.test.mjs\"",
     "build:network": "node vendor/agentify-website/scripts/build_network.mjs site/pasar.hocon --manifest site/agent-manifest.json --runtime site/runtime",
     "check:network": "node vendor/agentify-website/scripts/build_network.mjs site/pasar.hocon --manifest site/agent-manifest.json --runtime site/runtime --check",
     "sync:vendor": "node scripts/sync-vendor.mjs",
+    "sync:consumer": "node scripts/sync-consumer-vendor.mjs",
+    "check:consumer": "node vendor/agentify-website/scripts/build_network.mjs consumer/tetangga/tetangga.hocon --manifest consumer/tetangga/agent-manifest.json --check",
+    "e2e:consumer": "node e2e/consumer.e2e.mjs",
     "bench:payload": "node bench/payload.mjs",
     "serve": "node vendor/agentify-website/scripts/serve_site.mjs site --port 8080",
     "e2e:pin": "node e2e/pin.e2e.mjs",

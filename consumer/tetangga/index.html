@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tetangga — a noticeboard that checks Tempel cards</title>
+    <meta name="description" content="A demo neighbourhood noticeboard on its own origin. It checks a Tempel paper card itself with the paper-peer library, links the stall's agent only from the bytes that verified, and asks Tempel's agent network as a partner.">
+    <meta name="theme-color" content="#f3eee3">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/site.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="wordmark" href="/" aria-label="Tetangga home">Tetangga</a>
+      <p class="bar-tag">papan pengumuman RT 07 · a fictional demo noticeboard</p>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">A second site that reads Tempel's paper cards</h1>
+        <p>Tetangga is a separate website on its own origin, <code>tetangga.edycu.dev</code>. It shares no page code with <a id="tempel-link" href="https://tempel.edycu.dev/">Tempel</a>. It carries its own copy of the open <code>paper-peer</code> library and checks one printed card itself, in your browser. From Tempel it takes data only: the issuer list and the issuer's signed revocation list.</p>
+      </section>
+
+      <section class="board" aria-labelledby="board-title">
+        <h2 id="board-title">The board</h2>
+        <ul id="notices" class="notices"></ul>
+      </section>
+
+      <section class="card-check" aria-labelledby="card-title">
+        <h2 id="card-title">The card pinned to the board</h2>
+        <p>A demo card issued by Tempel's demo issuer for a fictional stall: <b id="card-name">…</b>. Its two printed codes, as text:</p>
+        <dl class="printed">
+          <dt>kunci (signed pointer)</dt><dd id="card-kunci" class="mono" tabindex="0"></dd>
+          <dt>isi (the bundle on paper)</dt><dd id="card-isi" class="mono" tabindex="0"></dd>
+        </dl>
+        <div class="actions">
+          <button id="btn-check" type="button" class="btn">Check the card</button>
+          <button id="btn-nobundle" type="button" class="btn btn-ghost">Check without the printed bundle</button>
+          <button id="btn-tamper" type="button" class="btn btn-ghost">Try a tampered copy</button>
+          <button id="btn-revoked" type="button" class="btn btn-ghost">Try a revoked card</button>
+        </div>
+
+        <div id="verdict" class="verdict v-none" role="status" aria-live="polite">
+          <p id="verdict-what" class="verdict-what">checking…</p>
+          <p id="verdict-word" class="verdict-word">…</p>
+          <p id="verdict-why" class="verdict-why"></p>
+        </div>
+        <ul id="checks" class="checks"></ul>
+        <dl id="facts" class="facts"></dl>
+
+        <h3>The stall's agent</h3>
+        <p id="link-state" class="link-state">Not linked.</p>
+        <p class="fine">Linking uses a Service Worker on this origin: it holds the files this page expanded from the verified bundle and answers the runtime's requests for the stall's network from that pin. Any other path on the mirror gets <code>403</code>. Without a Service Worker the link is refused.</p>
+      </section>
+
+      <section class="assistant-wrap">
+        <!-- Assistant mount (agentify-website templates/assistant-section.html). -->
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask Tetangga</h2>
+          <p>Ask whether the card on the board is genuine, ask Tempel's own checker for a second opinion, or ask what the stall sells. Tetangga takes no orders and no payments.</p>
+          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below, with your own key: this site has no default router. Tempel's publisher-funded router serves only Tempel's own origin. Asking Tempel's assistant shows a consent card first; it names the host and the first 140 characters of the request, and the card's printed text sent after that is public data on the card.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="honest" aria-labelledby="honest-title">
+        <h2 id="honest-title">What this page does, and does not</h2>
+        <ul>
+          <li><b>Does:</b> verifies the signature against the issuer's key from Tempel's published list, checks the issuer's signed revocation list (signature, and no rollback below the highest sequence number this browser saw), and compares the SHA-256 of the printed bundle with the digest the issuer signed.</li>
+          <li><b>Does:</b> link the stall's agent from the verified bytes only. A tampered or revoked card links nothing.</li>
+          <li><b>Does:</b> ask Tempel's agent network, as a partner, to run its own <code>verify_card</code> on the same card. That runs Tempel's code on Tempel's origin.</li>
+          <li><b>Does not:</b> keep its own copy of the issuer list. Trust in that list is trust in HTTPS to <code>tempel.edycu.dev</code>; the issuer key's fingerprint is shown so you can compare it.</li>
+          <li><b>Does not:</b> remember revocations offline or work without a connection. If the revocation list cannot be reached the card is read but not called fresh.</li>
+          <li><b>Does not:</b> use real sellers: the card and the stall are fictional demo data.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
