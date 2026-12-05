@@ -16,8 +16,11 @@ const el = (tag, attrs = {}, text = null) => {
 };
 const rupiah = (n) => `Rp${Number(n).toLocaleString("id-ID")}`;
 
-function wrap(text, maxChars, maxLines) {
-  const words = String(text || "").split(/\s+/).filter(Boolean);
+let clipSeq = 0;
+
+function wrap(text, maxChars, maxLines, report = false) {
+  // Words longer than a line are split hard, so no line is ever wider than maxChars.
+  const words = String(text || "").split(/\s+/).filter(Boolean).flatMap((w) => w.match(new RegExp(`.{1,${maxChars}}`, "g")));
   const lines = [];
   let cur = "";
   for (const w of words) {
@@ -26,8 +29,9 @@ function wrap(text, maxChars, maxLines) {
     else { lines.push(cur); cur = w; }
   }
   if (cur) lines.push(cur);
-  if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, maxChars - 1)}…`; }
-  return lines;
+  const truncated = lines.length > maxLines;
+  if (truncated) { lines.length = maxLines; lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, maxChars - 1)}…`; }
+  return report ? { lines, truncated } : lines;
 }
 
 /**
@@ -47,11 +51,24 @@ export function renderSheet(c) {
     T(8, 9.6, c.band === "DEMO" ? "DEMO · penjual fiktif · fictional seller" : c.band === "JUDGE SANDBOX" ? "JUDGE SANDBOX · kunci di satu tab · key in one tab" : c.band, "s-band");
   }
 
-  // Seller name: the signboard, in the display face. Shrinks to fit 3 lines × 82 mm.
-  let fs = 9.2, lines = wrap(b.n, 15, 3);
-  if (lines.length === 3 || b.n.length > 34) { fs = 7.2; lines = wrap(b.n, 19, 3); }
+  // Seller name: the signboard, in the display face (wide: ~0.7 em per character, measured on the
+  // deck renders). The largest size whose wrap fits 3 lines of 82 mm wins; the name is also
+  // clipped at x = 88 mm so it can never enter the kunci's quiet zone.
+  const sizes = [9.2, 8, 7, 6, 5.2];
+  let fs = sizes[sizes.length - 1], lines = null;
+  for (const size of sizes) {
+    const cand = wrap(b.n, Math.floor(82 / (0.7 * size)), 3, true);
+    if (!cand.truncated) { fs = size; lines = cand.lines; break; }
+  }
+  lines ||= wrap(b.n, Math.floor(82 / (0.7 * fs)), 3, true).lines;
+  const clipId = `nameclip${++clipSeq}`;
+  const clip = el("clipPath", { id: clipId });
+  clip.append(el("rect", { x: 0, y: 0, width: 88.5, height: 60 }));
+  svg.append(clip);
+  const nameGroup = el("g", { "clip-path": `url(#${clipId})` });
+  svg.append(nameGroup);
   let y = 14 + fs;
-  for (const ln of lines) { T(6, y, ln, "s-name", { "font-size": fs }); y += fs * 1.02; }
+  for (const ln of lines) { nameGroup.append(el("text", { x: 6, y, class: "s-name", fill: ink, "font-size": fs }, ln)); y += fs * 1.02; }
   y += 1.5;
   for (const ln of wrap(b.g, 44, 2)) { T(6, y, ln, "s-tag"); y += 4.4; }
   if (b.l) for (const ln of wrap(b.l, 50, 2)) { T(6, y + 0.4, ln, "s-loc"); y += 3.8; }

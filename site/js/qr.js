@@ -62,11 +62,26 @@ export function toCanvas(source, maxSide = MAX_SIDE) {
   return canvas;
 }
 
-function jsqrRegion(ctx, x, y, w, h, fast) {
+// jsQR at native resolution is defeated by toner noise on photocopies; a box-filtered downscale
+// averages the noise out (measured in bench/decode-matrix.mjs), so each region is also tried at
+// 0.6× and 0.4×.
+function jsqrRegion(canvas, x, y, w, h, fast) {
   if (w < 40 || h < 40) return null;
-  const img = ctx.getImageData(x, y, w, h);
-  const hit = jsQR(img.data, img.width, img.height, { inversionAttempts: fast ? "dontInvert" : "attemptBoth" });
-  return hit?.data || null;
+  for (const k of fast ? [1, 0.5] : [1, 0.6, 0.4]) {
+    const ow = Math.round(w * k), oh = Math.round(h * k);
+    if (ow < 60 || oh < 60) break;
+    const c = document.createElement("canvas");
+    c.width = ow;
+    c.height = oh;
+    const cx = c.getContext("2d", { willReadFrequently: true });
+    cx.imageSmoothingEnabled = true;
+    cx.imageSmoothingQuality = "high";
+    cx.drawImage(canvas, x, y, w, h, 0, 0, ow, oh);
+    const img = cx.getImageData(0, 0, ow, oh);
+    const hit = jsQR(img.data, ow, oh, { inversionAttempts: fast ? "dontInvert" : "attemptBoth" });
+    if (hit?.data) return hit.data;
+  }
+  return null;
 }
 
 /**
@@ -76,7 +91,6 @@ function jsqrRegion(ctx, x, y, w, h, fast) {
 export async function decodeCodes(source, { fast = false } = {}) {
   const t0 = performance.now();
   const canvas = source instanceof HTMLCanvasElement ? source : toCanvas(source);
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const found = new Set();
   let engine = "jsQR";
   const det = nativeDetector();
@@ -88,11 +102,15 @@ export async function decodeCodes(source, { fast = false } = {}) {
   }
   if (found.size < 2) {
     const { width: W, height: H } = canvas;
-    // Whole frame, then the halves of the fixed A5 layout (kunci top, isi bottom), then left/right.
-    const regions = [[0, 0, W, H], [0, 0, W, Math.ceil(H / 2)], [0, Math.floor(H / 2), W, Math.ceil(H / 2)], [0, 0, Math.ceil(W / 2), H], [Math.floor(W / 2), 0, Math.ceil(W / 2), H]];
+    // Whole frame, then the halves of the fixed A5 layout (kunci top, isi bottom), then the layout's
+    // own code quadrants (kunci top right, isi bottom left: jsQR reads a crop holding one code far
+    // more reliably than a frame full of print), then left/right.
+    const regions = [[0, 0, W, H], [0, 0, W, Math.ceil(H / 2)], [0, Math.floor(H / 2), W, Math.ceil(H / 2)],
+      [Math.floor(W * 0.55), 0, Math.ceil(W * 0.45), Math.ceil(H * 0.45)], [0, Math.floor(H * 0.48), Math.ceil(W * 0.7), Math.ceil(H * 0.52)],
+      [0, 0, Math.ceil(W / 2), H], [Math.floor(W / 2), 0, Math.ceil(W / 2), H]];
     for (const [x, y, w, h] of regions) {
       if (found.size >= 2) break;
-      const text = jsqrRegion(ctx, x, y, w, h, fast);
+      const text = jsqrRegion(canvas, x, y, w, h, fast);
       if (text && !found.has(text)) { found.add(text); if (engine === "BarcodeDetector") engine = "BarcodeDetector+jsQR"; }
     }
   }

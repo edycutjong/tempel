@@ -13,7 +13,7 @@ const PIN_CACHE = "tempel-pins-v1";
 // Offline: the app shell, the sponsor runtime, the trust list, fonts and the demo deck are
 // precached (list + content hash written by scripts/write-precache.mjs); revocation lists are
 // network-first with a cached copy, marked "offline-copy" so the page refuses orders on it.
-const PRECACHE_VERSION = "dev";
+const PRECACHE_VERSION = "350d1b2043c3";
 const SHELL_CACHE = `tempel-shell-${PRECACHE_VERSION}`;
 const LIST_CACHE = "tempel-lists-v1";
 const REVOCATION_PATH = /^\/api\/trust\/revocations\/[0-9a-f]{8}$/;
@@ -41,6 +41,9 @@ self.addEventListener("activate", (event) => event.waitUntil((async () => {
 function offlineCopy(res) {
   const h = new Headers(res.headers);
   h.set("x-tempel-cache", "offline-copy");
+  // The page reads this header on a cross-origin (CORS) response too, so it must be exposed.
+  h.set("access-control-expose-headers", "x-tempel-cache");
+  h.set("access-control-allow-origin", "*");
   return res.blob().then((body) => new Response(body, { status: res.status, headers: h }));
 }
 

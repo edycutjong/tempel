@@ -10,7 +10,8 @@ import {
 
 // The isi QR cap: the largest bundle the decode-matrix simulation still read after photocopy
 // generations (evidence/decode-matrix.json, labelled simulation). Hard cap here.
-export const KARTU_CAP_BYTES = Math.min(MAX_BUNDLE_BYTES, Number(globalThis.__tempelKartuCap) || 677);
+// = evidence/decode-matrix.json "kartu_cap_bytes" (a test keeps the two equal).
+export const KARTU_CAP_BYTES = Math.min(MAX_BUNDLE_BYTES, 530);
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, text, cls, attrs) => {
