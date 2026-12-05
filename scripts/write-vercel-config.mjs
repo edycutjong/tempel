@@ -55,7 +55,8 @@ const config = {
   installCommand: "",
   cleanUrls: false,
   trailingSlash: false,
-  rewrites: [{ source: "/K/:code", destination: "/index.html" }, { source: "/judge", destination: "/index.html" }, { source: "/kartu", destination: "/kartu.html" }, { source: "/api/llm/:path*", destination: "/api/llm" }],
+  functions: { "api/llm/[...path].js": { maxDuration: 60 } },
+  rewrites: [{ source: "/K/:code", destination: "/index.html" }, { source: "/judge", destination: "/index.html" }, { source: "/kartu", destination: "/kartu.html" }],
   headers: [
     {
       source: "/((?!bridge/).*)",

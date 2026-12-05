@@ -5,6 +5,11 @@
   "installCommand": "",
   "cleanUrls": false,
   "trailingSlash": false,
+  "functions": {
+    "api/llm/[...path].js": {
+      "maxDuration": 60
+    }
+  },
   "rewrites": [
     {
       "source": "/K/:code",
@@ -17,10 +22,6 @@
     {
       "source": "/kartu",
       "destination": "/kartu.html"
-    },
-    {
-      "source": "/api/llm/:path*",
-      "destination": "/api/llm"
     }
   ],
   "headers": [
