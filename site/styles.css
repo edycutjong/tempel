@@ -135,6 +135,7 @@ textarea, input[type="text"] { width: 100%; font: 400 15px var(--font-data); pad
 /* Assistant column */
 .assistant h2 { font: 400 26px var(--font-display); margin: 0 0 6px; }
 .assistant-note { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+.free-left { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
 .results { margin-top: 16px; }
 .basket, .receipt { background: var(--paper); border: 1px solid var(--rule); padding: 14px 16px; box-shadow: 2px 3px 0 rgba(0,0,0,.06); }
 .basket-title { margin: 0; font: 400 22px var(--font-display); }

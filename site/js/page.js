@@ -475,8 +475,26 @@ async function directSend(label) {
 
 // ---------------------------------------------------------------- boot
 
+// "Free requests left" for the site-paid default router (api/llm). Own-key chats do not use it.
+async function refreshQuota() {
+  const p = $("#free-left");
+  if (!p || !navigator.onLine || document.hidden) return;
+  try {
+    const r = await fetch("/api/llm/quota", { cache: "no-store" });
+    if (!r.ok) return;
+    const q = await r.json();
+    if (typeof q.left !== "number") return;
+    p.hidden = false;
+    p.textContent = q.left > 0
+      ? `Free assistant: ${q.left} of ${q.perDevice} requests left today on this device (your own key in ⚙ does not use them).`
+      : "Free assistant used up for today — connect your own Otari or OpenRouter key in ⚙. Scanning and verifying still work.";
+  } catch { /* the quota line is a courtesy; the router itself is the gate */ }
+}
+
 async function main() {
   market = await App.ready;
+  refreshQuota();
+  setInterval(refreshQuota, 10_000);
   window.__tempel = { market, scanDeckCard, handleTexts, decodeAndHandle, directSend };
   market.onChange(renderSlots);
   market.on("basket", renderBasket);
