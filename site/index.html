@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tempel — signed paper agent cards</title>
+    <meta name="description" content="Scan a street stall's signed paper card. Tempel checks the issuer's signature, the printed bytes and the revocation list, then lets the stall's own agent answer.">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/assistant.css">
+    <script type="module" src="/js/page.js"></script>
+    <script type="module" src="/site.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Tempel</h1>
+      <p>Signed paper agent cards for street stalls. A card verifies from paper: issuer signature, printed bytes, expiry, revocation. Only then does the stall's agent join the chat.</p>
+    </header>
+    <main>
+      <section aria-labelledby="scan-heading" class="panel">
+        <h2 id="scan-heading">Check a card</h2>
+        <form id="card-form">
+          <label for="kunci">Card key (the small QR): <code>T1:…</code> or <code>…/K/…</code></label>
+          <textarea id="kunci" name="kunci" rows="3" required spellcheck="false" autocomplete="off"></textarea>
+          <label for="isi">Card contents (the big QR, optional): <code>B1:…</code></label>
+          <textarea id="isi" name="isi" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <button type="submit">Check and add to my cards</button>
+        </form>
+        <p id="verdict" role="status" aria-live="polite"></p>
+        <ol id="checks" class="checks"></ol>
+      </section>
+      <section aria-labelledby="slots-heading" class="panel">
+        <h2 id="slots-heading">Cards in hand</h2>
+        <ol id="slots" class="slots"></ol>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the market</h2>
+        <p>Ask about the verified cards in hand: what they sell, prices as printed, hours, a basket for your budget.</p>
+        <p class="assistant-note">Your messages and the verified card facts go to the LLM provider in the settings below (the site-paid default, or your own key). You confirm a WhatsApp order before it opens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still check cards above.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

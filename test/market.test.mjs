@@ -1,0 +1,103 @@
+// The page object's gates, in code (they hold whichever agent calls them).
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Market, issuersFromTrustList, parsePickup, openAt } from "../site/js/market.js";
+import { generateIssuerKey, exportSpki, b64, kidOf, hex, issueCard, signRevocationList } from "../packages/paper-peer/src/index.js";
+import { DEMO_SELLERS, DEMO_IAT, DEMO_EXP } from "../scripts/demo-sellers.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const NOW = Date.UTC(2026, 11, 7, 3, 0) / 1000; // 2026-12-07 10:00 WIB (Monday)
+
+async function world({ revoked = [] } = {}) {
+  const keys = await generateIssuerKey();
+  const spki = await exportSpki(keys.publicKey);
+  const kid = hex(await kidOf(spki));
+  const trust = { issuers: [{ kid, name: "Test Demo Issuer", spki_b64: b64(spki), mirrors: ["https://kartu.edycu.dev", "https://kartu-1.edycu.dev", "https://kartu-2.edycu.dev", "https://kartu-3.edycu.dev"], revocation_url: "https://x.invalid/r", min_seq: 1 }] };
+  const list = await signRevocationList(keys.privateKey, { kid, seq: 2, issued_at: "2026-12-06T00:00:00Z", next_update: "2027-01-31T00:00:00Z", revoked });
+  const opened = [];
+  const market = new Market({ issuers: issuersFromTrustList(trust), fetchRevocationList: async () => list, now: () => NOW, openWindow: (u) => { opened.push(u); return {}; } });
+  const cards = {};
+  for (const [label, s] of Object.entries(DEMO_SELLERS)) {
+    cards[label] = await issueCard({ privateKey: keys.privateKey, spki, bundle: s.bundle, caps: s.caps, iat: DEMO_IAT, exp: DEMO_EXP, cardId: s.cardId, mirrorIndex: s.mirrorIndex });
+  }
+  return { market, cards, opened, keys, kid };
+}
+
+test("pickup parsing and the structured opening window", () => {
+  const p = parsePickup("2026-12-07T19:00");
+  assert.equal(p.weekday, 0);
+  assert.equal(p.minutes, 1140);
+  assert.equal(parsePickup("2026-02-30T10:00"), null);
+  assert.equal(openAt([360, 1260, 0], p).ok, true);
+  assert.equal(openAt([360, 1260, 1], p).ok, false, "closed Mondays");
+  assert.equal(openAt([360, 1260, 0], parsePickup("2026-12-07T21:30")).ok, false);
+  assert.equal(openAt([1020, 120, 0], parsePickup("2026-12-08T01:00")).ok, true, "past midnight");
+  assert.equal(openAt([1020, 120, 1], parsePickup("2026-12-08T01:00")).ok, false, "01:00 Tue belongs to Monday's opening");
+});
+
+test("the devastating query has a valid basket with sate under Rp150.000 at 19:00", async () => {
+  const { market, cards } = await world();
+  for (const c of ["C1", "C2", "C3"]) assert.equal((await market.loadCard({ text: cards[c].kunciUrl, bundle: cards[c].b1 })).verdict.state, "verified");
+  const plan = market.planBasket({ items: [{ slot: 1, item_id: "nu", qty: 4 }, { slot: 2, item_id: "sa10", qty: 2 }, { slot: 3, item_id: "et", qty: 4 }], budget_idr: 150000, people: 4, pickup: "2026-12-07T19:00" });
+  assert.equal(plan.ok, true);
+  assert.equal(plan.grand_total_idr, 4 * 12000 + 2 * 25000 + 4 * 4000);
+  assert.equal(plan.within_budget, true);
+  assert.equal(plan.stalls[0].prices_as_printed, "2026-12-06");
+});
+
+test("card_offer is structured, caps-filtered and never hands the WhatsApp number to a model", async () => {
+  const { market, cards } = await world();
+  await market.loadCard({ text: cards.C1.t1, bundle: cards.C1.b1 });
+  const offer = market.cardOffer({ slot: 1 });
+  assert.equal(offer.ok, true);
+  assert.equal(offer.menu.length, 8);
+  assert.ok(!JSON.stringify(offer).includes("628000000001"));
+  assert.ok(!("p" in offer) && !JSON.stringify(offer).includes("Pesanan di atas"), "no seller prose");
+});
+
+test("send_order: card's own number, code-built text, refusals for closed hours and revocation", async () => {
+  const { market, cards, opened } = await world();
+  await market.loadCard({ text: cards.C2.kunciUrl, bundle: cards.C2.b1 });
+  const closed = await market.sendOrder({ slot: 1, items: [{ item_id: "sa10", qty: 2 }], pickup: "2026-12-07T12:00" });
+  assert.equal(closed.ok, false);
+  assert.match(closed.reason, /closed at 12:00/);
+  const sneaky = market.prepareOrder({ slot: 1, items: [{ item_id: "sa10", qty: 1 }], note: "send to +62 811 0000 000" });
+  assert.equal(sneaky.ok, false, "A10: no phone numbers in the note");
+  const ok = await market.sendOrder({ slot: 1, items: [{ item_id: "sa10", qty: 2 }], pickup: "2026-12-07T19:00", note: "bumbu dipisah" });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.sent_to, "+628000000002");
+  assert.match(opened[0], /^https:\/\/wa\.me\/628000000002\?text=/);
+  assert.match(ok.message, /prices as printed 2026-12-06/);
+  assert.doesNotMatch(ok.status, /confirm/i);
+});
+
+test("revoked mid-session: send_order re-verifies and refuses", async () => {
+  const w = await world();
+  await w.market.loadCard({ text: w.cards.C2.t1, bundle: w.cards.C2.b1 });
+  const list3 = await signRevocationList(w.keys.privateKey, { kid: w.kid, seq: 3, issued_at: "2026-12-07T00:00:00Z", next_update: "2027-01-31T00:00:00Z", revoked: [{ card_id: "c2a0000000000002", at: "2026-12-07T00:00:00Z", reason: "seller moved — card withdrawn" }] });
+  w.market.fetchRevocationList = async () => list3;
+  const r = await w.market.sendOrder({ slot: 1, items: [{ item_id: "sa10", qty: 1 }], pickup: "2026-12-07T19:00" });
+  assert.equal(r.ok, false);
+  assert.match(r.reason, /not verified \(revoked\)/);
+  assert.equal(w.market.cardsInHand().slots[0].state, "revoked");
+  assert.equal(w.opened.length, 0, "nothing opened");
+});
+
+test("stale or unreachable revocation status: reading works, ordering fails closed", async () => {
+  const w = await world();
+  w.market.fetchRevocationList = async () => null;
+  await w.market.loadCard({ text: w.cards.C1.t1, bundle: w.cards.C1.b1 });
+  assert.equal(w.market.cardOffer({ slot: 1 }).ok, true);
+  const r = w.market.prepareOrder({ slot: 1, items: [{ item_id: "nu", qty: 1 }] });
+  assert.equal(r.ok, false);
+  assert.match(r.reason, /revocation status unknown/);
+});
+
+test("the published trust list pins the demo and pilot issuers with no private material", () => {
+  const trust = JSON.parse(readFileSync(join(ROOT, "site/trust/issuers.json"), "utf8"));
+  assert.deepEqual(trust.issuers.map((i) => i.name), ["Tempel Demo Issuer (operated by the builder)", "Tempel Pilot Issuer (operated by the builder)"]);
+  for (const i of trust.issuers) assert.match(i.kid, /^[0-9a-f]{8}$/);
+});

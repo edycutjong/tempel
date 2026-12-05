@@ -1,0 +1,127 @@
+{
+  "measured_at": "2026-12-05T16:05:48.007Z",
+  "tool": "qrcode@1.5.4 QRCode.create, ECC M, explicit segment mode",
+  "node": "v22.22.0",
+  "rows": [
+    {
+      "card": "C1",
+      "form": "kunci /K/ URL (printed)",
+      "pointer_bytes": 120,
+      "chars": 219,
+      "mode": "alphanumeric",
+      "version": 8,
+      "modules": 49
+    },
+    {
+      "card": "C1",
+      "form": "kunci mixed-case URL (byte-mode fallback)",
+      "chars": 219,
+      "mode": "byte",
+      "version": 11,
+      "modules": 61
+    },
+    {
+      "card": "C1",
+      "form": "kunci T1: base45 text",
+      "chars": 183,
+      "mode": "alphanumeric",
+      "version": 8,
+      "modules": 49
+    },
+    {
+      "card": "C1",
+      "form": "isi B1: base45 bundle",
+      "bundle_bytes": 330,
+      "chars": 498,
+      "mode": "alphanumeric",
+      "version": 14,
+      "modules": 73
+    },
+    {
+      "card": "C2",
+      "form": "kunci /K/ URL (printed)",
+      "pointer_bytes": 120,
+      "chars": 219,
+      "mode": "alphanumeric",
+      "version": 8,
+      "modules": 49
+    },
+    {
+      "card": "C2",
+      "form": "kunci mixed-case URL (byte-mode fallback)",
+      "chars": 219,
+      "mode": "byte",
+      "version": 11,
+      "modules": 61
+    },
+    {
+      "card": "C2",
+      "form": "kunci T1: base45 text",
+      "chars": 183,
+      "mode": "alphanumeric",
+      "version": 8,
+      "modules": 49
+    },
+    {
+      "card": "C2",
+      "form": "isi B1: base45 bundle",
+      "bundle_bytes": 255,
+      "chars": 386,
+      "mode": "alphanumeric",
+      "version": 12,
+      "modules": 65
+    },
+    {
+      "card": "C3",
+      "form": "kunci /K/ URL (printed)",
+      "pointer_bytes": 120,
+      "chars": 219,
+      "mode": "alphanumeric",
+      "version": 8,
+      "modules": 49
+    },
+    {
+      "card": "C3",
+      "form": "kunci mixed-case URL (byte-mode fallback)",
+      "chars": 219,
+      "mode": "byte",
+      "version": 11,
+      "modules": 61
+    },
+    {
+      "card": "C3",
+      "form": "kunci T1: base45 text",
+      "chars": 183,
+      "mode": "alphanumeric",
+      "version": 8,
+      "modules": 49
+    },
+    {
+      "card": "C3",
+      "form": "isi B1: base45 bundle",
+      "bundle_bytes": 204,
+      "chars": 309,
+      "mode": "alphanumeric",
+      "version": 10,
+      "modules": 57
+    },
+    {
+      "card": "max-schema (repetitive)",
+      "form": "isi B1: base45 bundle",
+      "bundle_bytes": 219,
+      "chars": 332,
+      "mode": "alphanumeric",
+      "version": 11,
+      "modules": 61
+    },
+    {
+      "card": "max-schema (pseudo-random syllables)",
+      "form": "isi B1: base45 bundle",
+      "bundle_bytes": 677,
+      "chars": 1019,
+      "mode": "alphanumeric",
+      "version": 21,
+      "modules": 101
+    }
+  ]
+}

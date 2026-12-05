@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "issuers": [
+    {
+      "kid": "5a42fa3a",
+      "name": "Tempel Demo Issuer (operated by the builder)",
+      "spki_b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEfVXrL/A92z07zoNC34XmFROTDwtF/jFnvNvgjgruKLW3LgDQRwQEcIckwCKb7chgWwO6PrJJRZl5uktWmBE0VA==",
+      "mirrors": [
+        "https://kartu.edycu.dev",
+        "https://kartu-1.edycu.dev",
+        "https://kartu-2.edycu.dev",
+        "https://kartu-3.edycu.dev"
+      ],
+      "revocation_url": "https://tempel.edycu.dev/api/trust/revocations/5a42fa3a",
+      "min_seq": 0,
+      "scope_note": "Fictional DEMO sellers"
+    },
+    {
+      "kid": "dd0f7c12",
+      "name": "Tempel Pilot Issuer (operated by the builder)",
+      "spki_b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJkD7JJ90nhINJh5KAMyu+Uo0PZnIlSWkfZI1BpmW7FkJpopVm/K0lJIwmXxWKxtqTduEr2gm+m4cgGGryekTwQ==",
+      "mirrors": [
+        "https://kartu.edycu.dev"
+      ],
+      "revocation_url": "https://tempel.edycu.dev/api/trust/revocations/dd0f7c12",
+      "min_seq": 0,
+      "scope_note": "Consenting real Jakarta sellers recruited by the builder"
+    }
+  ]
+}

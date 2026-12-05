@@ -1,0 +1,81 @@
+{
+  "brand": "Tempel",
+  "networks": [
+    {
+      "name": "pasar",
+      "front_man": "pasar",
+      "hocon": "./pasar.network.json",
+      "description": "Ask about the street-stall cards you scanned: what they sell, prices as printed, hours, and a basket for your budget, sent to the stall on WhatsApp.",
+      "tags": [
+        "agentified-website",
+        "paper-peer",
+        "signed-cards"
+      ],
+      "sample_queries": [
+        "What do the stalls on my cards sell, and for how much?",
+        "Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam — dari kartu yang saya scan.",
+        "Ask Bu Sari's stall whether she takes pre-orders for 12 portions.",
+        "Send the basket to the sate stall on WhatsApp.",
+        "Pay for my order with my credit card."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://tempel.edycu.dev/api/llm",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Stall peers run only after a scanned card verifies; each is bound to one card slot by Tempel's resolver."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pasar",
+    "front_man": "pasar",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#4b2a8c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pasar",
+        "front_man": "pasar",
+        "aliases": [
+          "pasar"
+        ],
+        "url": "pasar"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "cards_in_hand",
+      "card_offer",
+      "plan_basket",
+      "send_order"
+    ]
+  }
+}
