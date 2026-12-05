@@ -1,0 +1,10 @@
+{
+  "name": "paper-peer",
+  "version": "0.1.0",
+  "description": "Signed paper agent cards: a printed QR that verifies offline and materialises an open-agentic-web peer network.",
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": "./src/index.js" },
+  "bin": { "paper-peer": "./bin/paper-peer.mjs" },
+  "engines": { "node": ">=22" }
+}
