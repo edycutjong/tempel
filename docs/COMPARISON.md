@@ -1,8 +1,7 @@
 # What exists today → what's new here
 
 Source for every "today" cell: the one-line description each team published in the sponsor's site list
-(`docs/agentic_websites.md` in `cognizant-ai-labs/agentic-web`, read 2026-12-01) and, where noted,
-a non-JavaScript fetch of the site for context. We did not run these sites against Tempel's cards, we did not audit their code, and
+(`docs/agentic_websites.md` in `cognizant-ai-labs/agentic-web`, read 2026-12-01) . We did not run these sites against Tempel's cards, we did not audit their code, and
 a non-JavaScript fetch of a single-page app can miss features. If a cell is wrong, the team's own page wins.
 
 | Site | What it does today (their words, shortened) | What Tempel adds | What we did not verify |
@@ -25,7 +24,7 @@ a non-JavaScript fetch of a single-page app can miss features. If a cell is wron
 ## Where we are weaker
 
 - No real seller, no issuer other than the builder, no measured printer / copier / phone results (README, "Honest limits").
-- The field has a crowded trust and verification lane (our reading of the 51 listed rows: roughly 14 sit there — NandaSeal, Pinned, AegisWeave, TrustDesk, Gatehouse, Agent Atlas, Rayo, FactGate, AgentGuard, Agent Customs, RungLab Trust Peer, ScopeGate Studio, Agent Crash Test, Brief Desk); a judge who sees "signed manifest" will see many.
+- The field has a crowded trust and verification lane (our reading of the 51 rows listed as of 2026-12-01: roughly 14 sit there — NandaSeal, Pinned, AegisWeave, TrustDesk, Gatehouse, Agent Atlas, Rayo, FactGate, AgentGuard, Agent Customs, RungLab Trust Peer, ScopeGate Studio, Agent Crash Test, Brief Desk); a judge who sees "signed manifest" will see many.
   The difference we rely on is paper plus revocation, shown on the live `/judge` stamp tour and in the end-to-end evidence.
 - A signed QR is still a signed link plus a bundle; what is novel is that the bundle and the signature travel together and
   survive a photocopy, not the cryptography itself (plain ECDSA P-256 via WebCrypto).
