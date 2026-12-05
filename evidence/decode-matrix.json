@@ -1,5 +1,5 @@
 {
- "label": "SIMULATION — Chromium canvas degradations, not a real printer, copier or camera (real rows: HUMAN-TODO #9)",
+ "label": "SIMULATION — Chromium canvas degradations, not a real printer, copier or camera (real rows still to be measured on real hardware)",
  "generated_at": "2026-12-05T16:52:23.553Z",
  "chromium": "147.0.7727.15",
  "barcode_detector_available": true,

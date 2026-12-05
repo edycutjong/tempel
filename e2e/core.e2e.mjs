@@ -139,7 +139,7 @@ try {
     assert.equal(tour[2].reason, "demo: card withdrawn");
     const status = await page.textContent("#tour-time");
     assert.match(status, /3 stamps in [\d.]+ s/);
-    return `${status} (automated clicks; the outsider's cold-run time is HUMAN-TODO #19)`;
+    return `${status} (automated clicks; an outsider's cold-run time is still to be measured by hand)`;
   });
   await page.screenshot({ caret: "initial", path: join(SHOTS, "judge-tour.png") });
   await check("S1 F1 names its printed host (example.com), not followed", async () => {

@@ -1,5 +1,5 @@
 // Decode matrix — SIMULATION (no printer, copier or phone is involved; real-device rows come only
-// from the human, HUMAN-TODO #9). Renders A5 cards with the site's own renderer, degrades them in
+// from the builder, still to be measured on real hardware). Renders A5 cards with the site's own renderer, degrades them in
 // Chromium canvas (print resolution, blur, toner contrast, noise, speckle, dropout, rotation,
 // JPEG, downscale) and decodes each frame with the site's own decoder (site/js/qr.js): once with
 // BarcodeDetector when Chromium exposes it, once jsQR-only. Both codes of a card are in one frame;
@@ -144,7 +144,7 @@ for (const r of rows) {
   summary[k] = `${r.kunci ? "kunci ✓" : "kunci ✗"} ${r.isi ? "isi ✓" : "isi ✗"}`;
 }
 const out = {
-  label: "SIMULATION — Chromium canvas degradations, not a real printer, copier or camera (real rows: HUMAN-TODO #9)",
+  label: "SIMULATION — Chromium canvas degradations, not a real printer, copier or camera (real rows still to be measured on real hardware)",
   generated_at: started, chromium: browser.version?.() ?? null, barcode_detector_available: hasNative,
   method: "bench/decode-matrix.mjs: site/js/sheet.js renders the A5 sheet; canvas filters simulate print + copy generations (blur 1.0 px, contrast 1.3, toner threshold, Gaussian noise σ14, 0.15% speckle, 0.3% dropout, 0.7° skew per generation); frames decoded by site/js/qr.js",
   cards,

@@ -1,5 +1,5 @@
 /* Tempel — "fotokopi legalisir": copier paper on a desk, toner black, one violet wet stamp.
-   Tokens from specs/ui.md. Violet (--after) appears ONLY on a verified, pinned-issuer stamp. */
+   Design tokens. Violet (--after) appears ONLY on a verified, pinned-issuer stamp. */
 @font-face { font-family: "Bowlby One"; src: url("/fonts/bowlby-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }

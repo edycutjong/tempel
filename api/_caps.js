@@ -1,7 +1,7 @@
 // Spend caps for the publisher-funded default router (api/llm). Pure functions + an injected counter
 // store, so the numbers are unit-tested without a network. The real store is Vercel Runtime Cache
 // (per-region, TTL'd, NOT atomic): the counters are best-effort by design, and the hard ceiling is the
-// Otari key's own spend limit (set by the builder, HUMAN-TODO). BYOK requests never reach this code.
+// Otari key's own spend limit (set by the builder). BYOK requests never reach this code.
 import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const MODELS = ["google/gemini-3.7-flash"]; // allow-list; first = default (P1d evals, evidence/evals.json)
