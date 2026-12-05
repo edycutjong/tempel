@@ -10,7 +10,7 @@
 // reach this code.
 import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
-export const MODELS = ["google/gemini-3.7-flash"]; // allow-list; first = default (P1d evals, evidence/evals.json)
+export const MODELS = ["google/gemini-3.7-flash"]; // allow-list; first = default
 export const MAX_TOKENS = 800;
 export const MAX_BODY = 64 * 1024;
 export const MAX_TOOLS = 12;

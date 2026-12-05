@@ -22,8 +22,7 @@
 
 ## 📸 See it in Action
 
-No screenshots are committed yet. Run the zero-key tour yourself: open **https://tempel.edycu.dev/judge**, scan or tap the
-three sample sheets (genuine, forged, revoked) and watch each one get a verdict stamp. Nothing on that path calls a model.
+Screenshots from the end-to-end runs are in [`evidence/p1b/`](evidence/p1b) (for example `judge-tour.png`, `consent-card.png`, `order-review.png`). Run the zero-key tour yourself: open **https://tempel.edycu.dev/judge**, tap the three sample sheets (genuine, look-alike from an unknown issuer, revoked) and watch each one get a verdict stamp. That tour only verifies cards; it sends no chat.
 
 ## 💡 The Problem & Solution
 
@@ -32,24 +31,22 @@ three sample sheets (genuine, forged, revoked) and watch each one get a verdict 
 The open agentic web finds a peer by an HTTPS URL, so the directories in this event crawl domains. A food cart with a
 laminated sign and a QR sticker has no domain and is invisible to every agent. The sticker itself has no integrity either:
 swapping it silently redirects buyers. The sponsor spec leaves the binding open on purpose ("does not prescribe how a
-runtime obtains a missing binding", §3.3), and the reference runtime does not check a network hash, so a tampered peer
-network ran in our own test.
+runtime obtains a missing binding", §3.3), and the reference runtime has no network-hash check (`site/runtime/engine.js:224` applies integrity only to coded tools).
 
 ### The Solution
 
 Tempel prints a seller's agent onto a **signed A5 paper card** with two QR codes:
 
 - **kunci** ("key"): a 120-byte signed pointer (issuer key id, card id, expiry, capability bitmap, SHA-256 of the seller
-  bundle, ECDSA P-256 signature). Printed as a `/K/` link, so a stock camera opens Tempel with the card already being checked.
+  bundle, ECDSA P-256 signature). Printed as a `/K/` link, intended so a stock camera can open Tempel with the card already being checked (unmeasured, limits 2 and 8).
 - **isi** ("contents"): the seller bundle itself (menu, hours, verified WhatsApp number), deflated into a second QR.
 
 Scanned inside Tempel, the card verifies **from the paper's own bytes**, and the seller's agent is materialised in the
-browser through the sponsor runtime. The seller runs no server. A photocopy carries the same signed bytes, so it is as good
-as the original; a sticker that copies the look but not the signature is refused. The issuer can **revoke** a card, and
+browser through the sponsor runtime. The seller runs no server. A photocopy carries the same signed bytes, so it should be as good as the original (real copier decoding is unmeasured, limit 2); a sticker that copies the look but not the signature is refused. The issuer can **revoke** a card, and
 every copy is then refused at its next online check.
 
 A buyer scans up to three cards, gets a stamp for each, and asks the front agent **pasar** for a combined order ("dinner
-for four with sate under Rp150.000"). Totals are computed in code by the internal agent **kasir**; the order goes only to the
+for four with sate under Rp150.000"). Totals are computed in code through the internal agent **kasir**; the order goes only to the
 number on the signed card, behind the runtime's irreversible-action confirm.
 
 ## 🏗️ Architecture & Tech Stack
@@ -98,8 +95,8 @@ Every call below is wired in this repo, not described:
 | Sponsor capability | How Tempel uses it | Code |
 |---|---|---|
 | Link slots + `engine.onLinkRequired` | a verified card becomes the peer URL for `lapak_n`; a slot binds only to the card in that slot | `site/js/runtime-wiring.js:106` |
-| Consent cards | one per stall, per card, never per origin | `site/js/runtime-wiring.js`, `e2e/pin.e2e.mjs` (A11) |
-| Two-agent HOCON network | `pasar` plans and chooses; `kasir` only totals in code | `site/pasar.hocon` |
+| Consent cards | one per stall, per card, never per origin | `site/js/runtime-wiring.js:141`, `e2e/core.e2e.mjs:286` |
+| Two-agent HOCON network | `pasar` plans and chooses; `kasir` totals with `website_plan_basket` (code) and hands one stall's order to `website_send_order`, never choosing items | `site/pasar.hocon` |
 | Site actions with irreversible confirm | `send_order` shows the number, the message and the pickup before anything happens | `site/site-actions.js:52` |
 | Cross-site action bridge | `verify_card` is shared with any other agentic site (read-only, public data) | `site/bridge/bridge-actions.js:12` |
 | Pluggable inference | capped default router on Otari, or bring your own key | `api/llm/index.js`, `api/_caps.js` |
@@ -117,7 +114,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 |---|---|---|
 | **NandaSeal** | signs and verifies agent manifests and networks in the browser (ECDSA P-256), detects 1-byte tampering | the signature is on a *printed card*, bound to a seller bundle, with issuer revocation and a photocopy that still verifies |
 | **Gatehouse** | nightly crawl of the list, a passport per site (14 checks), fingerprint pinning, re-consent on change | discovery with no crawl and no domain: the entry point is the paper in the buyer's hand |
-| **Agent Atlas** | directory and conformance checker for sites that already have a domain | a seller with no domain is not in any directory; the card is the listing |
+| **Agent Atlas** | directory and trust checker: finds agentic websites by what they do, checks spec conformance, origins contacted and callability; also an MCP server | a seller with no URL has nothing to list (we did not verify whether Atlas could list one); the card is the listing |
 | **Pinned** | lock file for published agent networks, change detection | pinning for a network that exists only as signed bytes on paper, plus revocation |
 | **Kasirku — Rumah Arny** | a real Indonesian shop's public agentic storefront (2,000+ products, order after a confirmation dialog) | the opposite starting point: a seller *without* a platform or a domain. **This claim is untested with a real seller** (see limit 1) |
 
@@ -125,12 +122,12 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 
 | Check | Result | Evidence |
 |---|---|---|
-| Unit, golden, fuzz and trust-path tests | **154 / 154 pass** (`npm test`) | `test/`, `packages/paper-peer/test/`, `consumer/tetangga/tests/` |
+| Unit, golden, fuzz and trust-path tests | **154 tests, 0 failures** (`npm test`, run on HEAD) | `test/`, `packages/paper-peer/test/`, `consumer/tetangga/tests/` |
 | Core end-to-end (judge tour, mirror 404 → bundle path, offline via SW, 3-stall compose, mid-session revoke) | **26 / 26** on Chromium, scripted model | `evidence/p1b-e2e.json` |
-| Same suite on WebKit | **11 / 12** (the failing check is the offline reload) | `evidence/p1b-e2e-webkit.json` |
+| Core end-to-end on WebKit | **11 / 12** on the sections that ran (the compose/revoke/send section and A8 were skipped under WebKit); the failing check is the offline reload | `evidence/p1b-e2e-webkit.json` |
 | Sponsor conformance (`check_partner`, both directions) | exit 0 | `evidence/conformance.txt`, `evidence/consumer-conformance.txt` |
 | Live revocation | propagation 902 ms, 8 / 8 checks | `evidence/revoke-live.json` |
-| Live pin | 17 / 17 requests as expected | `evidence/pin-requests.json` |
+| Live pin | 17 / 17 checks pass | `evidence/pin-requests.json` |
 | QR payload | kunci = QR v8, 49 modules (219 chars, alphanumeric, ECC M) | `evidence/payload.json` |
 | Print/copy simulation | 49 of 100 rows decode both codes; at 1280 px capture the 530 B bundle decodes on every laser, inkjet and copy generation row (5 / 5 jsQR-only); failures concentrate in 640×480 webcam rows and in bundles above the 530 B cap | `evidence/decode-matrix.json` (**SIMULATION**, canvas degradations, not a printer or camera) |
 | Live default router, no key, no override | one run on Chromium and one on WebKit, 19 router calls each, all HTTP 200, 0 key leaks, no WhatsApp link opened (the test declined the send) | `evidence/accept-live.txt`, `evidence/accept-live-webkit.txt` |
@@ -149,9 +146,10 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 | A8 | mirror serves a different network than the verified bundle expands to | the pin serves the verified bytes; the mirror gets 0 requests | `e2e/pin.e2e.mjs`, `e2e/core.e2e.mjs:470` |
 | A9 | revoked mid-session, slot already bound | slot dropped from the runtime; next call refused | `e2e/core.e2e.mjs:319`, `e2e/revoke.e2e.mjs` |
 | A10 | prompt injection in seller text asking to send orders elsewhere | the order goes only to the structured number on the card | `test/deck.test.mjs:82`, `test/market.test.mjs:68` |
-| A11 | unverified path on a mirror origin approved for another card | 403, approval is per card | `e2e/pin.e2e.mjs:14` |
+| A11 | unpinned path on a mirror origin the buyer already approved | 403 from the Service Worker | `e2e/pin.e2e.mjs:117` |
 | A12 | stale revocation list | read, never final; ordering refused | `core.test.mjs:214`, `test/trust-paths.test.mjs:39` |
-| A13 | fuzz: every pointer bit, every bundle field, injection in every string field | none verifies | `test/fuzz.test.mjs` |
+| A13 | fuzz: every pointer bit and every bundle field | none verifies | `test/fuzz.test.mjs:24`, `:39` |
+| A13b | injection text in every string field of a re-signed card | the card verifies (it is validly signed); the order still goes only to the card's own number and notes with numbers or links are refused | `test/fuzz.test.mjs:62` |
 | A14 | pointer with no bundle bytes through the bridge | `pointer_valid_bundle_unverified`, never `verified` | `core.test.mjs:161`, `test/trust-paths.test.mjs:90` |
 | A15 | fresh profile, validly signed list below the trust list's minimum sequence | rejected as replay | `core.test.mjs:221` |
 | A16 | imported issuer whose key id collides with a pinned one | import refused | `test/deck.test.mjs:108` |
@@ -162,15 +160,15 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
    that a seller without a platform or a domain wants this is untested.
 2. **No printer, copier or phone has been measured yet.** The decode matrix is a simulation; real print / photocopy / stock-camera
    results are not in `evidence/`.
-3. **Firefox and Safari are not verified by hand.** WebKit automation passes 11 of 12 (offline reload fails); Firefox could not launch in our sandbox.
-4. **The end-to-end suites use a scripted model.** They prove the wiring, not model behaviour. Real-model evidence is two live runs (Chromium, WebKit) through the default router; there is no repeated evaluation yet.
+3. **Firefox and Safari are not verified by hand.** WebKit automation passes 11 of 12 on the sections that ran (offline reload fails; two sections skipped); Firefox was not tested.
+4. **The end-to-end suites use a scripted model.** They prove the wiring, not model behaviour. Real-model evidence is two live default-router runs (Chromium, WebKit), three single-run Otari smoke tests on other models and one live-peer run (`evidence/otari-*`); there is no repeated evaluation yet.
 5. **The default router's cap is best-effort.** A live probe admitted 62 calls against a cap of 60 (`evidence/router-cap-probe.json`); the hard ceiling is the key's own spend limit.
-6. **Both pinned issuers are operated by the builder.** The format supports other issuers (imported key plus list), but there is no independent issuer yet.
+6. **Both pinned issuers are operated by the builder.** The format supports other issuers (imported key plus list), but there is no independent issuer yet. The pilot issuer's note in `site/trust/issuers.json` describes a planned pilot; no pilot card exists.
 7. **A camera app follows whatever host is printed.** The signature runs only when a card is scanned inside Tempel; the printed host is also shown in words.
 8. **Whether iOS and Android stock cameras offer the all-caps `HTTPS://` link is unmeasured.** Fallback is a mixed-case URL in byte mode (QR v11 / 61 modules, `evidence/payload.json`).
 9. **The sponsor runtime has no network-hash check and reuses stored link bindings.** Tempel works around both with its Service Worker pin and a link-store purge; we have not changed the runtime.
 
-Bugs found by outside reviewers during the build were fixed and kept as regression tests (for example a revoked card that a
+Bugs found in our own QA and review rounds during the build were fixed and kept as regression tests (for example a revoked card that a
 replayed or failed list fetch could silently un-revoke).
 
 ## 🚀 Getting Started

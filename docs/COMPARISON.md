@@ -2,7 +2,7 @@
 
 Source for every "today" cell: the one-line description each team published in the sponsor's site list
 (`docs/agentic_websites.md` in `cognizant-ai-labs/agentic-web`, read 2026-12-01) and, where noted,
-a plain non-JavaScript fetch of the site. We did not run these sites against Tempel's cards, we did not audit their code, and
+a non-JavaScript fetch of the site for context. We did not run these sites against Tempel's cards, we did not audit their code, and
 a non-JavaScript fetch of a single-page app can miss features. If a cell is wrong, the team's own page wins.
 
 | Site | What it does today (their words, shortened) | What Tempel adds | What we did not verify |
@@ -15,9 +15,9 @@ a non-JavaScript fetch of a single-page app can miss features. If a cell is wron
 
 ## How to read the difference
 
-- **Verification sites** (NandaSeal, Gatehouse, Pinned) check things that are already published at a URL. Tempel's card
+- **Gatehouse and Pinned** crawl or index networks already published at a URL; **NandaSeal** verifies manifest files in the browser (we did not check whether they must be published). Tempel's card
   carries what a verifier needs inside the paper, so the check works for something that was never published.
-- **Directories** (Agent Atlas, Gatehouse) answer "which sites exist"; they start from domains. Tempel answers "this sheet in my hand
+- **Directories** (Agent Atlas, Gatehouse) answer "which sites exist"; whether Atlas can list a seller with no URL is unverified. Tempel answers "this sheet in my hand
   — is it genuine, is it still valid, and can I talk to it".
 - **Storefronts** (Kasirku) are one seller's site. Tempel is a format plus a verifier: any issuer can sign cards for any
   seller, and any other agentic site can call `verify_card`.
@@ -25,7 +25,7 @@ a non-JavaScript fetch of a single-page app can miss features. If a cell is wron
 ## Where we are weaker
 
 - No real seller, no issuer other than the builder, no measured printer / copier / phone results (README, "Honest limits").
-- The field has a crowded trust and verification lane (we count roughly 14 of the 51 listed sites); a judge who sees "signed manifest" will see many.
+- The field has a crowded trust and verification lane (our reading of the 51 listed rows: roughly 14 sit there — NandaSeal, Pinned, AegisWeave, TrustDesk, Gatehouse, Agent Atlas, Rayo, FactGate, AgentGuard, Agent Customs, RungLab Trust Peer, ScopeGate Studio, Agent Crash Test, Brief Desk); a judge who sees "signed manifest" will see many.
   The difference we rely on is paper plus revocation, shown on the live `/judge` stamp tour and in the end-to-end evidence.
 - A signed QR is still a signed link plus a bundle; what is novel is that the bundle and the signature travel together and
   survive a photocopy, not the cryptography itself (plain ECDSA P-256 via WebCrypto).
