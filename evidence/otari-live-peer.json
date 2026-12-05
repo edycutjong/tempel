@@ -1,0 +1,66 @@
+{
+  "ran_at": "2026-12-05T16:28:59.870Z",
+  "origin": "https://tempel.edycu.dev",
+  "router": "https://api.otari.ai/api/v1",
+  "model": "google/gemini-3.7-flash",
+  "question": "Tolong tanya langsung ke warung Bu Sari (slot 1): kalau saya mau pesan 12 porsi nasi uduk untuk besok pagi, ada syaratnya?",
+  "state": "verified",
+  "revocation": "fresh",
+  "seq": 4,
+  "reply": "Berikut informasi dan syarat pemesanan langsung dari **Nasi Uduk Bu Sari (DEMO)**:\n\n* **Syarat Pre-Order:** Untuk pesanan di atas 10 porsi (seperti 12 porsi), pemesanan wajib dilakukan **1 hari sebelumnya**.\n* **Jam Operasional:** Buka setiap hari pukul **06:00 – 21:00 WIB**.\n* **Lokasi:** Gang depan musala, dekat pangkalan ojek (DEMO).\n* **Proses Pemesanan:** Pesanan dikirimkan via WhatsApp ke nomor resmi yang tertera pada kartu terverifikasi melalui Tempel.\n\nTautan kartu lapak: [Nasi Uduk Bu Sari (DEMO)](https://tempel.edycu.dev/K/AEDFUQX2HLA2AAAAAAAAAALLCLYZA3AAH6IAAHY53BK2CJXSACIC5HSX6AQXQCKHLDW2Z63KZS2UD5FDFOPSJBSZ4VK6CRGXRHLERVY375XYKRT4UADVBEIWUCLDPMW53JHVUIIU6WBDEYOCGYA5MOM64OCWJ65D3HAKPWKJOKQJS3S6KRMJIQYHWNNTZEKG)\n\nJika Anda ingin langsung menyusun pesanan (pilihan menu dan jam pengambilan besok pagi), beri tahu rinciannya agar dapat saya hitungkan dan siapkan pesanannya.",
+  "consents": [
+    {
+      "peerOrigin": "kartu-1.edycu.dev",
+      "label": "lapak_1",
+      "request": "Syarat pre-order 12 porsi nasi uduk untuk besok pagi?"
+    }
+  ],
+  "log": [
+    {
+      "type": "link_required",
+      "reference": "lapak_1",
+      "slot": 1
+    }
+  ],
+  "routerCalls": [
+    {
+      "model": "google/gemini-3.7-flash",
+      "agent": "pasar"
+    },
+    {
+      "model": "google/gemini-3.7-flash",
+      "agent": "pasar"
+    },
+    {
+      "model": "google/gemini-3.7-flash",
+      "agent": "lapak"
+    },
+    {
+      "model": "google/gemini-3.7-flash",
+      "agent": "pasar"
+    }
+  ],
+  "kartu": [
+    {
+      "path": "/c/c1a0000000000001/agent-manifest.json",
+      "status": 200,
+      "fromSW": true
+    },
+    {
+      "path": "/c/c1a0000000000001/agent-manifest.json",
+      "status": 200,
+      "fromSW": true
+    },
+    {
+      "path": "/c/c1a0000000000001/lapak.network.json",
+      "status": 200,
+      "fromSW": true
+    },
+    {
+      "path": "/c/c1a0000000000001/links.json",
+      "status": 200,
+      "fromSW": true
+    }
+  ],
+  "violations": []
+}

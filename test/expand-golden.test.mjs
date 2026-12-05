@@ -51,5 +51,6 @@ test("caps bind the speaking agent: ungranted fields never reach the expanded fi
   assert.ok(!none.includes("06:00"), "no hours without hours");
   assert.ok(!none.includes("musala"), "no location without location");
   const all = JSON.stringify(expandBundle(b, 31, { iat: DEMO_IAT }).files);
-  for (const s of [b.w, "12000", "06:00", "musala", "pre-orders"]) assert.ok(all.includes(s), s);
+  for (const s of ["12000", "06:00", "musala", "pre-orders"]) assert.ok(all.includes(s), s);
+  assert.ok(!all.includes(b.w), "the WhatsApp number never enters a model-facing file, whatever the caps");
 });

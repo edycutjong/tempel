@@ -101,3 +101,18 @@ test("the published trust list pins the demo and pilot issuers with no private m
   assert.deepEqual(trust.issuers.map((i) => i.name), ["Tempel Demo Issuer (operated by the builder)", "Tempel Pilot Issuer (operated by the builder)"]);
   for (const i of trust.issuers) assert.match(i.kid, /^[0-9a-f]{8}$/);
 });
+
+test("A6/A15 across a reload: a replayed older list is refused by a fresh page with the persisted seq", async () => {
+  const w = await world(); // serves a seq-2 list
+  const store = {};
+  const seqStore = { load: () => ({ ...store }), save: (o) => Object.assign(store, o) };
+  const m1 = new Market({ issuers: w.market.issuers, fetchRevocationList: w.market.fetchRevocationList, now: () => NOW, seqStore });
+  await m1.loadCard({ text: w.cards.C1.t1, bundle: w.cards.C1.b1 });
+  assert.equal(store[w.kid], 2);
+  const old = await signRevocationList(w.keys.privateKey, { kid: w.kid, seq: 1, issued_at: "2026-12-05T00:00:00Z", next_update: "2027-01-31T00:00:00Z", revoked: [] });
+  const m2 = new Market({ issuers: w.market.issuers, fetchRevocationList: async () => old, now: () => NOW, seqStore });
+  const v = (await m2.loadCard({ text: w.cards.C1.t1, bundle: w.cards.C1.b1 })).verdict;
+  assert.equal(v.revocation.status, "unknown");
+  assert.match(v.revocation.detail, /replay/);
+  assert.equal(m2.prepareOrder({ slot: 1, items: [{ item_id: "nu", qty: 1 }] }).ok, false);
+});

@@ -55,7 +55,7 @@ const config = {
   installCommand: "",
   cleanUrls: false,
   trailingSlash: false,
-  rewrites: [{ source: "/K/:code", destination: "/index.html" }],
+  rewrites: [{ source: "/K/:code", destination: "/index.html" }, { source: "/api/llm/:path*", destination: "/api/llm" }],
   headers: [
     {
       source: "/((?!bridge/).*)",

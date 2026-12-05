@@ -17,7 +17,18 @@ export const App = {
       const res = await fetch(url, { credentials: "omit" });
       return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
     },
-    openWindow: (url) => (typeof window !== "undefined" ? window.open(url, "_blank", "noopener") : null),
+    // No "noopener" feature string: with it window.open() returns null and "opened" could never be
+    // known. The opener link is cut by hand instead.
+    openWindow: (url) => {
+      if (typeof window === "undefined") return null;
+      const w = window.open(url, "_blank");
+      if (w) { try { w.opener = null; } catch {} }
+      return w;
+    },
+    seqStore: {
+      load: () => { try { return JSON.parse(localStorage.getItem("tempel-revocation-seq-v1") || "{}"); } catch { return {}; } },
+      save: (o) => localStorage.setItem("tempel-revocation-seq-v1", JSON.stringify(o)),
+    },
   }),
   ready: null,
 };

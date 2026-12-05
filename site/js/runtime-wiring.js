@@ -40,8 +40,13 @@ export async function ensureServiceWorker(url = "/sw.js") {
   await navigator.serviceWorker.register(swScriptUrl(url), { scope: "/" });
   await navigator.serviceWorker.ready;
   if (!navigator.serviceWorker.controller) {
-    await new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
+    // A hard reload bypasses the SW for this page load; clients.claim() normally takes it back.
+    await Promise.race([
+      new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true })),
+      new Promise((resolve) => setTimeout(resolve, 8000)),
+    ]);
   }
+  return Boolean(navigator.serviceWorker.controller);
 }
 
 /** The network URL a verified card is pinned under: issuer mirror path, else the slot's virtual path. */
@@ -82,8 +87,13 @@ export function wireEngine(engine, market, hooks = {}) {
     const slot = slotOfReference(reference);
     log({ type: "link_required", reference, slot });
     if (!slot) return null;
+    // Without a controlling SW the runtime's peer fetches would bypass the pin and read the mirror's
+    // bytes unchecked — so no link at all (fail closed).
+    if (!navigator.serviceWorker?.controller) { log({ type: "link_refused", slot, reason: "no controlling Service Worker" }); return null; }
+    // Re-run the whole gate now (revocation may have landed since the scan).
+    await market.refresh();
     const entry = market.slots.get(slot);
-    if (!entry || entry.verdict.state !== "verified") return null; // the runtime treats null as "not linked"
+    if (!entry || entry.verdict.state !== "verified") { log({ type: "link_refused", slot, reason: entry?.verdict.state ?? "empty" }); return null; } // null = "not linked"
     const { networkUrl } = await pinCard(entry.verdict, slot, market.issuers);
     bound.set(slot, { cardId: entry.verdict.card_id, networkUrl });
     hooks.onLink?.(slot, networkUrl);
@@ -104,7 +114,7 @@ export function wireEngine(engine, market, hooks = {}) {
   };
 
   /** Unbind a slot everywhere the runtime keeps it (targeted drop). */
-  async function dropSlot(slot, { revokedCardId = null } = {}) {
+  async function dropSlot(slot, { revokedCardId = null, remember410 = true } = {}) {
     const b = bound.get(slot);
     const net = engine.top?.network;
     try { net?.setLink?.(`lapak_${slot}`, null); } catch (e) { log({ type: "setLink_failed", error: String(e) }); }
@@ -116,7 +126,7 @@ export function wireEngine(engine, market, hooks = {}) {
     }
     purgeStoredLinks(slot);
     bound.delete(slot);
-    if (revokedCardId) await swCall({ type: "revoke", cardId: revokedCardId });
+    if (revokedCardId) await swCall({ type: remember410 ? "revoke" : "unpin", cardId: revokedCardId });
   }
 
   // Whenever a bound slot's card stops being verified (revoked, expired, removed), drop it from
@@ -125,8 +135,8 @@ export function wireEngine(engine, market, hooks = {}) {
     for (const [slot, b] of [...bound]) {
       const e = market.slots.get(slot);
       if (!e || e.verdict.state !== "verified" || e.verdict.card_id !== b.cardId) {
-        const revokedCardId = e?.verdict.state === "revoked" ? b.cardId : null;
-        await dropSlot(slot, { revokedCardId });
+        // Any drop (revoked, expired, removed) purges the pin; only a revocation is remembered as 410.
+        await dropSlot(slot, { revokedCardId: b.cardId, remember410: e?.verdict.state === "revoked" });
         log({ type: "slot_dropped", slot, cardId: b.cardId, state: e?.verdict.state ?? "removed" });
       }
     }

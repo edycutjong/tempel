@@ -80,8 +80,8 @@ export function validateBundle(b) {
 
 async function pump(stream, bytes) {
   const writer = stream.writable.getWriter();
-  writer.write(bytes);
-  writer.close();
+  const written = writer.write(bytes).then(() => writer.close());
+  written.catch(() => {}); // surfaced through the reader below
   const chunks = [];
   let total = 0;
   const reader = stream.readable.getReader();
@@ -92,6 +92,7 @@ async function pump(stream, bytes) {
     if (total > MAX_JSON_BYTES) { await reader.cancel(); throw new Error("bundle: inflated size over limit"); }
     chunks.push(value);
   }
+  await written;
   const out = new Uint8Array(total);
   let o = 0;
   for (const c of chunks) { out.set(c, o); o += c.length; }

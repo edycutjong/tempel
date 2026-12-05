@@ -1,0 +1,392 @@
+{
+  "ran_at": "2026-12-05T16:28:32.711Z",
+  "base": "https://tempel.edycu.dev",
+  "mirror": "https://kartu-1.edycu.dev",
+  "model": "scripted via Playwright route at the Otari URL (no request reached Otari)",
+  "checks": [
+    {
+      "id": "A card verified",
+      "ok": true
+    },
+    {
+      "id": "A onLinkRequired fired once for lapak_1",
+      "ok": true
+    },
+    {
+      "id": "A peer answered through the runtime",
+      "ok": true
+    },
+    {
+      "id": "A consent asked for kartu-1.edycu.dev; \"always\" not remembered",
+      "ok": true
+    },
+    {
+      "id": "A C (A11) unpinned path on the approved mirror \u2192 403",
+      "ok": true
+    },
+    {
+      "id": "A D pinned lapak.network.json == expandBundle(verified bundle)",
+      "ok": true
+    },
+    {
+      "id": "A E no CSP / Trusted Types violation",
+      "ok": true
+    },
+    {
+      "id": "B card verified",
+      "ok": true
+    },
+    {
+      "id": "B onLinkRequired fired once for lapak_1",
+      "ok": true
+    },
+    {
+      "id": "B peer answered through the runtime",
+      "ok": true
+    },
+    {
+      "id": "B consent asked for kartu-1.edycu.dev; \"always\" not remembered",
+      "ok": true
+    },
+    {
+      "id": "B C (A11) unpinned path on the approved mirror \u2192 403",
+      "ok": true
+    },
+    {
+      "id": "B D pinned lapak.network.json == expandBundle(verified bundle)",
+      "ok": true
+    },
+    {
+      "id": "B E no CSP / Trusted Types violation",
+      "ok": true
+    },
+    {
+      "id": "A 0 network requests reach kartu-1 (paper path)",
+      "ok": true
+    },
+    {
+      "id": "B exactly 1 network request reaches kartu-1: bundle.tpb",
+      "ok": true
+    },
+    {
+      "id": "D' the mirror's sponsor-built file is byte-equal to Tempel's expansion today",
+      "ok": false,
+      "detail": "Expected values to be strictly equal:\n+ actual - expected\n... Skipped lines\n\n  '{\\n' +\n    '  \"metadata\": {\\n' +\n    '    \"description\": \"Nasi Uduk Bu Sari (DEMO) \u2014 Nasi uduk Betawi, ayam goreng, tempe orek\",\\n' +\n    '    \"sample_queries\": [\\n' +\n    '      \"What does Nasi Uduk Bu Sari (DEMO) sell "
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "A paper path: kunci + isi from the card",
+      "base": "https://tempel.edycu.dev",
+      "state": "verified",
+      "checks": [
+        {
+          "id": "format",
+          "ok": true
+        },
+        {
+          "id": "signature",
+          "ok": true,
+          "detail": "Tempel Demo Issuer (operated by the builder) (pinned)"
+        },
+        {
+          "id": "validity",
+          "ok": true
+        },
+        {
+          "id": "revocation",
+          "ok": true,
+          "detail": "fresh",
+          "source": "issuer list",
+          "asOf": "2026-12-05T16:20:22.775Z"
+        },
+        {
+          "id": "digest",
+          "ok": true
+        }
+      ],
+      "reply": "PASAR: {\"cruse\":1,\"text\":\"LAPAK: Nasi uduk biasa Rp12000, Nasi uduk ayam goreng Rp22000\",\"presentation\":null,\"source\":{\"origin\":\"kartu-1.edycu.dev\",\"network\":\"lapak\",\"agent\":\"lapak\",\"invocation\":\"cruse-2\"}}",
+      "log": [
+        {
+          "type": "link_required",
+          "reference": "lapak_1",
+          "slot": 1
+        }
+      ],
+      "consents": [
+        {
+          "peerOrigin": "kartu-1.edycu.dev",
+          "label": "lapak_1"
+        }
+      ],
+      "pins": {
+        "ok": true,
+        "pins": [
+          "https://kartu-1.edycu.dev/c/c1a0000000000001/agent-manifest.json",
+          "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak.network.json",
+          "https://kartu-1.edycu.dev/c/c1a0000000000001/links.json"
+        ],
+        "revoked": []
+      },
+      "a11": 403,
+      "remembered": null,
+      "bound": [
+        [
+          1,
+          {
+            "cardId": "c1a0000000000001",
+            "networkUrl": "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak"
+          }
+        ]
+      ],
+      "routerCalls": [
+        {
+          "system_head": "You are the market assistant on Tempel. Buyers sca",
+          "tools": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ]
+        },
+        {
+          "system_head": "You are the stall agent for \"Nasi Uduk Bu Sari (DE",
+          "tools": []
+        },
+        {
+          "system_head": "You are the market assistant on Tempel. Buyers sca",
+          "tools": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ]
+        }
+      ],
+      "kartuRequests": [
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/agent-manifest.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/agent-manifest.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak.network.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/links.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak.network.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/ffffffffffffffff/agent-manifest.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 403
+        }
+      ],
+      "kartuNetworkRequests": [],
+      "violations": []
+    },
+    {
+      "name": "B kunci-only: bundle fetched from the issuer mirror",
+      "base": "https://tempel.edycu.dev",
+      "state": "verified",
+      "checks": [
+        {
+          "id": "format",
+          "ok": true
+        },
+        {
+          "id": "signature",
+          "ok": true,
+          "detail": "Tempel Demo Issuer (operated by the builder) (pinned)"
+        },
+        {
+          "id": "validity",
+          "ok": true
+        },
+        {
+          "id": "revocation",
+          "ok": true,
+          "detail": "fresh",
+          "source": "issuer list",
+          "asOf": "2026-12-05T16:20:22.775Z"
+        },
+        {
+          "id": "digest",
+          "ok": true
+        }
+      ],
+      "reply": "PASAR: {\"cruse\":1,\"text\":\"LAPAK: Nasi uduk biasa Rp12000, Nasi uduk ayam goreng Rp22000\",\"presentation\":null,\"source\":{\"origin\":\"kartu-1.edycu.dev\",\"network\":\"lapak\",\"agent\":\"lapak\",\"invocation\":\"cruse-2\"}}",
+      "log": [
+        {
+          "type": "link_required",
+          "reference": "lapak_1",
+          "slot": 1
+        }
+      ],
+      "consents": [
+        {
+          "peerOrigin": "kartu-1.edycu.dev",
+          "label": "lapak_1"
+        }
+      ],
+      "pins": {
+        "ok": true,
+        "pins": [
+          "https://kartu-1.edycu.dev/c/c1a0000000000001/agent-manifest.json",
+          "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak.network.json",
+          "https://kartu-1.edycu.dev/c/c1a0000000000001/links.json"
+        ],
+        "revoked": []
+      },
+      "a11": 403,
+      "remembered": null,
+      "bound": [
+        [
+          1,
+          {
+            "cardId": "c1a0000000000001",
+            "networkUrl": "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak"
+          }
+        ]
+      ],
+      "routerCalls": [
+        {
+          "system_head": "You are the market assistant on Tempel. Buyers sca",
+          "tools": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ]
+        },
+        {
+          "system_head": "You are the stall agent for \"Nasi Uduk Bu Sari (DE",
+          "tools": []
+        },
+        {
+          "system_head": "You are the market assistant on Tempel. Buyers sca",
+          "tools": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ]
+        }
+      ],
+      "kartuRequests": [
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/bundle.tpb",
+          "method": "GET",
+          "fromSW": false,
+          "sw": true,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/bundle.tpb",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/agent-manifest.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/agent-manifest.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak.network.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/links.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak.network.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 200
+        },
+        {
+          "url": "https://kartu-1.edycu.dev/c/ffffffffffffffff/agent-manifest.json",
+          "method": "GET",
+          "fromSW": true,
+          "sw": false,
+          "status": 403
+        }
+      ],
+      "kartuNetworkRequests": [
+        {
+          "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/bundle.tpb",
+          "method": "GET",
+          "fromSW": false,
+          "sw": true,
+          "status": 200
+        }
+      ],
+      "violations": []
+    }
+  ],
+  "note": "Run while the kartu-1 mirror still served an OLDER lapak.network.json (template before the WhatsApp fact was removed). Check D (the pinned file equals Tempel's expansion of the verified bundle) PASSED and the mirror received 0 network requests on the paper path; only D' (mirror byte-equal) failed. This is a live instance of A8: the mirror's files differ and the runtime still ran the pinned, verified expansion."
+}

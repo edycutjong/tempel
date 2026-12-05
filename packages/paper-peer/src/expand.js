@@ -28,7 +28,9 @@ export function grantedFacts(bundle, caps, iat) {
   if (caps & CAPS.hours) facts.hours = hoursInWords(bundle.o, "en");
   if ((caps & CAPS.location) && bundle.l) facts.location = bundle.l;
   if (caps & CAPS.preorder) facts.preorder = "This stall takes pre-orders. The buyer's assistant (Tempel) places them; you do not.";
-  if (caps & CAPS.order_wa) facts.whatsapp = `+${bundle.w}`;
+  // The WhatsApp number (w) is deliberately NOT a fact: no model ever sees it. Only the page's
+  // send_order code reads it from the verified bundle (order_wa cap), so no reply can redirect it.
+  if (caps & CAPS.order_wa) facts.orders = "Orders go through Tempel to the number printed on the verified card.";
   return facts;
 }
 

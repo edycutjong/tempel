@@ -52,17 +52,20 @@ self.addEventListener("message", (event) => {
         if (!MIRROR_HOSTS.has(dir.host)) throw new Error(`not a Tempel mirror host: ${dir.host}`);
         if (cardIdFromPath(dir.pathname) !== msg.cardId) throw new Error("network URL does not belong to this card");
         const cache = await caches.open(PIN_CACHE);
+        const ALLOWED = new Set(["agent-manifest.json", "lapak.network.json", "links.json"]);
+        for (const name of Object.keys(msg.files)) if (!ALLOWED.has(name)) throw new Error(`refused pin file name: ${name}`);
         for (const [name, text] of Object.entries(msg.files)) {
           await cache.put(new URL(name, dir).href, json(text));
         }
         const revoked = await revokedSet();
         if (revoked.delete(msg.cardId)) await saveRevoked(revoked);
         reply({ ok: true, pinned: Object.keys(msg.files).map((n) => new URL(n, dir).href) });
-      } else if (msg.type === "revoke") {
+      } else if (msg.type === "revoke" || msg.type === "unpin") {
         const cache = await caches.open(PIN_CACHE);
         for (const req of await cache.keys()) {
           if (cardIdFromPath(new URL(req.url).pathname) === msg.cardId) await cache.delete(req);
         }
+        if (msg.type === "unpin") { reply({ ok: true }); return; }
         const revoked = await revokedSet();
         revoked.add(msg.cardId);
         await saveRevoked(revoked);

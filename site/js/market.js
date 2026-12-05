@@ -63,14 +63,16 @@ export class Market {
    * @param {()=>number} [deps.now] unix seconds
    * @param {(url)=>any} [deps.openWindow] window.open stand-in
    */
-  constructor({ issuers = [], fetchRevocationList = async () => null, fetchBundle = async () => null, now = () => Math.floor(Date.now() / 1000), openWindow = null } = {}) {
+  constructor({ issuers = [], fetchRevocationList = async () => null, fetchBundle = async () => null, now = () => Math.floor(Date.now() / 1000), openWindow = null, seqStore = null } = {}) {
     this.issuers = issuers;
     this.fetchRevocationList = fetchRevocationList;
     this.fetchBundle = fetchBundle;
     this.now = now;
     this.openWindow = openWindow;
     this.slots = new Map();
-    this.highestSeq = new Map();
+    // Anti-rollback state (A6/A15) survives reloads: highest seq seen per issuer kid.
+    this.seqStore = seqStore;
+    this.highestSeq = new Map(Object.entries(seqStore?.load?.() || {}));
     this.listeners = new Set();
     this.version = 0;
   }
@@ -89,6 +91,7 @@ export class Market {
     });
     if (!r.ok) return { status: "unknown", source: "rejected", detail: r.reason };
     this.highestSeq.set(kidHex, r.list.seq);
+    try { this.seqStore?.save?.(Object.fromEntries(this.highestSeq)); } catch {}
     return { status: r.status, list: r.list, source: "issuer list", asOf: r.list.issued_at, seq: r.list.seq };
   }
 
@@ -239,7 +242,7 @@ export class Market {
     if (v.revocation?.status !== "fresh") return { ok: false, reason: `revocation status ${v.revocation?.status || "unknown"} — ordering is refused until the issuer's list is fresh` };
     if (!items.length) return { ok: false, reason: "no items" };
     if (typeof note !== "string" || note.length > NOTE_MAX) return { ok: false, reason: `note must be at most ${NOTE_MAX} characters` };
-    if (/https?:|www\.|\d[\d\s-]{6,}\d/i.test(note)) return { ok: false, reason: "the note may not contain links or phone numbers" };
+    if (/https?:|www\.|[a-z0-9-]+\.[a-z]{2,}\/|wa\.me|\d[\d\s-]{6,}\d/i.test(note)) return { ok: false, reason: "the note may not contain links or phone numbers" };
     const p = pickup ? parsePickup(pickup) : null;
     if (pickup && !p) return { ok: false, reason: "pickup must be YYYY-MM-DDTHH:MM (WIB)" };
     if (p) {

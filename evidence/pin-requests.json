@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-05T16:17:42.847Z",
+  "ran_at": "2026-12-05T16:29:32.395Z",
   "base": "https://tempel.edycu.dev",
   "mirror": "https://kartu-1.edycu.dev",
   "model": "scripted via Playwright route at the Otari URL (no request reached Otari)",
@@ -94,9 +94,10 @@
         },
         {
           "id": "revocation",
-          "ok": false,
-          "detail": "unknown",
-          "source": "unreachable"
+          "ok": true,
+          "detail": "fresh",
+          "source": "issuer list",
+          "asOf": "2026-12-05T16:28:37.178Z"
         },
         {
           "id": "digest",
@@ -238,9 +239,10 @@
         },
         {
           "id": "revocation",
-          "ok": false,
-          "detail": "unknown",
-          "source": "unreachable"
+          "ok": true,
+          "detail": "fresh",
+          "source": "issuer list",
+          "asOf": "2026-12-05T16:28:37.178Z"
         },
         {
           "id": "digest",
