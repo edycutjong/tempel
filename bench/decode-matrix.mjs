@@ -109,7 +109,9 @@ try {
     const rows = [];
     let copy2Png = null;
     for (const card of cards) {
-      const svg = renderSheet({ bundle: card.bundle, kunci: card.kunci, isi: card.isi, card_id: card.card_id, issuer: card.issuer, iat: 1764954000, exp: 1780000000, caps: 31, band: "DEMO" });
+      // Printed dates come from the card's own signed pointer, so the sheet never prints a date its codes do not carry.
+      const signed = pp.parsePointer(pp.pointerFromText(card.kunci).bytes);
+      const svg = renderSheet({ bundle: card.bundle, kunci: card.kunci, isi: card.isi, card_id: card.card_id, issuer: card.issuer, iat: signed.iat, exp: signed.exp, caps: signed.caps, band: "DEMO" });
       const laser = await rasterSheet(svg, 1748); // 300 dpi across A5 width
       const inkjet = pixels(transform(await rasterSheet(svg, 874), { rot: 7, blur: 0.7, contrast: 1.1, scale: 0.86 }), { noise: 10, toner: false });
       const profiles = [["laser 300 dpi", laser], ["inkjet 150 dpi + 7° rotation", inkjet]];

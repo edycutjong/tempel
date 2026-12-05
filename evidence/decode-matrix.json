@@ -1,6 +1,6 @@
 {
  "label": "SIMULATION — Chromium canvas degradations, not a real printer, copier or camera (real rows still to be measured on real hardware)",
- "generated_at": "2026-12-05T16:52:23.553Z",
+ "generated_at": "2026-12-05T20:13:02.123Z",
  "chromium": "147.0.7727.15",
  "barcode_detector_available": true,
  "method": "bench/decode-matrix.mjs: site/js/sheet.js renders the A5 sheet; canvas filters simulate print + copy generations (blur 1.0 px, contrast 1.3, toner threshold, Gaussian noise σ14, 0.15% speckle, 0.3% dropout, 0.7° skew per generation); frames decoded by site/js/qr.js",
@@ -50,7 +50,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 140
+   "ms": 1312
   },
   {
    "card": "C1",
@@ -63,7 +63,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": true,
-   "ms": 420
+   "ms": 438
   },
   {
    "card": "C1",
@@ -76,7 +76,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 32
+   "ms": 33
   },
   {
    "card": "C1",
@@ -102,7 +102,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 32
+   "ms": 40
   },
   {
    "card": "C1",
@@ -115,7 +115,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": true,
-   "ms": 198
+   "ms": 196
   },
   {
    "card": "C1",
@@ -154,7 +154,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 33
+   "ms": 35
   },
   {
    "card": "C1",
@@ -167,7 +167,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": true,
-   "ms": 574
+   "ms": 636
   },
   {
    "card": "C1",
@@ -180,7 +180,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 27
+   "ms": 31
   },
   {
    "card": "C1",
@@ -191,432 +191,120 @@
    "capture": "webcam 640×480 + JPEG q0.7",
    "decoder": "jsQR only (BarcodeDetector deleted)",
    "engine_used": "jsQR",
-   "kunci": true,
-   "isi": true,
-   "ms": 40
-  },
-  {
-   "card": "C1",
-   "isi_bytes": 330,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 14,
-   "profile": "photocopy gen 2",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 37
-  },
-  {
-   "card": "C1",
-   "isi_bytes": 330,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 14,
-   "profile": "photocopy gen 2",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": true,
-   "ms": 590
-  },
-  {
-   "card": "C1",
-   "isi_bytes": 330,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 14,
-   "profile": "photocopy gen 2",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 28
-  },
-  {
-   "card": "C1",
-   "isi_bytes": 330,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 14,
-   "profile": "photocopy gen 2",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": true,
-   "ms": 41
-  },
-  {
-   "card": "C1",
-   "isi_bytes": 330,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 14,
-   "profile": "photocopy gen 3",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 38
-  },
-  {
-   "card": "C1",
-   "isi_bytes": 330,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 14,
-   "profile": "photocopy gen 3",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": true,
-   "ms": 300
-  },
-  {
-   "card": "C1",
-   "isi_bytes": 330,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 14,
-   "profile": "photocopy gen 3",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": false,
-   "isi": true,
-   "ms": 223
-  },
-  {
-   "card": "C1",
-   "isi_bytes": 330,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 14,
-   "profile": "photocopy gen 3",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": false,
-   "isi": true,
-   "ms": 187
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "laser 300 dpi",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 41
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "laser 300 dpi",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": true,
-   "ms": 513
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "laser 300 dpi",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 28
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "laser 300 dpi",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": false,
-   "ms": 238
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "inkjet 150 dpi + 7° rotation",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 62
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "inkjet 150 dpi + 7° rotation",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": true,
-   "ms": 465
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "inkjet 150 dpi + 7° rotation",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 28
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "inkjet 150 dpi + 7° rotation",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": false,
-   "isi": false,
-   "ms": 240
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 1",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 33
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 1",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": true,
-   "ms": 650
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 1",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 26
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 1",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": false,
-   "isi": true,
-   "ms": 252
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 2",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 40
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 2",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": true,
-   "ms": 622
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 2",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 26
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 2",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": true,
-   "ms": 54
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 3",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 37
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 3",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": true,
-   "ms": 666
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 3",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": false,
-   "isi": true,
-   "ms": 310
-  },
-  {
-   "card": "S530",
-   "isi_bytes": 530,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 18,
-   "profile": "photocopy gen 3",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": false,
-   "isi": false,
-   "ms": 270
-  },
-  {
-   "card": "S644",
-   "isi_bytes": 644,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 20,
-   "profile": "laser 300 dpi",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
    "ms": 42
   },
   {
-   "card": "S644",
-   "isi_bytes": 644,
+   "card": "C1",
+   "isi_bytes": 330,
    "kunci_qr_version": 8,
-   "isi_qr_version": 20,
-   "profile": "laser 300 dpi",
+   "isi_qr_version": 14,
+   "profile": "photocopy gen 2",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 41
+  },
+  {
+   "card": "C1",
+   "isi_bytes": 330,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 14,
+   "profile": "photocopy gen 2",
    "capture": "capture 1280 px + JPEG q0.8",
    "decoder": "jsQR only (BarcodeDetector deleted)",
    "engine_used": "jsQR",
    "kunci": true,
-   "isi": false,
-   "ms": 1021
+   "isi": true,
+   "ms": 623
   },
   {
-   "card": "S644",
-   "isi_bytes": 644,
+   "card": "C1",
+   "isi_bytes": 330,
    "kunci_qr_version": 8,
-   "isi_qr_version": 20,
-   "profile": "laser 300 dpi",
+   "isi_qr_version": 14,
+   "profile": "photocopy gen 2",
    "capture": "webcam 640×480 + JPEG q0.7",
    "decoder": "BarcodeDetector first",
    "engine_used": "BarcodeDetector",
    "kunci": true,
-   "isi": false,
-   "ms": 234
+   "isi": true,
+   "ms": 32
   },
   {
-   "card": "S644",
-   "isi_bytes": 644,
+   "card": "C1",
+   "isi_bytes": 330,
    "kunci_qr_version": 8,
-   "isi_qr_version": 20,
-   "profile": "laser 300 dpi",
+   "isi_qr_version": 14,
+   "profile": "photocopy gen 2",
    "capture": "webcam 640×480 + JPEG q0.7",
    "decoder": "jsQR only (BarcodeDetector deleted)",
    "engine_used": "jsQR",
    "kunci": true,
-   "isi": false,
-   "ms": 192
+   "isi": true,
+   "ms": 42
   },
   {
-   "card": "S644",
-   "isi_bytes": 644,
+   "card": "C1",
+   "isi_bytes": 330,
    "kunci_qr_version": 8,
-   "isi_qr_version": 20,
-   "profile": "inkjet 150 dpi + 7° rotation",
+   "isi_qr_version": 14,
+   "profile": "photocopy gen 3",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 39
+  },
+  {
+   "card": "C1",
+   "isi_bytes": 330,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 14,
+   "profile": "photocopy gen 3",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": true,
+   "ms": 323
+  },
+  {
+   "card": "C1",
+   "isi_bytes": 330,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 14,
+   "profile": "photocopy gen 3",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": false,
+   "isi": true,
+   "ms": 234
+  },
+  {
+   "card": "C1",
+   "isi_bytes": 330,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 14,
+   "profile": "photocopy gen 3",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": false,
+   "isi": true,
+   "ms": 191
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "laser 300 dpi",
    "capture": "capture 1280 px + JPEG q0.8",
    "decoder": "BarcodeDetector first",
    "engine_used": "BarcodeDetector",
@@ -625,6 +313,318 @@
    "ms": 35
   },
   {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "laser 300 dpi",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": true,
+   "ms": 502
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "laser 300 dpi",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 31
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "laser 300 dpi",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": false,
+   "ms": 230
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "inkjet 150 dpi + 7° rotation",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 53
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "inkjet 150 dpi + 7° rotation",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": true,
+   "ms": 566
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "inkjet 150 dpi + 7° rotation",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 32
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "inkjet 150 dpi + 7° rotation",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": false,
+   "isi": false,
+   "ms": 231
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 1",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 38
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 1",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": true,
+   "ms": 640
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 1",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 21
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 1",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": false,
+   "isi": true,
+   "ms": 239
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 2",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 39
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 2",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": true,
+   "ms": 615
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 2",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 24
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 2",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": true,
+   "ms": 35
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 3",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 37
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 3",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": true,
+   "ms": 591
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 3",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 32
+  },
+  {
+   "card": "S530",
+   "isi_bytes": 530,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 18,
+   "profile": "photocopy gen 3",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": false,
+   "isi": false,
+   "ms": 256
+  },
+  {
+   "card": "S644",
+   "isi_bytes": 644,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 20,
+   "profile": "laser 300 dpi",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 38
+  },
+  {
+   "card": "S644",
+   "isi_bytes": 644,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 20,
+   "profile": "laser 300 dpi",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": false,
+   "ms": 974
+  },
+  {
+   "card": "S644",
+   "isi_bytes": 644,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 20,
+   "profile": "laser 300 dpi",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": false,
+   "ms": 224
+  },
+  {
+   "card": "S644",
+   "isi_bytes": 644,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 20,
+   "profile": "laser 300 dpi",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": false,
+   "ms": 185
+  },
+  {
+   "card": "S644",
+   "isi_bytes": 644,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 20,
+   "profile": "inkjet 150 dpi + 7° rotation",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 33
+  },
+  {
    "card": "S644",
    "isi_bytes": 644,
    "kunci_qr_version": 8,
@@ -635,7 +635,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": true,
-   "ms": 334
+   "ms": 315
   },
   {
    "card": "S644",
@@ -661,7 +661,7 @@
    "engine_used": "jsQR",
    "kunci": false,
    "isi": false,
-   "ms": 256
+   "ms": 247
   },
   {
    "card": "S644",
@@ -674,7 +674,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 55
+   "ms": 51
   },
   {
    "card": "S644",
@@ -687,7 +687,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": true,
-   "ms": 921
+   "ms": 886
   },
   {
    "card": "S644",
@@ -700,7 +700,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 276
+   "ms": 269
   },
   {
    "card": "S644",
@@ -708,6 +708,58 @@
    "kunci_qr_version": 8,
    "isi_qr_version": 20,
    "profile": "photocopy gen 1",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": false,
+   "ms": 217
+  },
+  {
+   "card": "S644",
+   "isi_bytes": 644,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 20,
+   "profile": "photocopy gen 2",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 39
+  },
+  {
+   "card": "S644",
+   "isi_bytes": 644,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 20,
+   "profile": "photocopy gen 2",
+   "capture": "capture 1280 px + JPEG q0.8",
+   "decoder": "jsQR only (BarcodeDetector deleted)",
+   "engine_used": "jsQR",
+   "kunci": true,
+   "isi": false,
+   "ms": 1360
+  },
+  {
+   "card": "S644",
+   "isi_bytes": 644,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 20,
+   "profile": "photocopy gen 2",
+   "capture": "webcam 640×480 + JPEG q0.7",
+   "decoder": "BarcodeDetector first",
+   "engine_used": "BarcodeDetector",
+   "kunci": true,
+   "isi": true,
+   "ms": 35
+  },
+  {
+   "card": "S644",
+   "isi_bytes": 644,
+   "kunci_qr_version": 8,
+   "isi_qr_version": 20,
+   "profile": "photocopy gen 2",
    "capture": "webcam 640×480 + JPEG q0.7",
    "decoder": "jsQR only (BarcodeDetector deleted)",
    "engine_used": "jsQR",
@@ -720,65 +772,13 @@
    "isi_bytes": 644,
    "kunci_qr_version": 8,
    "isi_qr_version": 20,
-   "profile": "photocopy gen 2",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 45
-  },
-  {
-   "card": "S644",
-   "isi_bytes": 644,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 20,
-   "profile": "photocopy gen 2",
-   "capture": "capture 1280 px + JPEG q0.8",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": false,
-   "ms": 1398
-  },
-  {
-   "card": "S644",
-   "isi_bytes": 644,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 20,
-   "profile": "photocopy gen 2",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "BarcodeDetector first",
-   "engine_used": "BarcodeDetector",
-   "kunci": true,
-   "isi": true,
-   "ms": 32
-  },
-  {
-   "card": "S644",
-   "isi_bytes": 644,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 20,
-   "profile": "photocopy gen 2",
-   "capture": "webcam 640×480 + JPEG q0.7",
-   "decoder": "jsQR only (BarcodeDetector deleted)",
-   "engine_used": "jsQR",
-   "kunci": true,
-   "isi": false,
-   "ms": 225
-  },
-  {
-   "card": "S644",
-   "isi_bytes": 644,
-   "kunci_qr_version": 8,
-   "isi_qr_version": 20,
    "profile": "photocopy gen 3",
    "capture": "capture 1280 px + JPEG q0.8",
    "decoder": "BarcodeDetector first",
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 50
+   "ms": 44
   },
   {
    "card": "S644",
@@ -791,7 +791,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": true,
-   "ms": 1002
+   "ms": 989
   },
   {
    "card": "S644",
@@ -804,7 +804,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 312
+   "ms": 261
   },
   {
    "card": "S644",
@@ -815,9 +815,9 @@
    "capture": "webcam 640×480 + JPEG q0.7",
    "decoder": "jsQR only (BarcodeDetector deleted)",
    "engine_used": "jsQR",
-   "kunci": false,
+   "kunci": true,
    "isi": false,
-   "ms": 274
+   "ms": 218
   },
   {
    "card": "S570",
@@ -830,7 +830,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 56
+   "ms": 54
   },
   {
    "card": "S570",
@@ -843,7 +843,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 1045
+   "ms": 963
   },
   {
    "card": "S570",
@@ -856,7 +856,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 31
+   "ms": 35
   },
   {
    "card": "S570",
@@ -869,7 +869,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 234
+   "ms": 227
   },
   {
    "card": "S570",
@@ -882,7 +882,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 109
+   "ms": 86
   },
   {
    "card": "S570",
@@ -895,7 +895,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 878
+   "ms": 819
   },
   {
    "card": "S570",
@@ -908,7 +908,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 298
+   "ms": 261
   },
   {
    "card": "S570",
@@ -919,9 +919,9 @@
    "capture": "webcam 640×480 + JPEG q0.7",
    "decoder": "jsQR only (BarcodeDetector deleted)",
    "engine_used": "jsQR",
-   "kunci": false,
+   "kunci": true,
    "isi": false,
-   "ms": 257
+   "ms": 194
   },
   {
    "card": "S570",
@@ -934,7 +934,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 38
+   "ms": 36
   },
   {
    "card": "S570",
@@ -947,7 +947,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 1307
+   "ms": 1198
   },
   {
    "card": "S570",
@@ -960,7 +960,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 280
+   "ms": 264
   },
   {
    "card": "S570",
@@ -973,7 +973,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 234
+   "ms": 219
   },
   {
    "card": "S570",
@@ -986,7 +986,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 56
+   "ms": 57
   },
   {
    "card": "S570",
@@ -999,7 +999,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 1523
+   "ms": 1432
   },
   {
    "card": "S570",
@@ -1012,7 +1012,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 221
+   "ms": 213
   },
   {
    "card": "S570",
@@ -1025,7 +1025,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 176
+   "ms": 167
   },
   {
    "card": "S570",
@@ -1038,7 +1038,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 70
+   "ms": 66
   },
   {
    "card": "S570",
@@ -1051,7 +1051,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 1423
+   "ms": 1336
   },
   {
    "card": "S570",
@@ -1064,7 +1064,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 322
+   "ms": 305
   },
   {
    "card": "S570",
@@ -1090,7 +1090,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 1240
+   "ms": 1149
   },
   {
    "card": "S685",
@@ -1103,7 +1103,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 1112
+   "ms": 1068
   },
   {
    "card": "S685",
@@ -1116,7 +1116,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 334
+   "ms": 275
   },
   {
    "card": "S685",
@@ -1129,7 +1129,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 242
+   "ms": 222
   },
   {
    "card": "S685",
@@ -1142,7 +1142,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": true,
-   "ms": 53
+   "ms": 52
   },
   {
    "card": "S685",
@@ -1155,7 +1155,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 1010
+   "ms": 1207
   },
   {
    "card": "S685",
@@ -1168,7 +1168,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 310
+   "ms": 271
   },
   {
    "card": "S685",
@@ -1181,7 +1181,7 @@
    "engine_used": "jsQR",
    "kunci": false,
    "isi": false,
-   "ms": 261
+   "ms": 243
   },
   {
    "card": "S685",
@@ -1194,7 +1194,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 1593
+   "ms": 1486
   },
   {
    "card": "S685",
@@ -1207,7 +1207,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 1468
+   "ms": 1390
   },
   {
    "card": "S685",
@@ -1220,7 +1220,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 276
+   "ms": 266
   },
   {
    "card": "S685",
@@ -1233,7 +1233,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 241
+   "ms": 228
   },
   {
    "card": "S685",
@@ -1246,7 +1246,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 1498
+   "ms": 1419
   },
   {
    "card": "S685",
@@ -1259,7 +1259,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 1407
+   "ms": 1316
   },
   {
    "card": "S685",
@@ -1272,7 +1272,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 229
+   "ms": 215
   },
   {
    "card": "S685",
@@ -1285,7 +1285,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 187
+   "ms": 181
   },
   {
    "card": "S685",
@@ -1298,7 +1298,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 1514
+   "ms": 1442
   },
   {
    "card": "S685",
@@ -1311,7 +1311,7 @@
    "engine_used": "jsQR",
    "kunci": true,
    "isi": false,
-   "ms": 1412
+   "ms": 1381
   },
   {
    "card": "S685",
@@ -1324,7 +1324,7 @@
    "engine_used": "BarcodeDetector",
    "kunci": true,
    "isi": false,
-   "ms": 317
+   "ms": 320
   },
   {
    "card": "S685",
@@ -1337,7 +1337,7 @@
    "engine_used": "jsQR",
    "kunci": false,
    "isi": false,
-   "ms": 278
+   "ms": 274
   }
  ],
  "summary": {
@@ -1379,7 +1379,7 @@
   "S530 | photocopy gen 2 | webcam 640×480 + JPEG q0.7 | jsQR only (BarcodeDetector deleted)": "kunci ✓ isi ✓",
   "S530 | photocopy gen 3 | capture 1280 px + JPEG q0.8 | BarcodeDetector first": "kunci ✓ isi ✓",
   "S530 | photocopy gen 3 | capture 1280 px + JPEG q0.8 | jsQR only (BarcodeDetector deleted)": "kunci ✓ isi ✓",
-  "S530 | photocopy gen 3 | webcam 640×480 + JPEG q0.7 | BarcodeDetector first": "kunci ✗ isi ✓",
+  "S530 | photocopy gen 3 | webcam 640×480 + JPEG q0.7 | BarcodeDetector first": "kunci ✓ isi ✓",
   "S530 | photocopy gen 3 | webcam 640×480 + JPEG q0.7 | jsQR only (BarcodeDetector deleted)": "kunci ✗ isi ✗",
   "S644 | laser 300 dpi | capture 1280 px + JPEG q0.8 | BarcodeDetector first": "kunci ✓ isi ✓",
   "S644 | laser 300 dpi | capture 1280 px + JPEG q0.8 | jsQR only (BarcodeDetector deleted)": "kunci ✓ isi ✗",
@@ -1400,7 +1400,7 @@
   "S644 | photocopy gen 3 | capture 1280 px + JPEG q0.8 | BarcodeDetector first": "kunci ✓ isi ✓",
   "S644 | photocopy gen 3 | capture 1280 px + JPEG q0.8 | jsQR only (BarcodeDetector deleted)": "kunci ✓ isi ✓",
   "S644 | photocopy gen 3 | webcam 640×480 + JPEG q0.7 | BarcodeDetector first": "kunci ✓ isi ✗",
-  "S644 | photocopy gen 3 | webcam 640×480 + JPEG q0.7 | jsQR only (BarcodeDetector deleted)": "kunci ✗ isi ✗",
+  "S644 | photocopy gen 3 | webcam 640×480 + JPEG q0.7 | jsQR only (BarcodeDetector deleted)": "kunci ✓ isi ✗",
   "S570 | laser 300 dpi | capture 1280 px + JPEG q0.8 | BarcodeDetector first": "kunci ✓ isi ✓",
   "S570 | laser 300 dpi | capture 1280 px + JPEG q0.8 | jsQR only (BarcodeDetector deleted)": "kunci ✓ isi ✗",
   "S570 | laser 300 dpi | webcam 640×480 + JPEG q0.7 | BarcodeDetector first": "kunci ✓ isi ✓",
@@ -1408,7 +1408,7 @@
   "S570 | inkjet 150 dpi + 7° rotation | capture 1280 px + JPEG q0.8 | BarcodeDetector first": "kunci ✓ isi ✓",
   "S570 | inkjet 150 dpi + 7° rotation | capture 1280 px + JPEG q0.8 | jsQR only (BarcodeDetector deleted)": "kunci ✓ isi ✗",
   "S570 | inkjet 150 dpi + 7° rotation | webcam 640×480 + JPEG q0.7 | BarcodeDetector first": "kunci ✓ isi ✗",
-  "S570 | inkjet 150 dpi + 7° rotation | webcam 640×480 + JPEG q0.7 | jsQR only (BarcodeDetector deleted)": "kunci ✗ isi ✗",
+  "S570 | inkjet 150 dpi + 7° rotation | webcam 640×480 + JPEG q0.7 | jsQR only (BarcodeDetector deleted)": "kunci ✓ isi ✗",
   "S570 | photocopy gen 1 | capture 1280 px + JPEG q0.8 | BarcodeDetector first": "kunci ✓ isi ✓",
   "S570 | photocopy gen 1 | capture 1280 px + JPEG q0.8 | jsQR only (BarcodeDetector deleted)": "kunci ✓ isi ✗",
   "S570 | photocopy gen 1 | webcam 640×480 + JPEG q0.7 | BarcodeDetector first": "kunci ✓ isi ✗",

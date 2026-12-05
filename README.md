@@ -135,7 +135,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 | Live revocation | propagation 902 ms, 8 / 8 checks | `evidence/revoke-live.json` |
 | Live pin | 17 / 17 checks pass | `evidence/pin-requests.json` |
 | QR payload | kunci = QR v8, 49 modules (219 chars, alphanumeric, ECC M) | `evidence/payload.json` |
-| Print/copy simulation | 49 of 100 rows decode both codes; at 1280 px capture the 530 B bundle decodes on every laser, inkjet and copy generation row (5 / 5 jsQR-only); failures concentrate in 640×480 webcam rows and in bundles above the 530 B cap | `evidence/decode-matrix.json` (**SIMULATION**, canvas degradations, not a printer or camera) |
+| Print/copy simulation | 50 of 100 rows decode both codes; at 1280 px capture the 530 B bundle decodes on every laser, inkjet and copy generation row (5 / 5 jsQR-only); failures concentrate in 640×480 webcam rows and in bundles above the 530 B cap | `evidence/decode-matrix.json` (**SIMULATION**, canvas degradations, not a printer or camera) |
 | Live default router, no key, no override | one run on Chromium and one on WebKit, 19 router calls each, all HTTP 200, 0 key leaks, no WhatsApp link opened (the test declined the send) | `evidence/accept-live.txt`, `evidence/accept-live-webkit.txt` |
 
 ### Attacks defeated
