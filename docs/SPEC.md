@@ -24,7 +24,7 @@ copies its look is not.
 | 6 | 8 | `card_id` | random |
 | 14 | 4 | `iat` | unix seconds |
 | 18 | 4 | `exp` | unix seconds; `exp − iat` ≤ 400 days |
-| 22 | 2 | `caps` | bit0 `offer` (menu + prices) · bit1 `hours` · bit2 `order_wa` · bit3 `location` · bit4 `preorder`; other bits MUST be 0 |
+| 22 | 2 | `caps` | bit0 `offer` (menu + prices) · bit1 `hours` · bit2 `order_wa` · bit3 `location` · bit4 `preorder` (without it a verifier that orders SHOULD accept only pickups within 24 h; Tempel enforces this); other bits MUST be 0 |
 | 24 | 32 | `digest` | SHA-256 of the bundle bytes (§2) |
 | 56 | 1 + n | `url` | only if flags bit0: length n (1-96) then n bytes UTF-8, MUST start `https://` |
 | end | 64 | `sig` | ECDSA P-256 / SHA-256, raw `r‖s` (IEEE P1363), over `"tempel/card/v1\0"` ‖ bytes 0…end−1 |
