@@ -2,7 +2,7 @@
 // (agentify-website "Share reads"). It runs here, in a hidden frame on Tempel's origin, with
 // Tempel's own code. It returns only public data printed on the card itself, so every site may
 // call it ("*"). It cannot see anyone's cards in hand. No write is shared.
-import { Market, issuersFromTrustList } from "../js/market.js";
+import { Market, issuersFromTrustList, httpRevocationFetcher, localSeqStore } from "../js/market.js";
 
 class BridgeActions {
   static EVERY_SITE = ["*"];
@@ -25,21 +25,24 @@ class BridgeActions {
     });
   }
 
-  static async verifyCard(args) {
+  // Same fetcher and anti-rollback store as the page (this frame is on Tempel's origin), so a
+  // replayed older list is refused here too and a Service Worker offline copy is reported as one.
+  static async makeMarket() {
     const res = await fetch(new URL("../trust/issuers.json", import.meta.url), { cache: "no-cache" });
     const trust = res.ok ? await res.json() : { issuers: [] };
-    const market = new Market({
+    return new Market({
       issuers: issuersFromTrustList(trust),
-      fetchRevocationList: async (issuer) => {
-        if (!issuer.revocation_url) return null;
-        const r = await fetch(issuer.revocation_url, { cache: "no-store", credentials: "omit" });
-        return r.ok ? r.json() : null;
-      },
+      fetchRevocationList: httpRevocationFetcher(),
+      seqStore: localSeqStore(),
       fetchBundle: async (url) => {
         const r = await fetch(url, { credentials: "omit" });
         return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
       },
     });
+  }
+
+  static async verifyCard(args) {
+    const market = await BridgeActions.makeMarket();
     const v = await market.verify(args);
     return {
       state: v.state,
@@ -49,11 +52,12 @@ class BridgeActions {
       kid: v.kid ?? null,
       card_id: v.card_id ?? null,
       expires: v.exp ? new Date(v.exp * 1000).toISOString().slice(0, 10) : null,
-      revocation: v.revocation ? { status: v.revocation.status, as_of: v.revocation.asOf ?? null, reason: v.revocation.entry?.reason ?? null } : null,
+      revocation: v.revocation ? { status: v.revocation.status, source: v.revocation.source ?? null, offline_copy: Boolean(v.revocation.cached), as_of: v.revocation.asOf ?? null, reason: v.revocation.entry?.reason ?? null } : null,
       printed_host: v.printedHost ?? null,
       reason: v.reason ?? null,
     };
   }
 }
 
+export { BridgeActions };
 export const registerActions = BridgeActions.registerActions;

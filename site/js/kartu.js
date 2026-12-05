@@ -142,7 +142,7 @@ async function refresh() {
   $("#meter").value = bytes.length;
   $("#meter-text").textContent = `isi ${bytes.length} B / cap ${KARTU_CAP_BYTES} B · QR v${v}`;
   const over = bytes.length > KARTU_CAP_BYTES;
-  msg("#form-msg", over ? `Too big for a reliable big code after photocopying: ${bytes.length} B > ${KARTU_CAP_BYTES} B. Shorten the policy or the menu.` : state.issuer ? "Ready to sign." : "Create or load an issuer key to sign this card.", over ? "bad" : "");
+  msg("#form-msg", over ? `Too big: ${bytes.length} B > ${KARTU_CAP_BYTES} B, the largest big code that still decoded after 2 simulated photocopies (jsQR, 1280 px photo — evidence/decode-matrix.json). Shorten the policy or the menu.` : state.issuer ? "Ready to sign." : "Create or load an issuer key to sign this card.", over ? "bad" : "");
   $("#issue").disabled = over || !state.issuer;
   state.bundle = bundle;
   state.bytes = bytes;

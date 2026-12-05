@@ -283,6 +283,8 @@ const slots = (page) => page.evaluate(() => window.__tempel.market.cardsInHand()
   const c2id = await page.evaluate(() => window.__tempel.market.slots.get(2).verdict.card_id);
   await page.click(`[data-revoke='${c2id}']`);
   await page.waitForFunction(() => window.__tempel.market.slots.get(2).verdict.state === "revoked", null, { timeout: 15000 });
+  // The drop is logged after the Service Worker confirms the 410 pin; wait for it, don't race it.
+  await page.waitForFunction(() => window.__tempelLog.some((e) => e.type === "slot_dropped"), null, { timeout: 15000 }).catch(() => {});
   const dropped = await page.evaluate(() => window.__tempelLog.filter((e) => e.type === "slot_dropped").map((e) => e.slot));
   await page.fill("#ns-input", "AGAIN: tanya Pak Darto lagi");
   await page.press("#ns-input", "Enter");

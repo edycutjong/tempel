@@ -13,7 +13,7 @@ const PIN_CACHE = "tempel-pins-v1";
 // Offline: the app shell, the sponsor runtime, the trust list, fonts and the demo deck are
 // precached (list + content hash written by scripts/write-precache.mjs); revocation lists are
 // network-first with a cached copy, marked "offline-copy" so the page refuses orders on it.
-const PRECACHE_VERSION = "52201d8f8f36";
+const PRECACHE_VERSION = "8d8cf204616b";
 const SHELL_CACHE = `tempel-shell-${PRECACHE_VERSION}`;
 const LIST_CACHE = "tempel-lists-v1";
 const REVOCATION_PATH = /^\/api\/trust\/revocations\/[0-9a-f]{8}$/;
@@ -52,7 +52,9 @@ async function shell(request, url) {
   const cache = await caches.open(SHELL_CACHE);
   try {
     const res = await fetch(request);
-    if (res.ok && request.method === "GET" && !url.pathname.startsWith("/api/")) cache.put(request, res.clone());
+    // A scanned card's /K/<pointer> URL is never stored: it would grow the cache per card and keep
+    // a record of every card scanned on this device. /K/* is the page itself (index.html, precached).
+    if (res.ok && request.method === "GET" && !url.pathname.startsWith("/api/") && !/^\/K\//i.test(url.pathname)) cache.put(request, res.clone());
     return res;
   } catch (e) {
     const key = /^\/K\//i.test(url.pathname) || url.pathname === "/judge" ? "/index.html" : url.pathname === "/kartu" ? "/kartu.html" : url.pathname === "/" ? "/index.html" : url.pathname;

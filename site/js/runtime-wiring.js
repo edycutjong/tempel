@@ -121,6 +121,7 @@ export function wireEngine(engine, market, hooks = {}) {
     return networkUrl;
   };
 
+  const hostOf = (u) => { try { return new URL(u).host; } catch { return null; } };
   const defaultConsent = engine.onConsent;
   engine.onConsent = async (info) => {
     // Consent is per CARD, not per host: the runtime labels a link peer with its reference
@@ -134,12 +135,10 @@ export function wireEngine(engine, market, hooks = {}) {
       const v = e.verdict;
       info = { ...info, card: { slot, seller: v.bundle?.n, issuer: v.issuer?.name, issuerClass: v.issuer?.class, card_id: v.card_id, kid: v.kid, prices_as_printed: v.iat } };
     } else {
-      // Any other peer on a mirror host that is not a bound card: refuse without asking.
+      // Any other peer on a host that serves a bound card is not a card the buyer approved: refuse
+      // without asking (the Service Worker also answers 403 for every unpinned path there, A11).
       for (const [s2, b] of bound) {
-        if (info.peerOrigin && b.networkUrl.includes(info.peerOrigin)) {
-          const e = market.slots.get(s2);
-          if (!e || e.verdict.state !== "verified" || e.verdict.card_id !== b.cardId) { log({ type: "consent_denied", slot: s2 }); return "decline"; }
-        }
+        if (info.peerOrigin && hostOf(b.networkUrl) === String(info.peerOrigin).replace(/^https?:\/\//, "")) { log({ type: "consent_denied", slot: s2, peer: info.peerLabel }); return "decline"; }
       }
     }
     const answer = typeof defaultConsent === "function" ? await defaultConsent(info) : "decline";

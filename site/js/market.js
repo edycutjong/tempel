@@ -55,6 +55,29 @@ export function openAt(o, pickup) {
   return { ok: true };
 }
 
+/**
+ * The issuer's live revocation list over HTTP. The Service Worker answers from its offline copy
+ * only when the network fails and says so in a header; the copy is then marked so the page and
+ * the bridge report "offline copy" and ordering is refused.
+ */
+export function httpRevocationFetcher(fetchImpl = (...a) => fetch(...a)) {
+  return async (issuer) => {
+    if (!issuer.revocation_url) return null;
+    const res = await fetchImpl(issuer.revocation_url, { cache: "no-store", credentials: "omit" });
+    if (!res.ok) return null;
+    const list = await res.json();
+    return res.headers.get("x-tempel-cache") === "offline-copy" ? { __cached: true, list } : list;
+  };
+}
+
+/** Highest revocation seq seen per kid, kept in localStorage (anti-rollback across reloads). */
+export function localSeqStore(storage = globalThis.localStorage, key = "tempel-revocation-seq-v1") {
+  return {
+    load: () => { try { return JSON.parse(storage?.getItem(key) || "{}"); } catch { return {}; } },
+    save: (o) => { try { storage?.setItem(key, JSON.stringify(o)); } catch { /* storage blocked: min_seq floor still applies */ } },
+  };
+}
+
 export class Market {
   /**
    * @param {object} deps
@@ -454,14 +477,15 @@ export class Market {
     if (v.revocation?.cached) return { ok: false, reason: "offline: the revocation list is an offline copy — ordering needs a connection" };
     if (!items.length) return { ok: false, reason: "no items" };
     if (typeof note !== "string" || note.length > NOTE_MAX) return { ok: false, reason: `note must be at most ${NOTE_MAX} characters` };
-    if (/https?:|www\.|[a-z0-9-]+\.[a-z]{2,}\/|wa\.me|\d[\d\s-]{6,}\d/i.test(note)) return { ok: false, reason: "the note may not contain links or phone numbers" };
-    const p = pickup ? parsePickup(pickup) : null;
-    if (pickup && !p) return { ok: false, reason: "pickup must be YYYY-MM-DDTHH:MM (WIB)" };
-    if (p) {
-      if (p.unix < this.now() - 300) return { ok: false, reason: "pickup time is in the past" };
-      const open = openAt(v.bundle.o, p);
-      if (!open.ok) return { ok: false, reason: `${v.bundle.n}: ${open.reason}` };
-    }
+    // Digit runs are tested with separators removed, so "0811.0000.000" or "(0811) 0000-000" is caught too.
+    if (/https?:|www\.|[a-z0-9-]+\.[a-z]{2,}\/|wa\.me/i.test(note) || /\d{7,}/.test(note.replace(/[\s.()\-\/+_]/g, ""))) return { ok: false, reason: "the note may not contain links or phone numbers" };
+    // A pickup is required: the card's own structured hours are the only check on when to come.
+    if (!pickup) return { ok: false, reason: "pickup time is required (YYYY-MM-DDTHH:MM, WIB) — it is checked against the hours on the card" };
+    const p = parsePickup(pickup);
+    if (!p) return { ok: false, reason: "pickup must be YYYY-MM-DDTHH:MM (WIB)" };
+    if (p.unix < this.now() - 300) return { ok: false, reason: "pickup time is in the past" };
+    const open = openAt(v.bundle.o, p);
+    if (!open.ok) return { ok: false, reason: `${v.bundle.n}: ${open.reason}` };
     const plan = this.planBasket({ items: items.map((i) => ({ ...i, slot })), pickup });
     if (!plan.ok) return { ok: false, reason: plan.refusals.map((x) => x.reason).join("; ") };
     const block = plan.stalls[0];
