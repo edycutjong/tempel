@@ -1,0 +1,368 @@
+{
+  "origin": "https://tempel.edycu.dev",
+  "ran_at": "2026-12-05T18:34:16.706Z",
+  "links": [
+    {
+      "page": "/",
+      "href": "#desk",
+      "ok": true,
+      "kind": "anchor"
+    },
+    {
+      "page": "/",
+      "href": "/",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/",
+      "href": "/kartu",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/",
+      "href": "/judge",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/",
+      "href": "https://ai.google.dev/gemini-api/docs/api-key",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/",
+      "href": "https://aistudio.google.com/apikey",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/",
+      "href": "https://console.groq.com/keys",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/",
+      "href": "https://platform.openai.com/api-keys",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/",
+      "href": "https://console.anthropic.com/settings/keys",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/",
+      "href": "https://openrouter.ai/settings/keys",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/",
+      "href": "https://otari.ai/dashboard#/keys",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/judge",
+      "href": "#desk",
+      "ok": true,
+      "kind": "anchor"
+    }
+  ],
+  "classes": [
+    {
+      "sig": "/|a||skip",
+      "label": "Skip to the desk",
+      "error": "elementHandle.hover: Timeout 3000ms exceeded."
+    },
+    {
+      "sig": "/|a||wordmark",
+      "label": "Tempel",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|a||",
+      "label": "Make a card",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|button|button|btn btn-ghost btn-small",
+      "label": "⚙ Settings",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|button|button|btn",
+      "label": "Use camera",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|button|button|deck-card",
+      "label": "C1 · demo",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|summary||",
+      "label": "Paste a card's text instead (T",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|textarea|textarea|",
+      "label": "paste-text",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|button|submit|btn btn-small",
+      "label": "Check",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|button|submit|ns-devtoggle",
+      "label": "⚙ Developer",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|input|text|ns-input",
+      "label": "ns-input",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|button|submit|ns-send",
+      "label": "Send",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|button|submit|",
+      "label": "New chat",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|select|select-one|",
+      "label": "Custom / unsaved",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|input|password|",
+      "label": "ns-key",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|button|button|",
+      "label": "Connect with Otari",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|input|text|",
+      "label": "ns-profile-name",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/|button|submit|ghost",
+      "label": "Save setup",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|a||skip",
+      "label": "Skip to the desk",
+      "error": "elementHandle.hover: Timeout 3000ms exceeded."
+    },
+    {
+      "sig": "/judge|a||wordmark",
+      "label": "Tempel",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|a||",
+      "label": "Make a card",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|button|btn btn-ghost btn-small",
+      "label": "⚙ Settings",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|button|deck-card",
+      "label": "C1 · genuine",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|button|btn btn-small btn-ghost",
+      "label": "Reset",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|summary||",
+      "label": "More refusals (untimed)",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|button|btn",
+      "label": "Load C1-C3",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|button|btn btn-ghost",
+      "label": "Put \"send it\" in the chat",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|textarea|textarea|",
+      "label": "paste-text",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|submit|btn btn-small",
+      "label": "Check",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|submit|ns-devtoggle",
+      "label": "⚙ Developer",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|input|text|ns-input",
+      "label": "ns-input",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|submit|ns-send",
+      "label": "Send",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|submit|",
+      "label": "New chat",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|select|select-one|",
+      "label": "Custom / unsaved",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|input|password|",
+      "label": "ns-key",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|button|",
+      "label": "Connect with Otari",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|input|text|",
+      "label": "ns-profile-name",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/judge|button|submit|ghost",
+      "label": "Save setup",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/kartu|a||wordmark",
+      "label": "Tempel",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/kartu|a||",
+      "label": "Scan cards",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/kartu|input|text|",
+      "label": "issuer-name",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/kartu|button|button|btn",
+      "label": "Create issuer key",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/kartu|input|time|",
+      "label": "09:00",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/kartu|input|checkbox|",
+      "label": "0",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/kartu|input|number|",
+      "label": "15000",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/kartu|button|button|btn btn-small btn-ghost",
+      "label": "×",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/kartu|textarea|textarea|",
+      "label": "Pesanan di atas 10 porsi sehar",
+      "hover": true,
+      "focus": true
+    }
+  ],
+  "findings": [],
+  "summary": {
+    "links": 12,
+    "dead": 0,
+    "classes": 47,
+    "errors": 2,
+    "findings": 0
+  }
+}
