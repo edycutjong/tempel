@@ -8,9 +8,12 @@
   "qr_modules": 49
  },
  "decode": {
-  "measured_at": "2026-12-05T19:31:09.449Z",
-  "decoder": "jsQR 1.4, sliding windows, on the exported images (native width and a 2x2 box-downscaled half width)",
-  "note": "pointer_valid_bundle_unverified = signature, issuer and expiry pass from the kunci alone; the bundle (isi) is not readable at this size, so a live scan fetches it from the issuer mirror and checks its digest",
+  "measured_at": "2026-12-05T19:49:06.273Z",
+  "decoder": "jsQR 1.4, sliding windows, on the exported images (native width and a 2x2 box-downscaled half width); a code counts only if the decoded text equals the card's own kunci URL / isi payload",
+  "states": {
+   "pointer_valid_bundle_unverified": "signature, issuer and expiry pass from the kunci alone; the isi (bundle) QR is not readable at this size",
+   "verified": "both codes decoded from the image; paper-peer checks format, signature, validity and digest from those bytes alone. No revocation list was supplied, so revocation is unchecked"
+  },
   "files": {
    "docs/assets/og-image.png": {
     "kunci_decodes_at_native_width": true,
@@ -37,25 +40,25 @@
     "paper_peer_state_from_decoded_bytes": "pointer_valid_bundle_unverified"
    },
    "docs/assets/devpost-gallery.png": {
-    "kunci_decodes_at_native_width": false,
-    "kunci_decodes_at_half_width": false,
+    "kunci_decodes_at_native_width": true,
+    "kunci_decodes_at_half_width": true,
     "isi_decodes_at_native_width": true,
-    "paper_peer_state_from_decoded_bytes": null
+    "paper_peer_state_from_decoded_bytes": "verified"
    },
    "docs/assets/devto-cover.png": {
-    "kunci_decodes_at_native_width": false,
+    "kunci_decodes_at_native_width": true,
     "kunci_decodes_at_half_width": false,
     "isi_decodes_at_native_width": false,
-    "paper_peer_state_from_decoded_bytes": null
+    "paper_peer_state_from_decoded_bytes": "pointer_valid_bundle_unverified"
    }
   }
  },
  "live_open": {
-  "measured_at": "2026-12-05T19:21:17.276Z",
-  "what": "opened the URL decoded from og-image.png on the live site in desktop Chromium (Playwright); NOT a phone camera scan",
-  "ms_to_verdict": 1635,
+  "measured_at": "2026-12-05T19:49:37.256Z",
+  "what": "opened C1's kunci URL — the exact string jsQR decoded from og-image.png — on the live site in desktop Chromium (Playwright, fresh context); NOT a phone camera scan",
+  "ms_to_verdict": 3052,
+  "ms_note": "one run, wall clock from navigation to the verdict text; not a benchmark",
   "state_shown": "verified",
   "excerpt": "ard — both codes in view — or load a photo. Use camera Load a photo of a card SESUAI ASLINYA · matches the original — Nasi Uduk Bu Sari (DEMO), issued by Tempel Demo Issuer (operated by the builder) Demo deck — "
- },
- "tools": "asset-pipeline scripts kept outside this repo; the card JSON is site/judge/cards/C1.json"
+ }
 }

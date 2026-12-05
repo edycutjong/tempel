@@ -2,7 +2,7 @@
   <h1>Tempel 🧾</h1>
   <p><em>An agent you can photocopy — a signed paper card that lets a stall with no website, no domain and no server join the open agentic web.</em></p>
 
-  <img src="docs/assets/readme-hero-animated.svg" alt="Tempel — A photocopy no phone has seen gets the violet stamp; its seller's agent answers — the seller runs no server." width="100%">
+  <img src="docs/assets/readme-hero-animated.svg" alt="Tempel — A photocopy never scanned before gets the violet stamp; its seller's agent answers — the seller runs no server." width="100%">
 
   <br/>
 
@@ -24,9 +24,9 @@
 
 ## 📸 See it in Action
 
-![Verify the card: a photocopied demo card, five checks in code with this card's real kid and digest, and the three verdict stamps — genuine, unknown issuer, revoked](docs/assets/devpost-gallery.png)
+![Verify the card: the demo card rendered as a photocopy, five checks in code with this card's real kid and digest, and the three verdict stamps — genuine, unknown issuer, revoked](docs/assets/devpost-gallery.png)
 
-The social card is itself a working card: the photocopy's kunci QR in [`docs/assets/og-image.png`](docs/assets/og-image.png) decodes from the image (jsQR, at 1200 and 2400 px wide), and opening the decoded URL on tempel.edycu.dev showed **SESUAI ASLINYA** (desktop Chromium, not a phone camera; [`evidence/social-card-qr.json`](evidence/social-card-qr.json)).
+The pictures are working cards, too. The gallery image above carries both codes: at its 2400 px export, jsQR reads the kunci and the isi, and paper-peer verifies the card from those decoded bytes alone (format, signature, validity, digest; no revocation list supplied). The social card's kunci QR decodes from [`docs/assets/og-image.png`](docs/assets/og-image.png) at 2400 px and after a 2× downscale, and from the 1200 px JPEG the site serves as `og:image` at full size only. Opening that decoded URL on tempel.edycu.dev showed **SESUAI ASLINYA** (desktop Chromium, not a phone camera). Per-image results: [`evidence/social-card-qr.json`](evidence/social-card-qr.json).
 
 Screenshots from the end-to-end runs are in [`evidence/p1b/`](evidence/p1b) (for example `judge-tour.png`, `consent-card.png`, `order-review.png`). Run the zero-key tour yourself: open **https://tempel.edycu.dev/judge**, tap the three sample sheets (genuine, look-alike from an unknown issuer, revoked) and watch each one get a verdict stamp. That tour only verifies cards; it sends no chat.
 
