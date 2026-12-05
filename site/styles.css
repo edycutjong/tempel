@@ -228,3 +228,9 @@ textarea, input[type="text"] { width: 100%; font: 400 15px var(--font-data); pad
 .step .deck-card img { width: 78px; }
 /* The sponsor chat sits in a 45% column here: chat full width, the agents panel under it. */
 .assistant .assistant-panels { grid-template-columns: minmax(0, 1fr); }
+/* The sponsor runtime's --ns-* tokens mapped to Tempel's (violet stays reserved for the stamp). */
+body #agent-app {
+  --ns-font: var(--font-body); --ns-bg: var(--paper); --ns-fg: var(--ink); --ns-primary: var(--ink); --ns-accent: var(--ink);
+  --ns-border: var(--rule); --ns-panelbg: var(--paper); --ns-msgbg: #F1F1EC; --ns-muted: var(--muted);
+  --ns-user-bg: var(--ink); --ns-user-fg: var(--paper);
+}

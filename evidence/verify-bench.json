@@ -1,0 +1,127 @@
+{
+  "label": "Chromium (Playwright, this Mac) on recorded deck images 1000 px wide; verify includes one live revocation-list fetch; NOT a phone",
+  "run_at": "2026-12-05T16:59:39.483Z",
+  "chromium": "147.0.7727.15",
+  "summary": {
+    "BarcodeDetector first | C1": {
+      "runs": 15,
+      "states": [
+        "verified"
+      ],
+      "engine": [
+        "BarcodeDetector"
+      ],
+      "decode_p50": 34,
+      "decode_p95": 1024,
+      "verify_p50": 284,
+      "verify_p95": 390,
+      "total_p50": 320,
+      "total_p95": 1414
+    },
+    "BarcodeDetector first | C2": {
+      "runs": 15,
+      "states": [
+        "verified"
+      ],
+      "engine": [
+        "BarcodeDetector"
+      ],
+      "decode_p50": 39,
+      "decode_p95": 42,
+      "verify_p50": 278,
+      "verify_p95": 296,
+      "total_p50": 317,
+      "total_p95": 338
+    },
+    "BarcodeDetector first | C3": {
+      "runs": 15,
+      "states": [
+        "verified"
+      ],
+      "engine": [
+        "BarcodeDetector"
+      ],
+      "decode_p50": 32,
+      "decode_p95": 39,
+      "verify_p50": 283,
+      "verify_p95": 308,
+      "total_p50": 314,
+      "total_p95": 340
+    },
+    "BarcodeDetector first | C1COPY": {
+      "runs": 15,
+      "states": [
+        "verified"
+      ],
+      "engine": [
+        "BarcodeDetector"
+      ],
+      "decode_p50": 54,
+      "decode_p95": 68,
+      "verify_p50": 285,
+      "verify_p95": 300,
+      "total_p50": 340,
+      "total_p95": 365
+    },
+    "jsQR only | C1": {
+      "runs": 15,
+      "states": [
+        "verified"
+      ],
+      "engine": [
+        "jsQR"
+      ],
+      "decode_p50": 218,
+      "decode_p95": 291,
+      "verify_p50": 283,
+      "verify_p95": 340,
+      "total_p50": 500,
+      "total_p95": 570
+    },
+    "jsQR only | C2": {
+      "runs": 15,
+      "states": [
+        "verified"
+      ],
+      "engine": [
+        "jsQR"
+      ],
+      "decode_p50": 129,
+      "decode_p95": 134,
+      "verify_p50": 279,
+      "verify_p95": 297,
+      "total_p50": 411,
+      "total_p95": 424
+    },
+    "jsQR only | C3": {
+      "runs": 15,
+      "states": [
+        "verified"
+      ],
+      "engine": [
+        "jsQR"
+      ],
+      "decode_p50": 124,
+      "decode_p95": 135,
+      "verify_p50": 281,
+      "verify_p95": 293,
+      "total_p50": 408,
+      "total_p95": 414
+    },
+    "jsQR only | C1COPY": {
+      "runs": 15,
+      "states": [
+        "verified"
+      ],
+      "engine": [
+        "jsQR"
+      ],
+      "decode_p50": 445,
+      "decode_p95": 500,
+      "verify_p50": 281,
+      "verify_p95": 331,
+      "total_p50": 730,
+      "total_p95": 806
+    }
+  }
+}

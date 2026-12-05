@@ -1,9 +1,9 @@
 {
   "base": "http://localhost:8194",
-  "run_at": "2026-12-05T16:57:25.705Z",
+  "run_at": "2026-12-05T17:00:03.296Z",
   "model": "SCRIPTED (Playwright fulfils the Otari endpoint; no model was called)",
   "pickup": "2026-12-06T19:00",
-  "passed": 23,
+  "passed": 26,
   "failed": 0,
   "checks": [
     {
@@ -18,7 +18,7 @@
     {
       "id": "S1 every deck image decodes BOTH codes with jsQR only and lands in its documented state",
       "ok": true,
-      "detail": "C1:verified:284ms C2:verified:146ms C3:verified:133ms C2V:verified:141ms C1NM:verified:222ms C1COPY:verified:459ms F1:unknown_issuer:135ms F2:forged:243ms F3:expired:124ms F4:verified:124ms C4:revoked:125ms"
+      "detail": "C1:verified:303ms C2:verified:136ms C3:verified:129ms C2V:verified:138ms C1NM:verified:226ms C1COPY:verified:458ms F1:unknown_issuer:134ms F2:forged:228ms F3:expired:132ms F4:verified:125ms C4:revoked:130ms"
     },
     {
       "id": "S1 no CSP / Trusted Types violation",
@@ -70,7 +70,7 @@
     {
       "id": "S4 A9 revoked mid-session: slot dropped from the runtime; the next lapak_2 call is refused with the issuer's reason (not 'did not link')",
       "ok": true,
-      "detail": "PASAR-AGAIN: Error from tool 'lapak_2': Refused by Tempel: card 827e4fd774229979 (slot 2) is DICABUT (revoked) by Judge sandbox issuer (this tab only): \"seller moved — card withdrawn\". Do not use this stall; re-plan with"
+      "detail": "PASAR-AGAIN: Error from tool 'lapak_2': Refused by Tempel: card 57401a9dd078e4ad (slot 2) is DICABUT (revoked) by Judge sandbox issuer (this tab only): \"seller moved — card withdrawn\". Do not use this stall; re-plan with"
     },
     {
       "id": "S4 send_order review dialog carries the card's own number, the code-built text and the print date",
@@ -103,6 +103,18 @@
     {
       "id": "S5 no CSP / Trusted Types violation",
       "ok": true
+    },
+    {
+      "id": "S6 real demo deck: per-card consent names Pak Darto (DEMO) + Tempel Demo Issuer; violet stamps x3",
+      "ok": true
+    },
+    {
+      "id": "S6 A8 tampered mirror files: 0 requests reach them; the peer ran from the pinned expansion of the verified bytes",
+      "ok": true
+    },
+    {
+      "id": "S6 no CSP / Trusted Types violation",
+      "ok": true
     }
   ],
   "results": {
@@ -110,71 +122,71 @@
       "C1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 284,
+        "ms": 303,
         "state": "verified"
       },
       "C2": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 146,
+        "ms": 136,
         "state": "verified"
       },
       "C3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 133,
+        "ms": 129,
         "state": "verified"
       },
       "C2V": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 141,
+        "ms": 138,
         "state": "verified"
       },
       "C1NM": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 222,
+        "ms": 226,
         "state": "verified"
       },
       "C1COPY": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 459,
+        "ms": 458,
         "state": "verified"
       },
       "F1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 135,
+        "ms": 134,
         "state": "unknown_issuer"
       },
       "F2": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 243,
+        "ms": 228,
         "state": "forged"
       },
       "F3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 124,
+        "ms": 132,
         "state": "expired"
       },
       "F4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 124,
+        "ms": 125,
         "state": "verified"
       },
       "C4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 125,
+        "ms": 130,
         "state": "revoked"
       }
     },
-    "tourMs": 1010,
+    "tourMs": 1015,
     "offline": {
       "state": "verified",
       "src": "paper",
