@@ -203,13 +203,14 @@ node packages/paper-peer/bin/paper-peer.mjs --help
 
 ```bash
 npm test                 # unit, golden, fuzz, trust paths, consumer
+npm run lint             # syntax + Trusted-Types-sink hygiene, no dependencies
 npm run e2e:pin          # Service Worker pin against the live origin
 npm run e2e:revoke       # live revoke and refusal
 npm run e2e:consumer     # second-origin consumer
 npm run bench:payload    # QR payload sizes reproduce
 ```
 
-`.github/workflows/ci.yml` and `deploy.yml` skip every job while the repository is private, and run on their own once it is public.
+`.github/workflows/ci.yml` and `deploy.yml` skip every job while the repository is private, and run on their own once it is public (`security.yml` adds CodeQL, gitleaks and `npm audit`; Dependabot covers npm and Actions). Locally: `gitleaks detect -c .gitleaks.toml` is clean and `npm audit --omit=dev` reports 0 vulnerabilities on HEAD.
 
 ## 📁 Project Structure
 

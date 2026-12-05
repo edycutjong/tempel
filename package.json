@@ -2,7 +2,7 @@
   "name": "tempel",
   "private": true,
   "type": "module",
-  "description": "Tempel — signed paper agent cards for street stalls, on the open agentic web.",
+  "description": "Tempel \u2014 signed paper agent cards for street stalls, on the open agentic web.",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -21,7 +21,9 @@
     "smoke:otari": "node scripts/otari-smoke.mjs --model google/gemini-3.7-flash",
     "vercel:config": "node scripts/write-vercel-config.mjs",
     "e2e:revoke": "node e2e/revoke.e2e.mjs",
-    "revoke": "node scripts/revoke-demo.mjs"
+    "revoke": "node scripts/revoke-demo.mjs",
+    "lint": "node scripts/lint.mjs",
+    "audit:deps": "npm audit --omit=dev --audit-level=high"
   },
   "dependencies": {
     "@vercel/functions": "^3.12.1",

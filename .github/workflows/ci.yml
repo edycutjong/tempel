@@ -17,6 +17,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - name: Sponsor conformance check (agentify-website build_network.mjs --check)
         run: npm run check:network
       - name: Unit + golden + integrity tests
