@@ -1,0 +1,116 @@
+# Stage-1 conformance — 2026-12-05T16:21Z
+# sponsor tools: cognizant-ai-labs/agentic-web @ ffae6f2 skills/agentify-website (vendor/agentify-website, unmodified; vendor/agentify-website/runtime -> site/runtime)
+
+## build_network.mjs site/pasar.hocon --manifest site/agent-manifest.json --runtime site/runtime --check
+Network: pasar
+Front agent: pasar
+Agents: 2
+  - pasar: 4924 instruction chars (+1612 CRUSE context added by the runtime); tools: [kasir, lapak_1, lapak_2, lapak_3]
+  - kasir: 2593 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+Website tools from actions.agentTools: website_cards_in_hand, website_card_offer, website_plan_basket, website_send_order
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+WARNING: link_slots makes the chat ask the visitor for a URL and allows that origin for the whole page. Name the partner's full URL in tools instead.
+OK: these files are up to date:
+  - site/pasar.network.json
+  - site/agent-mcp.json
+  - site/.well-known/nsdeploy.json
+  - site/.well-known/nsdeploy-agent.json
+  - site/bridge/action-bridge.html
+  - site/bridge/agent-manifest.json
+exit=0
+
+## check_partner.mjs https://tempel.edycu.dev/pasar   (live; no --origin = what callers get)
+Partner network: https://tempel.edycu.dev/pasar
+Caller origin: any site. Pass --origin <this site's origin> to check yours.
+Read: https://tempel.edycu.dev/agent-manifest.json (200)
+Read: https://tempel.edycu.dev/pasar.network.json (200)
+Read: https://tempel.edycu.dev/links.json (200)
+Read: https://tempel.edycu.dev/bridge/action-bridge.html (200)
+Read: https://tempel.edycu.dev/runtime/action-bridge.js (200)
+Read: https://tempel.edycu.dev/bridge/agent-manifest.json (200)
+Read: https://tempel.edycu.dev/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads https://tempel.edycu.dev/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins and are in the partner's actions.agentTools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the market assistant on Tempel. Buyers scan signed paper cards from street-food stalls; you help them see what the stalls on their verified cards sell, compare prices as printed, and build a basket within budget."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - pasar (front agent): model google/gemini-3.7-flash, max_steps 12
+      link slot lapak_1, not bound
+      link slot lapak_2, not bound
+      link slot lapak_3, not bound
+  - kasir: model google/gemini-3.7-flash, max_steps 12
+      nothing beyond the partner's own agents
+  links.json: none
+
+A site that calls this network adds:
+  allowed_peers in agent-manifest.json: "https://tempel.edycu.dev"
+  tools of the calling agent: "https://tempel.edycu.dev/pasar"
+  link_labels in the .hocon: "https://tempel.edycu.dev/pasar": "Tempel" (suggested; write your own)
+  Tool name the model sees: pasar
+
+WARNING: pasar uses link slot "lapak_1": an unbound slot makes this site's chat ask the visitor for a URL.
+WARNING: pasar uses link slot "lapak_2": an unbound slot makes this site's chat ask the visitor for a URL.
+WARNING: pasar uses link slot "lapak_3": an unbound slot makes this site's chat ask the visitor for a URL.
+OK: https://tempel.edycu.dev/pasar can be called from other sites.
+exit=0
+
+## check_partner.mjs https://tempel.edycu.dev/pasar --origin https://kartu-1.edycu.dev   (live; a caller on another origin)
+Partner network: https://tempel.edycu.dev/pasar
+Caller origin: https://kartu-1.edycu.dev
+Read: https://tempel.edycu.dev/agent-manifest.json (200)
+Read: https://tempel.edycu.dev/pasar.network.json (200)
+Read: https://tempel.edycu.dev/links.json (200)
+Read: https://tempel.edycu.dev/bridge/action-bridge.html (200)
+Read: https://tempel.edycu.dev/runtime/action-bridge.js (200)
+Read: https://tempel.edycu.dev/bridge/agent-manifest.json (200)
+Read: https://tempel.edycu.dev/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads https://tempel.edycu.dev/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins and are in the partner's actions.agentTools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the market assistant on Tempel. Buyers scan signed paper cards from street-food stalls; you help them see what the stalls on their verified cards sell, compare prices as printed, and build a basket within budget."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - pasar (front agent): model google/gemini-3.7-flash, max_steps 12
+      link slot lapak_1, not bound
+      link slot lapak_2, not bound
+      link slot lapak_3, not bound
+  - kasir: model google/gemini-3.7-flash, max_steps 12
+      nothing beyond the partner's own agents
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "https://tempel.edycu.dev"
+  tools of the calling agent: "https://tempel.edycu.dev/pasar"
+  link_labels in the .hocon: "https://tempel.edycu.dev/pasar": "Tempel" (suggested; write your own)
+  Tool name the model sees: pasar
+
+WARNING: pasar uses link slot "lapak_1": an unbound slot makes this site's chat ask the visitor for a URL.
+WARNING: pasar uses link slot "lapak_2": an unbound slot makes this site's chat ask the visitor for a URL.
+WARNING: pasar uses link slot "lapak_3": an unbound slot makes this site's chat ask the visitor for a URL.
+OK: https://tempel.edycu.dev/pasar can be called from https://kartu-1.edycu.dev.
+exit=0
+
+## check_partner.mjs https://kartu-1.edycu.dev/c/c1a0000000000001/lapak --origin https://tempel.edycu.dev   (live issuer mirror)
+Partner network: https://kartu-1.edycu.dev/c/c1a0000000000001/lapak
+Caller origin: https://tempel.edycu.dev
+Read: https://kartu-1.edycu.dev/c/c1a0000000000001/agent-manifest.json (200)
+Read: https://kartu-1.edycu.dev/c/c1a0000000000001/lapak.network.json (200)
+Read: https://kartu-1.edycu.dev/c/c1a0000000000001/links.json (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge shares no actions, so it gets none of the partner's website_* tools and answers only from its instructions.
+Its front agent's instructions start: "You are the stall agent for "Nasi Uduk Bu Sari (DEMO)", materialised from a signed Tempel paper card (template v1)."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - lapak (front agent): model google/gemini-3.7-flash, max_steps 3
+      nothing beyond the partner's own agents
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "https://kartu-1.edycu.dev"
+  tools of the calling agent: "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak"
+  link_labels in the .hocon: "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak": "Nasi Uduk Bu Sari (DEMO)" (suggested; write your own)
+  Tool name the model sees: c_c1a0000000000001_lapak
+
+OK: https://kartu-1.edycu.dev/c/c1a0000000000001/lapak can be called from https://tempel.edycu.dev.
+exit=0

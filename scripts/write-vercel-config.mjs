@@ -39,10 +39,13 @@ const csp = [
   "worker-src 'self'",
   "base-uri 'none'",
   "form-action 'self'",
-  "frame-ancestors 'self'",
   "require-trusted-types-for 'script'",
   "trusted-types agentify-website tempel",
 ].join("; ");
+// The app may not be framed by others; the action bridge MUST be (other agentic websites load
+// /bridge/action-bridge.html in a hidden frame to call verify_card — sponsor check_partner.mjs).
+const appCsp = `${csp}; frame-ancestors 'self'`;
+const bridgeCsp = `${csp}; frame-ancestors *`;
 
 const cors = [{ key: "Access-Control-Allow-Origin", value: "*" }];
 const config = {
@@ -55,9 +58,9 @@ const config = {
   rewrites: [{ source: "/K/:code", destination: "/index.html" }],
   headers: [
     {
-      source: "/(.*)",
+      source: "/((?!bridge/).*)",
       headers: [
-        { key: "Content-Security-Policy", value: csp },
+        { key: "Content-Security-Policy", value: appCsp },
         { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=()" },
         { key: "Referrer-Policy", value: "no-referrer" },
         { key: "X-Content-Type-Options", value: "nosniff" },
@@ -65,7 +68,15 @@ const config = {
     },
     { source: "/(agent-manifest.json|pasar.network.json|pasar.hocon|links.json|agent-mcp.json)", headers: cors },
     { source: "/.well-known/(.*)", headers: cors },
-    { source: "/bridge/(.*)", headers: cors },
+    {
+      source: "/bridge/(.*)",
+      headers: [
+        ...cors,
+        { key: "Content-Security-Policy", value: bridgeCsp },
+        { key: "Referrer-Policy", value: "no-referrer" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+      ],
+    },
     { source: "/runtime/(.*)", headers: cors },
     { source: "/trust/(.*)", headers: [...cors, { key: "Cache-Control", value: "no-cache" }] },
     { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
