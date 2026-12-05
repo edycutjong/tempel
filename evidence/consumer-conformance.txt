@@ -1,0 +1,118 @@
+# Stage-1 conformance, second-origin consumer https://tetangga.edycu.dev — 2026-12-05T18:18Z
+# sponsor tools: cognizant-ai-labs/agentic-web @ ffae6f2 skills/agentify-website (vendor/agentify-website, unmodified)
+# runtime: consumer/tetangga/runtime is a real copy, byte-identical to site/runtime (test/consumer.test.mjs)
+
+## build_network.mjs consumer/tetangga/tetangga.hocon --manifest consumer/tetangga/agent-manifest.json --check
+Network: tetangga
+Front agent: tetangga
+Agents: 1
+  - tetangga: 4914 instruction chars (+1612 CRUSE context added by the runtime); tools: [https://tempel.edycu.dev/pasar, warung_c1]
+Website tools from actions.agentTools: website_get_site_state, website_check_card
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: pasar -> https://tempel.edycu.dev/pasar ("Tempel")
+WARNING: link_slots makes the chat ask the visitor for a URL and allows that origin for the whole page. Name the partner's full URL in tools instead.
+OK: these files are up to date:
+  - consumer/tetangga/tetangga.network.json
+  - consumer/tetangga/agent-mcp.json
+  - consumer/tetangga/.well-known/nsdeploy.json
+  - consumer/tetangga/.well-known/nsdeploy-agent.json
+  - consumer/tetangga/bridge/action-bridge.html
+  - consumer/tetangga/bridge/agent-manifest.json
+exit=0
+
+## check_partner.mjs https://tempel.edycu.dev/pasar --origin https://tetangga.edycu.dev   (the partner this site calls, checked as THIS origin)
+Partner network: https://tempel.edycu.dev/pasar
+Caller origin: https://tetangga.edycu.dev
+Read: https://tempel.edycu.dev/agent-manifest.json (200)
+Read: https://tempel.edycu.dev/pasar.network.json (200)
+Read: https://tempel.edycu.dev/links.json (200)
+Read: https://tempel.edycu.dev/bridge/action-bridge.html (200)
+Read: https://tempel.edycu.dev/runtime/action-bridge.js (200)
+Read: https://tempel.edycu.dev/bridge/agent-manifest.json (200)
+Read: https://tempel.edycu.dev/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads https://tempel.edycu.dev/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins and are in the partner's actions.agentTools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the market assistant on Tempel. Buyers scan signed paper cards from street-food stalls; you help them see what the stalls on their verified cards sell, compare prices as printed, and build a basket within budget."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - pasar (front agent): model google/gemini-3.7-flash, max_steps 12
+      link slot lapak_1, not bound
+      link slot lapak_2, not bound
+      link slot lapak_3, not bound
+  - kasir: model google/gemini-3.7-flash, max_steps 12
+      nothing beyond the partner's own agents
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "https://tempel.edycu.dev"
+  tools of the calling agent: "https://tempel.edycu.dev/pasar"
+  link_labels in the .hocon: "https://tempel.edycu.dev/pasar": "Tempel" (suggested; write your own)
+  Tool name the model sees: pasar
+
+WARNING: pasar uses link slot "lapak_1": an unbound slot makes this site's chat ask the visitor for a URL.
+WARNING: pasar uses link slot "lapak_2": an unbound slot makes this site's chat ask the visitor for a URL.
+WARNING: pasar uses link slot "lapak_3": an unbound slot makes this site's chat ask the visitor for a URL.
+OK: https://tempel.edycu.dev/pasar can be called from https://tetangga.edycu.dev.
+exit=0
+
+## check_partner.mjs https://tetangga.edycu.dev/tetangga   (this site's own live network, as any other site would call it)
+Partner network: https://tetangga.edycu.dev/tetangga
+Caller origin: any site. Pass --origin <this site's origin> to check yours.
+Read: https://tetangga.edycu.dev/agent-manifest.json (200)
+Read: https://tetangga.edycu.dev/tetangga.network.json (200)
+Read: https://tetangga.edycu.dev/links.json (200)
+Read: https://tetangga.edycu.dev/bridge/action-bridge.html (200)
+Read: https://tetangga.edycu.dev/runtime/action-bridge.js (200)
+Read: https://tetangga.edycu.dev/bridge/agent-manifest.json (200)
+Read: https://tetangga.edycu.dev/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads https://tetangga.edycu.dev/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins and are in the partner's actions.agentTools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the assistant on the Tetangga website, a demo neighbourhood noticeboard. You help neighbours with the notices on the board, with whether the Tempel paper card pinned to the board is genuine, and with what the stall on that card sells once the card has verified."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - tetangga (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      partner network https://tempel.edycu.dev/pasar (asks the visitor first)
+      link slot warung_c1, not bound
+  links.json: none
+
+A site that calls this network adds:
+  allowed_peers in agent-manifest.json: "https://tetangga.edycu.dev"
+  tools of the calling agent: "https://tetangga.edycu.dev/tetangga"
+  link_labels in the .hocon: "https://tetangga.edycu.dev/tetangga": "Tetangga" (suggested; write your own)
+  Tool name the model sees: tetangga
+
+WARNING: tetangga uses link slot "warung_c1": an unbound slot makes this site's chat ask the visitor for a URL.
+OK: https://tetangga.edycu.dev/tetangga can be called from other sites.
+exit=0
+
+## check_partner.mjs https://tetangga.edycu.dev/tetangga --origin https://tempel.edycu.dev   (Tempel as the caller)
+Partner network: https://tetangga.edycu.dev/tetangga
+Caller origin: https://tempel.edycu.dev
+Read: https://tetangga.edycu.dev/agent-manifest.json (200)
+Read: https://tetangga.edycu.dev/tetangga.network.json (200)
+Read: https://tetangga.edycu.dev/links.json (200)
+Read: https://tetangga.edycu.dev/bridge/action-bridge.html (200)
+Read: https://tetangga.edycu.dev/runtime/action-bridge.js (200)
+Read: https://tetangga.edycu.dev/bridge/agent-manifest.json (200)
+Read: https://tetangga.edycu.dev/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads https://tetangga.edycu.dev/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins and are in the partner's actions.agentTools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the assistant on the Tetangga website, a demo neighbourhood noticeboard. You help neighbours with the notices on the board, with whether the Tempel paper card pinned to the board is genuine, and with what the stall on that card sells once the card has verified."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - tetangga (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      partner network https://tempel.edycu.dev/pasar (on this site's origin: if it is this site's own network at a domain root, the runtime skips this call back)
+      link slot warung_c1, not bound
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "https://tetangga.edycu.dev"
+  tools of the calling agent: "https://tetangga.edycu.dev/tetangga"
+  link_labels in the .hocon: "https://tetangga.edycu.dev/tetangga": "Tetangga" (suggested; write your own)
+  Tool name the model sees: tetangga
+
+WARNING: tetangga uses link slot "warung_c1": an unbound slot makes this site's chat ask the visitor for a URL.
+OK: https://tetangga.edycu.dev/tetangga can be called from https://tempel.edycu.dev.
+exit=0

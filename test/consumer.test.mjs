@@ -112,8 +112,15 @@ test("vercel.json: strict CSP with Trusted Types, CORS * only on public agent fi
   assert.doesNotMatch(csp, /unsafe-eval|script-src[^;]*unsafe-inline/);
   assert.match(csp, /frame-src 'self' https:\/\/tempel\.edycu\.dev/); // Tempel's bridge frame
   assert.match(csp, /connect-src 'self' https:\/\/tempel\.edycu\.dev https:\/\/kartu-1\.edycu\.dev/);
-  const cors = cfg.headers.filter((h) => h.headers.some((x) => x.key === "Access-Control-Allow-Origin")).map((h) => h.source);
-  assert.deepEqual(cors.sort(), ["/(agent-manifest.json|tetangga.network.json|tetangga.hocon|links.json|agent-mcp.json)", "/.well-known/(.*)", "/bridge/(.*)", "/runtime/(.*)"].sort());
+  // Vercel serves every static file with Access-Control-Allow-Origin: * unless a header rule overrides it, so
+  // everything that is not a public agent file is pinned to this site's own origin.
+  const allow = (h) => h.headers.find((x) => x.key === "Access-Control-Allow-Origin")?.value;
+  const star = cfg.headers.filter((h) => allow(h) === "*").map((h) => h.source);
+  assert.deepEqual(star.sort(), ["/(agent-manifest.json|tetangga.network.json|tetangga.hocon|links.json|agent-mcp.json)", "/.well-known/(.*)", "/bridge/(.*)", "/runtime/(.*)"].sort());
+  const own = cfg.headers.filter((h) => allow(h) === "https://tetangga.edycu.dev");
+  assert.equal(own.length, 1);
+  for (const publicPath of ["agent-manifest.json", "tetangga.network.json", "links.json", ".well-known/nsdeploy.json", "bridge/bridge-actions.js", "runtime/engine.js"]) assert.doesNotMatch(`/${publicPath}`, new RegExp(`^${own[0].source}$`), publicPath);
+  for (const privatePath of ["index.html", "sw.js", "demo/cards.json", "js/verifier.js", "vendor/paper-peer/index.js"]) assert.match(`/${privatePath}`, new RegExp(`^${own[0].source}$`), privatePath);
   const bridge = cfg.headers.find((h) => h.source === "/bridge/(.*)").headers.find((h) => h.key === "Content-Security-Policy").value;
   assert.match(bridge, /frame-ancestors \*/);
 });
@@ -301,7 +308,7 @@ test("linker: the stall's consent never passes 'always' on; other peers keep the
   await engine.onLinkRequired({ reference: SLOT });
   assert.equal(await engine.onConsent({ peerLabel: SLOT, peerOrigin: MIRROR_HOST }), "allow");
   assert.equal(await engine.onConsent({ peerLabel: "Tempel", peerOrigin: "tempel.edycu.dev" }), "always"); // the partner: the runtime's card, the visitor's choice
-  assert.deepEqual(seen, [SLOT, "Tempel"]);
+  assert.deepEqual(seen, ["Nasi Uduk Bu Sari (DEMO) (card c1a0000000000001, verified on this page)", "Tempel"]); // the card names the verified seller, not the slot
 });
 
 test("linker: a consent for the slot before it is bound is declined; purgeStoredLinks only touches this slot", async () => {

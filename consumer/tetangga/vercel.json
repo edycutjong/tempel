@@ -28,6 +28,19 @@
       ]
     },
     {
+      "source": "/((?!agent-manifest\\.json|tetangga\\.network\\.json|tetangga\\.hocon|links\\.json|agent-mcp\\.json|\\.well-known/|bridge/|runtime/).*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://tetangga.edycu.dev"
+        },
+        {
+          "key": "Vary",
+          "value": "Origin"
+        }
+      ]
+    },
+    {
       "source": "/(agent-manifest.json|tetangga.network.json|tetangga.hocon|links.json|agent-mcp.json)",
       "headers": [
         {

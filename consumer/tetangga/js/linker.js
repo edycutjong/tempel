@@ -98,7 +98,7 @@ export function wireLinker(engine, { check, sw, storage = globalThis.localStorag
       log({ type: "consent_denied", state: r.state });
       throw new Error(refusalText(r));
     }
-    const answer = typeof defaultConsent === "function" ? await defaultConsent({ ...info, card: { seller: r.seller, issuer: r.issuer, card_id: r.card_id } }) : "decline";
+    const answer = typeof defaultConsent === "function" ? await defaultConsent({ ...info, peerLabel: `${r.seller} (card ${r.card_id}, verified on this page)`, card: { seller: r.seller, issuer: r.issuer, card_id: r.card_id } }) : "decline";
     log({ type: "consent", answer });
     if (answer !== "decline") {
       // The dialog waited for the visitor: the card may have been revoked meanwhile.

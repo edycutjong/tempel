@@ -1,0 +1,626 @@
+{
+  "ran_at": "2026-12-05T18:17:51.231Z",
+  "base": "https://tetangga.edycu.dev",
+  "partner": "https://tempel.edycu.dev/pasar",
+  "model": "SCRIPTED via a Playwright route at the Otari URL (https://api.otari.ai/api/v1/chat/completions); no request reached Otari and no real model chose these calls. Real-model behaviour is not measured here.",
+  "not_scripted": "the page, site.js's runtime boot, the consent cards (clicked in the DOM), Tempel's bridge frame and verify_card, the Service Worker pin, the live issuer list and signed revocation list, the kartu-1 mirror",
+  "ok": 31,
+  "total": 31,
+  "checks": [
+    {
+      "id": "A1 the page verified C1 itself on load: VERIFIED",
+      "ok": true
+    },
+    {
+      "id": "A2 all five checks passed (format, signature, validity, revocation, digest)",
+      "ok": true
+    },
+    {
+      "id": "A3 verdict facts: issuer list from tempel.edycu.dev, key fingerprint 5a42fa3a…, signed revocation list fresh, digest equal",
+      "ok": true
+    },
+    {
+      "id": "A4 the page runs its own vendored paper-peer (served from this origin)",
+      "ok": true
+    },
+    {
+      "id": "A5 to verify, the page asked Tempel for DATA only: the issuer list and the signed revocation list, no script or page",
+      "ok": true
+    },
+    {
+      "id": "A6 tampered copy (genuine kunci, altered bundle) → FORGED, digest DIFFERENT",
+      "ok": true
+    },
+    {
+      "id": "A7 the revoked demo card → REVOKED with the issuer's reason",
+      "ok": true
+    },
+    {
+      "id": "A8 C1 without the printed bundle → NOT VERIFIED (pointer_valid_bundle_unverified), no bytes to compare",
+      "ok": true
+    },
+    {
+      "id": "A9 checking C1 again → VERIFIED",
+      "ok": true
+    },
+    {
+      "id": "A10 strict CSP with Trusted Types is served; an innerHTML write on the page throws",
+      "ok": true
+    },
+    {
+      "id": "A11 CORS * only on public agent files; the demo cards, the Service Worker, the pages and the page scripts are pinned to this origin",
+      "ok": true
+    },
+    {
+      "id": "A12 the sponsor runtime booted under that CSP (assistant mounted, waiting for a key) and a Service Worker controls the page",
+      "ok": true
+    },
+    {
+      "id": "B1 the consent card named Tempel and its host before anything was sent",
+      "ok": true
+    },
+    {
+      "id": "B2 the card shows only the first 140 characters of the request (the printed card text follows, as disclosed on the page)",
+      "ok": true
+    },
+    {
+      "id": "B3 Tempel's bridge frame was loaded from its own origin after Allow",
+      "ok": true
+    },
+    {
+      "id": "B4 WITH the printed bundle text, Tempel's verify_card returned state verified (seller named, digest check passed)",
+      "ok": true
+    },
+    {
+      "id": "B5 WITHOUT the bundle text and the mirror unreachable, verify_card returned pointer_valid_bundle_unverified, never verified",
+      "ok": true
+    },
+    {
+      "id": "B6 WITHOUT the bundle text and the mirror reachable, the bridge fetched the bytes itself and digest-checked them (state recorded, not assumed)",
+      "ok": true
+    },
+    {
+      "id": "B7 the consumer's agent relayed Tempel's answer (the model never invented a verdict: the words come from the tool result)",
+      "ok": true
+    },
+    {
+      "id": "B8 the router calls show the runtime's real agents: tetangga front → pasar (Tempel's front agent) → website_verify_card",
+      "ok": true
+    },
+    {
+      "id": "B9 the page's greeting replaced the runtime's general one once a key is set",
+      "ok": true
+    },
+    {
+      "id": "B10 Tempel's script files were fetched only after the visitor allowed (bridge), none before",
+      "ok": true
+    },
+    {
+      "id": "C1 asking about the stall linked it: the runtime asked this page's resolver once for warung_c1, then a consent card named the card",
+      "ok": true
+    },
+    {
+      "id": "C2 the stall agent answered from the pinned bytes (menu from the verified bundle)",
+      "ok": true
+    },
+    {
+      "id": "C3 the Service Worker holds exactly the files expanded from the verified bundle; lapak.network.json equals expandBundle(verified bundle)",
+      "ok": true
+    },
+    {
+      "id": "C4 zero network requests for the stall's files reached kartu-1 (paper path: the mirror was not needed)",
+      "ok": true
+    },
+    {
+      "id": "C5 an unpinned path on the approved mirror is refused 403 by the Service Worker (approval is per card, not per origin)",
+      "ok": true
+    },
+    {
+      "id": "C6 'Always allow' is not remembered for the stall's host",
+      "ok": true
+    },
+    {
+      "id": "C7 the page said what it did: not linked before, linked from verified bytes after",
+      "ok": true
+    },
+    {
+      "id": "D1 with an issuer list that lacks the key the page shows UNKNOWN ISSUER and the stall is refused: no pin, no link, no request to the mirror",
+      "ok": true
+    },
+    {
+      "id": "E1 no CSP / Trusted Types violation and no page error anywhere in this run",
+      "ok": true
+    }
+  ],
+  "part_a": {
+    "verdict_on_load": "VERIFIED",
+    "checks_on_load": [
+      "pass · format",
+      "pass · signature Tempel Demo Issuer (operated by the builder) (pinned)",
+      "pass · validity",
+      "pass · revocation fresh",
+      "pass · digest"
+    ],
+    "facts_on_load": "Verified bythe paper-peer library, running in this pageIssuer listhttps://tempel.edycu.dev/trust/issuers.json (2 issuers, fetched 18:17:41 UTC)Issuer keySHA-256 5a42fa3adefcf971…Revocation listfresh, seq 5, online (signature verified), issued 2026-12-05T16:35ZBundle digestsigned 1dd855a126f20090… · computed 1dd855a126f20090… · equal",
+    "tempel_requests_on_load": [
+      "/trust/issuers.json",
+      "/api/trust/revocations/5a42fa3a"
+    ],
+    "cors": {
+      "/agent-manifest.json": "*",
+      "/tetangga.network.json": "*",
+      "/links.json": "*",
+      "/bridge/bridge-actions.js": "*",
+      "/demo/cards.json": "https://tetangga.edycu.dev",
+      "/sw.js": "https://tetangga.edycu.dev",
+      "/index.html": "https://tetangga.edycu.dev",
+      "/js/verifier.js": "https://tetangga.edycu.dev"
+    },
+    "response_headers": {
+      "csp": "default-src 'self'; script-src 'self'; style-src-elem 'self' 'sha256-cInCcVTzIwlAW/42yPHZKk4sbZHVNv7RM9LUQR14NT8='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://tempel.edycu.dev https://kartu-1.edycu.dev https://api.otari.ai https://eu.api.otari.ai https://otari.ai https://openrouter.ai https://api.openai.com https://api.anthropic.com https://api.groq.com https://generativelanguage.googleapis.com; frame-src 'self' https://tempel.edycu.dev; worker-src 'self'; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website tetangga; frame-ancestors 'self'"
+    },
+    "tamper": {
+      "word": "FORGED: does not match what the issuer signed",
+      "why": "bundle bytes do not match the signed digest",
+      "what": "a tampered copy (genuine kunci, altered bundle)",
+      "facts": "Verified bythe paper-peer library, running in this pageIssuer listhttps://tempel.edycu.dev/trust/issuers.json (2 issuers, fetched 18:17:43 UTC)Issuer keySHA-256 5a42fa3adefcf971…Revocation listnot reached (card stopped earlier)Bundle digestsigned 1dd855a126f20090… · computed 8abd1d23d31627af… · DIFFERENT"
+    },
+    "revoked": {
+      "word": "REVOKED by its issuer",
+      "why": "demo: card withdrawn",
+      "what": "a card its issuer revoked",
+      "facts": "Verified bythe paper-peer library, running in this pageIssuer listhttps://tempel.edycu.dev/trust/issuers.json (2 issuers, fetched 18:17:44 UTC)Issuer keySHA-256 5a42fa3adefcf971…Revocation listfresh, seq 5, online (signature verified), issued 2026-12-05T16:35ZBundle digestsigned 6331792c7f751e23… · computed 6331792c7f751e23… · equal"
+    },
+    "no_bundle": {
+      "word": "NOT VERIFIED: signed pointer only, no bundle bytes",
+      "why": "no bytes",
+      "what": "the card on the board, kunci only (no printed bundle)",
+      "facts": "Verified bythe paper-peer library, running in this pageIssuer listhttps://tempel.edycu.dev/trust/issuers.json (2 issuers, fetched 18:17:44 UTC)Issuer keySHA-256 5a42fa3adefcf971…Revocation listfresh, seq 5, online (signature verified), issued 2026-12-05T16:35ZBundle digestsigned 1dd855a126f20090… · no bytes to compare"
+    },
+    "again": {
+      "word": "VERIFIED"
+    },
+    "assistant_status": "Assistant connected to this page."
+  },
+  "part_b": {
+    "consent_card": {
+      "title": "🔗 Contact Tempel on your behalf?",
+      "sub": "tempel.edycu.dev · est. ~512 tokens",
+      "request": "“Check this Tempel card with verify_card: T1:$50LIBNSVNLO0000001005ODAOUITDR18V00ZY36$AP-49309+5C5BIA4Z71+AB3*LPMD6-MW-U7N5ZR4IGBP%ASV86JHH99”",
+      "buttons": [
+        "Allow",
+        "Always allow",
+        "Decline"
+      ]
+    },
+    "frames_seen": [
+      "https://tempel.edycu.dev/bridge/action-bridge.html"
+    ],
+    "verify_card_results": {
+      "with_bundle": {
+        "state": "verified",
+        "checks": [
+          {
+            "id": "format",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "id": "signature",
+            "ok": true,
+            "detail": "Tempel Demo Issuer (operated by the builder) (pinned)"
+          },
+          {
+            "id": "validity",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "id": "revocation",
+            "ok": true,
+            "detail": "fresh"
+          },
+          {
+            "id": "digest",
+            "ok": true,
+            "detail": null
+          }
+        ],
+        "seller": "Nasi Uduk Bu Sari (DEMO)",
+        "issuer": "Tempel Demo Issuer (operated by the builder)",
+        "kid": "5a42fa3a",
+        "card_id": "c1a0000000000001",
+        "expires": "2027-06-02",
+        "revocation": {
+          "status": "fresh",
+          "source": "online",
+          "offline_copy": false,
+          "as_of": "2026-12-05T16:35:54.211Z",
+          "reason": null
+        },
+        "printed_host": null,
+        "reason": null
+      },
+      "without_bundle_mirror_blocked": {
+        "state": "pointer_valid_bundle_unverified",
+        "checks": [
+          {
+            "id": "format",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "id": "signature",
+            "ok": true,
+            "detail": "Tempel Demo Issuer (operated by the builder) (pinned)"
+          },
+          {
+            "id": "validity",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "id": "revocation",
+            "ok": true,
+            "detail": "fresh"
+          },
+          {
+            "id": "digest",
+            "ok": false,
+            "detail": "no bytes"
+          }
+        ],
+        "seller": null,
+        "issuer": "Tempel Demo Issuer (operated by the builder)",
+        "kid": "5a42fa3a",
+        "card_id": "c1a0000000000001",
+        "expires": "2027-06-02",
+        "revocation": {
+          "status": "fresh",
+          "source": "online",
+          "offline_copy": false,
+          "as_of": "2026-12-05T16:35:54.211Z",
+          "reason": null
+        },
+        "printed_host": null,
+        "reason": null
+      },
+      "without_bundle_mirror_reachable": {
+        "state": "verified",
+        "checks": [
+          {
+            "id": "format",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "id": "signature",
+            "ok": true,
+            "detail": "Tempel Demo Issuer (operated by the builder) (pinned)"
+          },
+          {
+            "id": "validity",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "id": "revocation",
+            "ok": true,
+            "detail": "fresh"
+          },
+          {
+            "id": "digest",
+            "ok": true,
+            "detail": null
+          }
+        ],
+        "seller": "Nasi Uduk Bu Sari (DEMO)",
+        "issuer": "Tempel Demo Issuer (operated by the builder)",
+        "kid": "5a42fa3a",
+        "card_id": "c1a0000000000001",
+        "expires": "2027-06-02",
+        "revocation": {
+          "status": "fresh",
+          "source": "online",
+          "offline_copy": false,
+          "as_of": "2026-12-05T16:35:54.211Z",
+          "reason": null
+        },
+        "printed_host": null,
+        "reason": null
+      }
+    },
+    "consumer_replies": [
+      "TETANGGA: Tempel's own checker answered {\"cruse\":1,\"text\":\"TEMPEL-VERIFY {\\\"action\\\":\\\"https://tempel.edycu.dev/pasar#verify_card\\\",\\\"requestId\\\":\\\"b5659316-b42d-497f-ba6e-aaaccd1ed26c:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"state\\\":\\\"verified\\\",\\\"checks\\\":[{\\\"id\\\":\\\"format\\\",\\\"ok\\\":true,\\\"detail\\\":null},{\\\"id\\\":\\\"signature\\\",\\\"ok\\\":true,\\\"detail\\\":\\\"Tempel Demo Issuer (operated by the builder)",
+      "TETANGGA: Tempel's own checker answered {\"cruse\":1,\"text\":\"TEMPEL-VERIFY {\\\"action\\\":\\\"https://tempel.edycu.dev/pasar#verify_card\\\",\\\"requestId\\\":\\\"317fd23d-a7e1-4706-acda-85baf4ed2c7c:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"state\\\":\\\"pointer_valid_bundle_unverified\\\",\\\"checks\\\":[{\\\"id\\\":\\\"format\\\",\\\"ok\\\":true,\\\"detail\\\":null},{\\\"id\\\":\\\"signature\\\",\\\"ok\\\":true,\\\"detail\\\":\\\"Tempel Demo Issuer (o",
+      "TETANGGA: Tempel's own checker answered {\"cruse\":1,\"text\":\"TEMPEL-VERIFY {\\\"action\\\":\\\"https://tempel.edycu.dev/pasar#verify_card\\\",\\\"requestId\\\":\\\"30089682-43c0-4fa4-bc94-8eb522a7903c:0\\\",\\\"status\\\":\\\"succeeded\\\",\\\"result\\\":{\\\"state\\\":\\\"verified\\\",\\\"checks\\\":[{\\\"id\\\":\\\"format\\\",\\\"ok\\\":true,\\\"detail\\\":null},{\\\"id\\\":\\\"signature\\\",\\\"ok\\\":true,\\\"detail\\\":\\\"Tempel Demo Issuer (operated by the builder)"
+    ],
+    "mirror_bundle_requests_seen_by_the_browser": [
+      {
+        "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/bundle.tpb",
+        "status": "aborted-by-test-or-none"
+      },
+      {
+        "url": "https://kartu-1.edycu.dev/c/c1a0000000000001/bundle.tpb",
+        "status": 200
+      }
+    ],
+    "router_calls": [
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 0
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 1
+      },
+      {
+        "agent": "pasar",
+        "tools": [
+          "kasir",
+          "lapak_1",
+          "lapak_2",
+          "lapak_3",
+          "website_verify_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 0
+      },
+      {
+        "agent": "pasar",
+        "tools": [
+          "kasir",
+          "lapak_1",
+          "lapak_2",
+          "lapak_3",
+          "website_verify_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 1
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 2
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 0
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 1
+      },
+      {
+        "agent": "pasar",
+        "tools": [
+          "kasir",
+          "lapak_1",
+          "lapak_2",
+          "lapak_3",
+          "website_verify_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 0
+      },
+      {
+        "agent": "pasar",
+        "tools": [
+          "kasir",
+          "lapak_1",
+          "lapak_2",
+          "lapak_3",
+          "website_verify_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 1
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 2
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 0
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 1
+      },
+      {
+        "agent": "pasar",
+        "tools": [
+          "kasir",
+          "lapak_1",
+          "lapak_2",
+          "lapak_3",
+          "website_verify_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 0
+      },
+      {
+        "agent": "pasar",
+        "tools": [
+          "kasir",
+          "lapak_1",
+          "lapak_2",
+          "lapak_3",
+          "website_verify_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 1
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 2
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 0
+      },
+      {
+        "agent": "lapak",
+        "tools": [],
+        "tool_results_so_far": 0
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 1
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 0
+      },
+      {
+        "agent": "tetangga",
+        "tools": [
+          "pasar",
+          "warung_c1",
+          "website_get_site_state",
+          "website_check_card",
+          "render_cruse"
+        ],
+        "tool_results_so_far": 1
+      }
+    ]
+  },
+  "part_c": {
+    "link_before": "Not linked. Ask the assistant what the stall sells and it links the stall only after the card verifies here.",
+    "link_after": "Linked. The stall's agent was materialised from the bytes that verified on this page; its files are served from this origin's Service Worker pin (https://kartu-1.edycu.dev/c/c1a0000000000001/lapak).",
+    "consent_card": {
+      "title": "🔗 Contact Nasi Uduk Bu Sari (DEMO) (card c1a0000000000001, verified on this page) on your behalf?",
+      "sub": "kartu-1.edycu.dev · est. ~172 tokens",
+      "request": "“What is on the menu and what does it cost?”",
+      "buttons": [
+        "Allow",
+        "Always allow",
+        "Decline"
+      ]
+    },
+    "pins": {
+      "ok": true,
+      "pins": [
+        "https://kartu-1.edycu.dev/c/c1a0000000000001/agent-manifest.json",
+        "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak.network.json",
+        "https://kartu-1.edycu.dev/c/c1a0000000000001/links.json"
+      ],
+      "revoked": []
+    },
+    "a11_status": 403,
+    "mirror_network_requests": 0,
+    "link_log": [
+      {
+        "type": "link_required",
+        "reference": "warung_c1"
+      },
+      {
+        "type": "linked",
+        "networkUrl": "https://kartu-1.edycu.dev/c/c1a0000000000001/lapak",
+        "cardId": "c1a0000000000001"
+      },
+      {
+        "type": "consent",
+        "answer": "allow"
+      }
+    ],
+    "reply": "TETANGGA: {\"cruse\":1,\"text\":\"LAPAK: Nasi uduk biasa Rp12000, Nasi uduk ayam goreng Rp22000\",\"presentation\":null,\"source\":{\"origin\":\"kartu-1.edycu.dev\",\"network\":\"lapak\",\"agent\":\"lapak\",\"invocation\":\"cruse-2\"}}",
+    "refused_case": {
+      "reply": "TETANGGA: Error from tool 'warung_c1': Refused by this page: the card pinned to the board is not verified (unknown_issuer: issuer not in the trust list). Do not quote its stall; tell the visitor why.",
+      "log": [
+        {
+          "type": "link_required",
+          "reference": "warung_c1"
+        },
+        {
+          "type": "link_refused",
+          "reason": "unknown_issuer"
+        }
+      ],
+      "pins": []
+    }
+  }
+}
