@@ -1,8 +1,8 @@
 # What exists today → what's new here
 
 Source for every "today" cell: the one-line description each team published in the sponsor's site list
-(`docs/agentic_websites.md` in `cognizant-ai-labs/agentic-web`, read 2026-12-01) . We did not run these sites against Tempel's cards, we did not audit their code, and
-a non-JavaScript fetch of a single-page app can miss features. If a cell is wrong, the team's own page wins.
+(`docs/agentic_websites.md` in `cognizant-ai-labs/agentic-web`, read 2026-12-01). We did not run these sites against Tempel's cards, we did not audit their code. Our reading of a
+single-page app from its list row alone can miss features. If a cell is wrong, the team's own page wins.
 
 | Site | What it does today (their words, shortened) | What Tempel adds | What we did not verify |
 |---|---|---|---|
