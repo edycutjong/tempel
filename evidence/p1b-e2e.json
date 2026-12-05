@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:8194",
-  "run_at": "2026-12-05T17:10:21.619Z",
+  "run_at": "2026-12-05T17:40:22.831Z",
   "model": "SCRIPTED (Playwright fulfils the Otari endpoint; no model was called)",
   "pickup": "2026-12-06T19:00",
   "passed": 26,
@@ -18,7 +18,7 @@
     {
       "id": "S1 every deck image decodes BOTH codes with jsQR only and lands in its documented state",
       "ok": true,
-      "detail": "C1:verified:296ms C2:verified:160ms C3:verified:153ms C2V:verified:136ms C1NM:verified:225ms C1COPY:verified:456ms F1:unknown_issuer:132ms F2:forged:235ms F3:expired:124ms F4:verified:123ms C4:revoked:128ms"
+      "detail": "C1:verified:302ms C2:verified:132ms C3:verified:128ms C2V:verified:133ms C1NM:verified:232ms C1COPY:verified:454ms F1:unknown_issuer:132ms F2:forged:219ms F3:expired:124ms F4:verified:136ms C4:revoked:125ms"
     },
     {
       "id": "S1 no CSP / Trusted Types violation",
@@ -70,7 +70,7 @@
     {
       "id": "S4 A9 revoked mid-session: slot dropped from the runtime; the next lapak_2 call is refused with the issuer's reason (not 'did not link')",
       "ok": true,
-      "detail": "PASAR-AGAIN: Error from tool 'lapak_2': Refused by Tempel: card 4dcce026060e01e8 (slot 2) is DICABUT (revoked) by Judge sandbox issuer (this tab only): \"seller moved — card withdrawn\". Do not use this stall; re-plan with"
+      "detail": "PASAR-AGAIN: Error from tool 'lapak_2': Refused by Tempel: card 9f0fc0023511f9e1 (slot 2) is DICABUT (revoked) by Judge sandbox issuer (this tab only): \"seller moved — card withdrawn\". Do not use this stall; re-plan with"
     },
     {
       "id": "S4 send_order review dialog carries the card's own number, the code-built text and the print date",
@@ -81,7 +81,7 @@
       "ok": true
     },
     {
-      "id": "S4 sandbox Bu Sari's order: confirmed → wa.me opened with the code-built text; receipt says sent, not confirmed",
+      "id": "S4 sandbox Bu Sari's order: confirmed → wa.me opened with the code-built text; receipt says WhatsApp has the message and the buyer presses send, not confirmed",
       "ok": true
     },
     {
@@ -122,37 +122,37 @@
       "C1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 296,
+        "ms": 302,
         "state": "verified"
       },
       "C2": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 160,
+        "ms": 132,
         "state": "verified"
       },
       "C3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 153,
+        "ms": 128,
         "state": "verified"
       },
       "C2V": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 136,
+        "ms": 133,
         "state": "verified"
       },
       "C1NM": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 225,
+        "ms": 232,
         "state": "verified"
       },
       "C1COPY": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 456,
+        "ms": 454,
         "state": "verified"
       },
       "F1": {
@@ -164,7 +164,7 @@
       "F2": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 235,
+        "ms": 219,
         "state": "forged"
       },
       "F3": {
@@ -176,17 +176,17 @@
       "F4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 123,
+        "ms": 136,
         "state": "verified"
       },
       "C4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 128,
+        "ms": 125,
         "state": "revoked"
       }
     },
-    "tourMs": 1087,
+    "tourMs": 1075,
     "offline": {
       "state": "verified",
       "src": "paper",
