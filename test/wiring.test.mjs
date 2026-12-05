@@ -56,3 +56,29 @@ test("refresh() fetches each issuer's list once per pass, however many of its ca
   await market.refresh();
   assert.equal(fetches, 1);
 });
+
+test("fable P1-8: 'Allow this card for this visit' is remembered per CARD (asked once), never per host, and dies with a revocation", async () => {
+  const keys = await generateIssuerKey();
+  const spki = await exportSpki(keys.publicKey);
+  const kid = hex(await kidOf(spki));
+  const trust = { issuers: [{ kid, name: "Test Demo Issuer", spki_b64: b64(spki), mirrors: ["https://kartu.edycu.dev", "https://kartu-1.edycu.dev", "https://kartu-2.edycu.dev", "https://kartu-3.edycu.dev"], revocation_url: "https://x.invalid/r", min_seq: 1 }] };
+  let list = await signRevocationList(keys.privateKey, { kid, seq: 2, issued_at: "2026-12-06T00:00:00Z", next_update: "2027-01-31T00:00:00Z", revoked: [] });
+  const market = new Market({ issuers: issuersFromTrustList(trust), fetchRevocationList: async () => list, now: () => NOW });
+  for (const label of ["C1", "C2"]) {
+    const x = DEMO_SELLERS[label];
+    const c = await issueCard({ privateKey: keys.privateKey, spki, bundle: x.bundle, caps: x.caps, iat: DEMO_IAT, exp: DEMO_EXP, cardId: x.cardId, mirrorIndex: x.mirrorIndex });
+    await market.loadCard({ text: c.t1, bundle: c.b1 });
+  }
+  let asked = 0;
+  const engine = { onConsent: async () => { asked++; return "card-visit"; } };
+  wireEngine(engine, market);
+  await engine.onLinkRequired({ reference: "lapak_1" });
+  await engine.onLinkRequired({ reference: "lapak_2" });
+  assert.equal(await engine.onConsent({ peerLabel: "lapak_1", peerOrigin: "kartu-1.edycu.dev" }), "allow", "the runtime never sees 'always'");
+  assert.equal(await engine.onConsent({ peerLabel: "lapak_1", peerOrigin: "kartu-1.edycu.dev" }), "allow");
+  assert.equal(asked, 1, "asked once for card 1");
+  await engine.onConsent({ peerLabel: "lapak_2", peerOrigin: "kartu-2.edycu.dev" });
+  assert.equal(asked, 2, "card 2 is asked on its own");
+  list = await signRevocationList(keys.privateKey, { kid, seq: 3, issued_at: "2026-12-07T02:00:00Z", next_update: "2027-01-31T00:00:00Z", revoked: [{ card_id: DEMO_SELLERS.C1.cardId, at: "2026-12-07T02:00:00Z", reason: "withdrawn" }] });
+  await assert.rejects(engine.onConsent({ peerLabel: "lapak_1", peerOrigin: "kartu-1.edycu.dev" }), /DICABUT/);
+});

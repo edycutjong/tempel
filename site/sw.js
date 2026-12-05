@@ -13,7 +13,7 @@ const PIN_CACHE = "tempel-pins-v1";
 // Offline: the app shell, the sponsor runtime, the trust list, fonts and the demo deck are
 // precached (list + content hash written by scripts/write-precache.mjs); revocation lists are
 // network-first with a cached copy, marked "offline-copy" so the page refuses orders on it.
-const PRECACHE_VERSION = "7db698f6ae7b";
+const PRECACHE_VERSION = "edb67704011e";
 const SHELL_CACHE = `tempel-shell-${PRECACHE_VERSION}`;
 const LIST_CACHE = "tempel-lists-v1";
 const REVOCATION_PATH = /^\/api\/trust\/revocations\/[0-9a-f]{8}$/;
@@ -27,7 +27,14 @@ self.addEventListener("install", (event) => {
       if (res.ok) {
         const { files } = await res.json();
         const cache = await caches.open(SHELL_CACHE);
-        await cache.addAll(files.map((f) => new Request(f, { cache: "reload" })));
+        // Per file, not addAll (all-or-nothing): one missing file must not leave the shell empty.
+        const got = await Promise.allSettled(files.map(async (f) => {
+          const r = await fetch(new Request(f, { cache: "reload" }));
+          if (!r.ok) throw new Error(`${f} ${r.status}`);
+          await cache.put(f, r);
+        }));
+        const failed = got.filter((g) => g.status === "rejected").map((g) => String(g.reason?.message || g.reason));
+        if (failed.length) console.warn(`tempel sw: ${failed.length}/${files.length} offline files missing`, failed);
       }
     } catch { /* online-only until the next install */ }
     await self.skipWaiting();
@@ -97,8 +104,20 @@ async function saveRevoked(set) {
 function json(body, status = 200) {
   return new Response(typeof body === "string" ? body : JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json", "access-control-allow-origin": "*", "x-tempel-pin": status === 200 ? "pinned" : "refused" },
+    headers: { "content-type": "application/json", "access-control-allow-origin": "*", "x-tempel-pin": status === 200 ? "pinned" : "refused", "x-tempel-pinned-at": String(Date.now()) },
   });
+}
+
+// A pin is a record of a card scanned on this device; the hand itself does not survive a reload,
+// so pins older than a day are dropped (checked whenever a new card is pinned).
+const PIN_MAX_AGE_MS = 24 * 3600e3;
+async function expireOldPins(cache) {
+  for (const req of await cache.keys()) {
+    if (req.url === REVOKED_KEY) continue;
+    const res = await cache.match(req);
+    const at = Number(res?.headers.get("x-tempel-pinned-at") || 0);
+    if (Date.now() - at > PIN_MAX_AGE_MS) await cache.delete(req);
+  }
 }
 
 function cardIdFromPath(pathname) {
@@ -106,12 +125,18 @@ function cardIdFromPath(pathname) {
   return m ? m[1] : null;
 }
 
+// Pin / revoke / unpin run one at a time, in arrival order, so a revoke can never interleave with
+// an in-flight pin (and a revoke sent after a pin always wins).
+let queue = Promise.resolve();
 self.addEventListener("message", (event) => {
   const msg = event.data || {};
   const port = event.ports?.[0];
-  if (!event.origin || event.origin !== self.location.origin) return;
   const reply = (body) => port?.postMessage(body);
-  event.waitUntil((async () => {
+  // Some engines leave event.origin empty for client messages; fall back to the client's URL.
+  let from = event.origin || "";
+  try { if (!from && event.source?.url) from = new URL(event.source.url).origin; } catch { from = ""; }
+  if (from !== self.location.origin) { reply({ ok: false, error: `refused message from ${from || "an unknown origin"}` }); return; }
+  const job = queue.then(() => (async () => {
     try {
       if (msg.type === "pin") {
         // msg: { cardId, networkUrl: "https://kartu-1.edycu.dev/c/<id>/lapak", files: { name: text } }
@@ -119,6 +144,7 @@ self.addEventListener("message", (event) => {
         if (!MIRROR_HOSTS.has(dir.host)) throw new Error(`not a Tempel mirror host: ${dir.host}`);
         if (cardIdFromPath(dir.pathname) !== msg.cardId) throw new Error("network URL does not belong to this card");
         const cache = await caches.open(PIN_CACHE);
+        await expireOldPins(cache);
         const ALLOWED = new Set(["agent-manifest.json", "lapak.network.json", "links.json"]);
         for (const name of Object.keys(msg.files)) if (!ALLOWED.has(name)) throw new Error(`refused pin file name: ${name}`);
         for (const [name, text] of Object.entries(msg.files)) {
@@ -145,6 +171,8 @@ self.addEventListener("message", (event) => {
       reply({ ok: false, error: String(e.message || e) });
     }
   })());
+  queue = job.catch(() => {});
+  event.waitUntil(job);
 });
 
 self.addEventListener("fetch", (event) => {

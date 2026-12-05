@@ -51,7 +51,9 @@ export class AssistantMount {
       });
       AssistantMount.engine = booted.engine;
       // Tempel's pin gate must control the page before any peer is fetched.
-      await ensureServiceWorker(new URL("sw.js", siteBase).pathname);
+      // If it fails (no Service Worker in this browser), every hook below is still installed:
+      // onLinkRequired then refuses to link any card (fail closed) instead of the runtime's defaults.
+      try { await ensureServiceWorker(new URL("sw.js", siteBase).pathname); } catch (swError) { console.error("Tempel Service Worker unavailable", swError); }
       await App.ready;
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
@@ -61,7 +63,7 @@ export class AssistantMount {
       // The /judge page's "try the gate directly" buttons use the same review dialog.
       window.__tempelReview = AssistantMount.review;
       window.__tempelEngine = booted.engine;
-      AssistantMount.wiring = wireEngine(booted.engine, App.page, { log: (e) => (window.__tempelLog ||= []).push(e) });
+      AssistantMount.wiring = wireEngine(booted.engine, App.page, { log: (e) => { const l = (window.__tempelLog ||= []); l.push(e); if (l.length > 500) l.splice(0, l.length - 500); } });
       // Without a key the chat cannot answer yet. This is the same test as the
       // runtime's "API key required" badge in runtime/ui.js.
       const needsKey = !booted.engine.mockLLM
@@ -195,7 +197,7 @@ export class AssistantMount {
     const answer = (d) => {
       const done = document.createElement("div");
       done.className = "ns-consent-done";
-      done.textContent = d === "allow" ? "✓ Allowed once" : "✕ Declined";
+      done.textContent = d === "allow" ? "✓ Allowed once" : d === "card-visit" ? "✓ Allowed for this card until you close the tab" : "✕ Declined";
       actions.replaceWith(done);
       resolve(d);
     };
@@ -210,7 +212,15 @@ export class AssistantMount {
     decline.textContent = "Decline";
     decline.dataset.d = "decline";
     decline.addEventListener("click", () => answer("decline"), { once: true });
-    actions.append(allow, decline);
+    // Remembered per CARD in Tempel's wiring (never the runtime's per-host "always"); dropped the
+    // moment the card is revoked, expires or leaves the hand, and every call is still re-checked.
+    const visit = document.createElement("button");
+    visit.type = "button";
+    visit.className = "ghost";
+    visit.textContent = "Allow this card for this visit";
+    visit.dataset.d = "card-visit";
+    visit.addEventListener("click", () => answer("card-visit"), { once: true });
+    actions.append(allow, visit, decline);
     box.append(actions);
     if (!msgs) { resolve("decline"); return; }
     msgs.append(box);
@@ -285,6 +295,8 @@ export class AssistantMount {
       if (!check.ok) {
         return { refusal: check.reason };
       }
+      // Bind the send to exactly this: sendOrder refuses if the card, number or message differ.
+      App.page.noteShown(args, check);
       return {
         "Stall": `${check.seller} (card ${check.card_id}, ${check.issuer})`,
         "WhatsApp number on the verified card": check.to,

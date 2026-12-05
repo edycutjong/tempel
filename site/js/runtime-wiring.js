@@ -9,6 +9,8 @@
 import { expandBundle, virtualNetworkUrl, mirrorNetworkUrl, mirrorBaseFor } from "../vendor/paper-peer/index.js";
 
 const LINK_PREFIX = "nsdeploy-link-v1::";
+// Hosts the Service Worker pins under (same list as sw.js MIRROR_HOSTS).
+export const MIRROR_HOSTS = new Set(["kartu.edycu.dev", "kartu-1.edycu.dev", "kartu-2.edycu.dev", "kartu-3.edycu.dev"]);
 export const slotOfReference = (ref) => { const m = /^lapak_([123])$/.exec(String(ref)); return m ? Number(m[1]) : null; };
 
 /** Ask the SW to do something; resolves with its reply (the pin ack gate). */
@@ -52,9 +54,13 @@ export async function ensureServiceWorker(url = "/sw.js") {
 
 /** The network URL a verified card is pinned under: issuer mirror path, else the slot's virtual path. */
 export function networkUrlFor(verdict, slot, issuers) {
-  const iss = issuers.find((i) => i.name === verdict.issuer?.name && i.class === verdict.issuer?.class);
+  const iss = issuers.find((i) => i.kid === verdict.issuer?.kid && i.name === verdict.issuer?.name && i.class === verdict.issuer?.class);
   const base = mirrorBaseFor(verdict.pointer, iss);
-  return base ? mirrorNetworkUrl(base, verdict.card_id) : virtualNetworkUrl(slot, verdict.card_id);
+  let host = null;
+  try { host = base ? new URL(base).host : null; } catch { host = null; }
+  // The bytes are pinned locally either way, so a card whose signed URL names another host (the
+  // spec's explicit-URL form) is pinned under the slot's virtual path instead of being refused.
+  return host && MIRROR_HOSTS.has(host) ? mirrorNetworkUrl(base, verdict.card_id) : virtualNetworkUrl(slot, verdict.card_id);
 }
 
 const WORD = { revoked: "DICABUT (revoked)", expired: "KEDALUWARSA (expired)", forged: "PALSU (tampered)", unknown_issuer: "TIDAK DIKENAL (unknown issuer)", not_yet_valid: "not yet valid", pointer_valid_bundle_unverified: "not verified (contents not checked — no bytes)" };
@@ -95,6 +101,7 @@ export function purgeStoredLinks(slot = null) {
 export function wireEngine(engine, market, hooks = {}) {
   const log = hooks.log || (() => {});
   const bound = new Map(); // slot → { cardId, networkUrl }
+  const visitAllowed = new Set(); // card ids the buyer allowed "for this visit" (never a host)
 
   engine.onLinkRequired = async ({ reference }) => {
     const slot = slotOfReference(reference);
@@ -117,6 +124,13 @@ export function wireEngine(engine, market, hooks = {}) {
       throw new Error(reason);
     }
     const { networkUrl } = await pinCard(entry.verdict, slot, market.trustedIssuers());
+    // The pin awaited: if the slot changed meanwhile (revoked, removed, replaced), undo it — the
+    // SW handles messages in order, so this revoke lands after the pin — and do not link.
+    const after = market.slots.get(slot);
+    if (!after || after.verdict.state !== "verified" || after.verdict.card_id !== entry.verdict.card_id) {
+      await swCall({ type: after?.verdict.state === "revoked" ? "revoke" : "unpin", cardId: entry.verdict.card_id }).catch(() => {});
+      throw new Error(refusalText(slot, after));
+    }
     bound.set(slot, { cardId: entry.verdict.card_id, networkUrl });
     hooks.onLink?.(slot, networkUrl);
     return networkUrl;
@@ -144,6 +158,7 @@ export function wireEngine(engine, market, hooks = {}) {
         throw new Error(reason);
       }
       const v = e.verdict;
+      if (visitAllowed.has(v.card_id)) { log({ type: "consent", slot, answer: "allow (this card, this visit)" }); return "allow"; }
       info = { ...info, card: { slot, seller: v.bundle?.n, issuer: v.issuer?.name, issuerClass: v.issuer?.class, card_id: v.card_id, kid: v.kid, prices_as_printed: v.iat } };
     } else {
       // Any other peer on a host that serves a bound card is not a card the buyer approved: refuse
@@ -154,6 +169,7 @@ export function wireEngine(engine, market, hooks = {}) {
     }
     const answer = typeof defaultConsent === "function" ? await defaultConsent(info) : "decline";
     log({ type: "consent", slot, answer });
+    if (answer === "card-visit" && slot) { visitAllowed.add(bound.get(slot)?.cardId); return "allow"; }
     return answer === "always" ? "allow" : answer; // never remember a whole host
   };
 
@@ -169,6 +185,7 @@ export function wireEngine(engine, market, hooks = {}) {
       }
     }
     purgeStoredLinks(slot);
+    if (b) visitAllowed.delete(b.cardId);
     bound.delete(slot);
     if (revokedCardId) await swCall({ type: remember410 ? "revoke" : "unpin", cardId: revokedCardId });
   }
