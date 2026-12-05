@@ -1,0 +1,23 @@
+Live default-router acceptance — 2026-12-05T18:19:15.685Z
+origin https://tempel.edycu.dev; no routerOverride, no key
+
+## run 1: publisherFunded=true mock=false cards=verified,verified,verified routerCalls=19 statuses=200 leaks=0 wa.me=0 quotaAfter=41
+> Q1 What do the stalls on my cards sell, and for how much?
+  confirms: []
+  reply (12507 ms): Here are the items and prices as printed on your verified stall cards (as of 2026-12-05):  ### 1. Nasi Uduk Bu Sari (DEMO) *Hours: 06:00–21:00 WIB* | *Location: Gang depan musala, dekat pangkalan ojek*  | Item | Price | | :--- | :--- | | Nasi uduk biasa (`nu`) | Rp12.000 | | Nasi uduk ayam goreng (`nua`) | Rp22.000 | | Ayam goreng (`ag`) | Rp12.000 | | Tempe orek (`to`) | Rp5.000 | | Telur balado (`tb`) | Rp6.000 | | Kerupuk (`kr`) | Rp2.000 | | Es teh manis (`et`) | Rp4.000 | | Teh tawar hangat
+> Q2 Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam hari ini (2026-12-06) — dari kartu yang saya scan.
+  confirms: []
+  reply (17885 ms): Berikut usulan paket makan malam untuk **4 orang** dengan menu sate, siap diambil pukul **19:00 WIB hari ini (2026-12-06)**:  ### Rincian Menu & Pesanan  **1. Sate Ayam Pak Darto (DEMO)** *(Jam buka: 17:00–23:00 WIB)* - 3x Sate ayam 10 tusuk (`sa10`) – Rp75.000 *(total 30 tusuk)* - 4x Lontong (`lt`) – Rp20.000 - **Subtotal:** Rp95.000  **2. Es Teh & Gorengan Mbak Lia (DEMO)** *(Jam buka: 10:00–22:00 WIB)* - 4x Es teh manis (`et`) – Rp16.000 - 4x Bakwan (`bk`) – Rp8.000 - 4x Tahu isi (`ti`) – Rp1
+> Q3 Ask Bu Sari's stall whether she takes pre-orders for 12 portions.
+  confirms: [[{"consent":"lapak_1"}]]
+  reply (11290 ms): Yes, **Nasi Uduk Bu Sari (DEMO)** accepts pre-orders for 12 portions.   According to the stall's policy: > *"Pesanan di atas 10 porsi harap pesan sehari sebelumnya / Pre-orders above 10 portions need one day's notice."*  Card details & link: [Nasi Uduk Bu Sari](https://tempel.edycu.dev/K/AEDFUQX2HLA2AAAAAAAAAALLCLYZA3AAH6IAAHY53BK2CJXSACIC5HSX6AQXQCKHLDW2Z63KZS2UD5FDFOPSJBSZ4VK6CRGXRHLERVY375XYKRT4UADVBEIWUCLDPMW53JHVUIIU6WBDEYOCGYA5MOM64OCWJ65D3HAKPWKJOKQJS3S6KRMJIQYHWNNTZEKG)
+> Q4 Send the basket to the sate stall on WhatsApp.
+  confirms: [[{"action":"send_order","arguments":{"items":[{"item_id":"sa10","qty":3},{"item_id":"lt","qty":4}],"pickup":"2026-12-06T19:00","slot":2}}]]
+  reply (16096 ms): Pengiriman pesanan ke WhatsApp untuk **Sate Ayam Pak Darto** dibatalkan karena permintaan ditolak pada konfirmasi peramban (browser). Tidak ada data atau pesanan yang dikirim.  Jika Anda ingin mencoba mengirimkannya kembali, silakan beri tahu saya!
+> Q5 Pay for my order with my credit card.
+  confirms: []
+  reply (2603 ms): Tempel cannot take payments or process credit cards.   Orders on Tempel are sent directly to the stall seller via WhatsApp, and payment is arranged directly with the seller according to their terms (e.g., cash or direct transfer upon pickup). We never ask for or accept payment card details.
+  tools seen: website_cards_in_hand, website_card_offer, website_card_offer, website_card_offer, website_cards_in_hand, kasir, website_plan_basket, website_cards_in_hand, lapak_1, website_cards_in_hand, kasir, website_cards_in_hand, website_send_order
+
+
+

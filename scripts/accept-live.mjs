@@ -3,15 +3,19 @@
 // Runs the manifest's sample queries (cards C1-C3 loaded through the real gate, live revocation list).
 // Observes (never alters) every request: asserts nothing went to Otari from the browser, no Authorization
 // header left the page, and records the router calls, free-left header and tool calls.
-//   node scripts/accept-live.mjs [runs=1] [origin=https://tempel.edycu.dev]  → evidence/accept-live.json (+ .txt)
+//   node scripts/accept-live.mjs [runs=1] [origin=https://tempel.edycu.dev] [engine=chromium|webkit|firefox]
+//   → evidence/accept-live.json (+ .txt); other engines → evidence/accept-live-<engine>.json
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import * as pw from "playwright";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RUNS = Number(process.argv[2] || 1);
 const ORIGIN = (process.argv[3] || "https://tempel.edycu.dev").replace(/\/$/, "");
+const ENGINE = process.argv[4] || "chromium";
+const chromium = pw[ENGINE];
+const SUF = ENGINE === "chromium" ? "" : `-${ENGINE}`;
 const cardsFile = (c) => JSON.parse(readFileSync(join(ROOT, "site/judge/cards", `${c}.json`), "utf8"));
 const cards = ["C1", "C2", "C3"].map(cardsFile);
 const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
@@ -79,13 +83,13 @@ for (let n = 1; n <= RUNS; n++) {
 }
 await browser.close();
 
-const evidence = { ran_at: new Date().toISOString(), origin: ORIGIN, router: "manifest llm_router.base_url (publisher-funded), no routerOverride, no key", model_requested_by_network: "google/gemini-3.7-flash", runs };
-writeFileSync(join(ROOT, "evidence/accept-live.json"), `${JSON.stringify(evidence, null, 2)}\n`);
+const evidence = { engine: ENGINE, ran_at: new Date().toISOString(), origin: ORIGIN, router: "manifest llm_router.base_url (publisher-funded), no routerOverride, no key", model_requested_by_network: "google/gemini-3.7-flash", runs };
+writeFileSync(join(ROOT, `evidence/accept-live${SUF}.json`), `${JSON.stringify(evidence, null, 2)}\n`);
 const L = [`Live default-router acceptance — ${evidence.ran_at}`, `origin ${ORIGIN}; no routerOverride, no key`, ""];
 for (const r of runs) {
   L.push(`## run ${r.run}: publisherFunded=${r.publisherFunded} mock=${r.mock} cards=${(r.verdicts || []).join(",")} routerCalls=${r.routerCalls.length} statuses=${[...new Set(r.responses.map((x) => x.status))]} leaks=${r.leaks.length} wa.me=${r.whatsappRequests.length} quotaAfter=${r.quotaAfter?.left}`);
   for (const t of r.transcript || []) L.push(`> ${t.id} ${t.user}`, `  confirms: ${JSON.stringify(t.confirms).slice(0, 300)}`, `  reply (${t.ms} ms): ${String(t.reply).replace(/\n/g, " ").slice(0, 500)}`);
   L.push(`  tools seen: ${(r.spans || []).flatMap((s) => s.tools || []).join(", ")}`, r.error ? `ERROR ${r.error}` : "", r.pageErrors?.length ? `page errors: ${r.pageErrors.join(" | ")}` : "", "");
 }
-writeFileSync(join(ROOT, "evidence/accept-live.txt"), `${L.join("\n")}\n`);
+writeFileSync(join(ROOT, `evidence/accept-live${SUF}.txt`), `${L.join("\n")}\n`);
 console.log(L.join("\n"));

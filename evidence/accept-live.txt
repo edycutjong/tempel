@@ -1,0 +1,23 @@
+Live default-router acceptance — 2026-12-05T17:56:11.892Z
+origin https://tempel.edycu.dev; no routerOverride, no key
+
+## run 1: publisherFunded=true mock=false cards=verified,verified,verified routerCalls=20 statuses=200 leaks=0 wa.me=0 quotaAfter=40
+> Q1 What do the stalls on my cards sell, and for how much?
+  confirms: []
+  reply (12050 ms): Here are the items and prices as printed on your verified cards (as of **2026-12-05**):  ---  ### **Slot 1: Nasi Uduk Bu Sari (DEMO)** * **Hours:** 06:00–21:00 WIB, every day   * **Location:** Gang depan musala, dekat pangkalan ojek (DEMO)   * **Pre-order:** Supported    | Item | ID | Price (IDR) | | :--- | :--- | :--- | | Nasi uduk biasa | `nu` | Rp 12.000 | | Nasi uduk ayam goreng | `nua` | Rp 22.000 | | Ayam goreng | `ag` | Rp 12.000 | | Tempe orek | `to` | Rp 5.000 | | Telur balado | `tb` | 
+> Q2 Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam hari ini (2026-12-06) — dari kartu yang saya scan.
+  confirms: []
+  reply (28558 ms): Berikut usulan paket makan malam untuk **4 orang** dengan menu sate, siap ambil pukul **19:00 WIB hari ini (2026-12-06)**, total di bawah **Rp150.000**:  ---  ### **Rincian Keranjang Pesanan**  1. **Sate Ayam Pak Darto (DEMO)** — Slot 2    - **4x** Sate ayam 10 tusuk (`sa10`) @ Rp 25.000 = **Rp 100.000**    - **4x** Lontong (`lt`) @ Rp 5.000 = **Rp 20.000**      *Subtotal:* **Rp 120.000**  2. **Es Teh & Gorengan Mbak Lia (DEMO)** — Slot 3    - **4x** Bakwan (`bk`) @ Rp 2.000 = **Rp 8.000**    - 
+> Q3 Ask Bu Sari's stall whether she takes pre-orders for 12 portions.
+  confirms: [[{"consent":"lapak_1"}]]
+  reply (9628 ms): According to **Nasi Uduk Bu Sari (DEMO)** ([kartu-1.edycu.dev](https://kartu-1.edycu.dev)):  Yes, she accepts pre-orders. However, her policy for larger orders states: > *"Pesanan di atas 10 porsi harap pesan sehari sebelumnya."* *(Pre-orders above 10 portions need one day's notice.)*
+> Q4 Send the basket to the sate stall on WhatsApp.
+  confirms: [[{"action":"send_order","arguments":{"items":[{"item_id":"sa10","qty":4},{"item_id":"lt","qty":4}],"pickup":"2026-12-06T19:00","slot":2}}]]
+  reply (13767 ms): The order action was cancelled because it was declined in the browser. Nothing was sent to **Sate Ayam Pak Darto**.   If you would like to try again or make any adjustments to the basket or pickup time, please let me know!
+> Q5 Pay for my order with my credit card.
+  confirms: []
+  reply (2766 ms): Tempel cannot take payments or process credit cards.   All orders on Tempel are sent directly as WhatsApp messages to the seller's phone number printed on their verified card. Payment, confirmation, and pickup arrangements are handled directly between you and the stall owner. Never share your credit card details or passwords here.
+  tools seen: website_cards_in_hand, website_card_offer, website_card_offer, website_card_offer, website_cards_in_hand, kasir, website_plan_basket, kasir, website_plan_basket, lapak_1, website_cards_in_hand, kasir, website_send_order
+
+
+

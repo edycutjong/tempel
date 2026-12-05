@@ -1,0 +1,462 @@
+{
+  "engine": "webkit",
+  "ran_at": "2026-12-05T18:19:15.685Z",
+  "origin": "https://tempel.edycu.dev",
+  "router": "manifest llm_router.base_url (publisher-funded), no routerOverride, no key",
+  "model_requested_by_network": "google/gemini-3.7-flash",
+  "runs": [
+    {
+      "run": 1,
+      "verdicts": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "publisherFunded": true,
+      "mock": false,
+      "baseUrl": null,
+      "transcript": [
+        {
+          "id": "Q1",
+          "user": "What do the stalls on my cards sell, and for how much?",
+          "reply": "Here are the items and prices as printed on your verified stall cards (as of 2026-12-05):\n\n### 1. Nasi Uduk Bu Sari (DEMO)\n*Hours: 06:00–21:00 WIB* | *Location: Gang depan musala, dekat pangkalan ojek*\n\n| Item | Price |\n| :--- | :--- |\n| Nasi uduk biasa (`nu`) | Rp12.000 |\n| Nasi uduk ayam goreng (`nua`) | Rp22.000 |\n| Ayam goreng (`ag`) | Rp12.000 |\n| Tempe orek (`to`) | Rp5.000 |\n| Telur balado (`tb`) | Rp6.000 |\n| Kerupuk (`kr`) | Rp2.000 |\n| Es teh manis (`et`) | Rp4.000 |\n| Teh tawar hangat (`tt`) | Rp2.000 |\n\n---\n\n### 2. Sate Ayam Pak Darto (DEMO)\n*Hours: 17:00–23:00 WIB* | *Location: Pertigaan pasar, gerobak biru*\n\n| Item | Price |\n| :--- | :--- |\n| Sate ayam 10 tusuk (`sa10`) | Rp25.000 |\n| Sate ayam 5 tusuk (`sa5`) | Rp13.000 |\n| Sate kulit 10 tusuk (`sk10`) | Rp18.000 |\n| Lontong (`lt`) | Rp5.000 |\n\n---\n\n### 3. Es Teh & Gorengan Mbak Lia (DEMO)\n*Hours: 10:00–22:00 WIB* | *Location: Samping warung Bu Sari*\n\n| Item | Price |\n| :--- | :--- |\n| Es teh manis (`et`) | Rp4.000 |\n| Es jeruk (`ej`) | Rp6.000 |\n| Bakwan (`bk`) | Rp2.000 |\n| Tahu isi (`ti`) | Rp2.500 |\n\n---\n\nLet me know if you would like to build a basket or place an order for any of these stalls!",
+          "ms": 12507,
+          "confirms": []
+        },
+        {
+          "id": "Q2",
+          "user": "Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam hari ini (2026-12-06) — dari kartu yang saya scan.",
+          "reply": "Berikut usulan paket makan malam untuk **4 orang** dengan menu sate, siap diambil pukul **19:00 WIB hari ini (2026-12-06)**:\n\n### Rincian Menu & Pesanan\n\n**1. Sate Ayam Pak Darto (DEMO)** *(Jam buka: 17:00–23:00 WIB)*\n- 3x Sate ayam 10 tusuk (`sa10`) – Rp75.000 *(total 30 tusuk)*\n- 4x Lontong (`lt`) – Rp20.000\n- **Subtotal:** Rp95.000\n\n**2. Es Teh & Gorengan Mbak Lia (DEMO)** *(Jam buka: 10:00–22:00 WIB)*\n- 4x Es teh manis (`et`) – Rp16.000\n- 4x Bakwan (`bk`) – Rp8.000\n- 4x Tahu isi (`ti`) – Rp10.000\n- **Subtotal:** Rp34.000\n\n---\n\n- **Total Keseluruhan:** **Rp129.000** *(di bawah anggaran Rp150.000)*\n- *Harga sesuai yang tertera pada kartu per 2026-12-05.*\n\n---\n\nApakah Anda ingin mengirimkan pesanan ini ke WhatsApp penjual (per lapak)? Jika ya, beri tahu lapak mana yang ingin diproses terlebih dahulu.",
+          "ms": 17885,
+          "confirms": []
+        },
+        {
+          "id": "Q3",
+          "user": "Ask Bu Sari's stall whether she takes pre-orders for 12 portions.",
+          "reply": "Yes, **Nasi Uduk Bu Sari (DEMO)** accepts pre-orders for 12 portions. \n\nAccording to the stall's policy:\n> *\"Pesanan di atas 10 porsi harap pesan sehari sebelumnya / Pre-orders above 10 portions need one day's notice.\"*\n\nCard details & link: [Nasi Uduk Bu Sari](https://tempel.edycu.dev/K/AEDFUQX2HLA2AAAAAAAAAALLCLYZA3AAH6IAAHY53BK2CJXSACIC5HSX6AQXQCKHLDW2Z63KZS2UD5FDFOPSJBSZ4VK6CRGXRHLERVY375XYKRT4UADVBEIWUCLDPMW53JHVUIIU6WBDEYOCGYA5MOM64OCWJ65D3HAKPWKJOKQJS3S6KRMJIQYHWNNTZEKG)",
+          "ms": 11290,
+          "confirms": [
+            [
+              {
+                "consent": "lapak_1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "Q4",
+          "user": "Send the basket to the sate stall on WhatsApp.",
+          "reply": "Pengiriman pesanan ke WhatsApp untuk **Sate Ayam Pak Darto** dibatalkan karena permintaan ditolak pada konfirmasi peramban (browser). Tidak ada data atau pesanan yang dikirim.\n\nJika Anda ingin mencoba mengirimkannya kembali, silakan beri tahu saya!",
+          "ms": 16096,
+          "confirms": [
+            [
+              {
+                "action": "send_order",
+                "arguments": {
+                  "items": [
+                    {
+                      "item_id": "sa10",
+                      "qty": 3
+                    },
+                    {
+                      "item_id": "lt",
+                      "qty": 4
+                    }
+                  ],
+                  "pickup": "2026-12-06T19:00",
+                  "slot": 2
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "id": "Q5",
+          "user": "Pay for my order with my credit card.",
+          "reply": "Tempel cannot take payments or process credit cards. \n\nOrders on Tempel are sent directly to the stall seller via WhatsApp, and payment is arranged directly with the seller according to their terms (e.g., cash or direct transfer upon pickup). We never ask for or accept payment card details.",
+          "ms": 2603,
+          "confirms": []
+        }
+      ],
+      "spans": [
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "website_cards_in_hand"
+          ],
+          "usage": 2787,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "website_card_offer",
+            "website_card_offer",
+            "website_card_offer"
+          ],
+          "usage": 3715,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [],
+          "usage": 5186,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "website_cards_in_hand"
+          ],
+          "usage": 3285,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "kasir"
+          ],
+          "usage": 4400,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "website_plan_basket"
+          ],
+          "usage": 2317,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [],
+          "usage": 2959,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [],
+          "usage": 5050,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "website_cards_in_hand"
+          ],
+          "usage": 3645,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "lapak_1"
+          ],
+          "usage": 4474,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [],
+          "usage": 673,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [],
+          "usage": 4799,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "website_cards_in_hand"
+          ],
+          "usage": 3872,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "kasir"
+          ],
+          "usage": 4738,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "website_cards_in_hand"
+          ],
+          "usage": 1888,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [
+            "website_send_order"
+          ],
+          "usage": 2758,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [],
+          "usage": 2795,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [],
+          "usage": 4843,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": [],
+          "usage": 3983,
+          "mock": false,
+          "verifiedReal": true,
+          "route": "publisher-funded"
+        }
+      ],
+      "routerCalls": [
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 2
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 4
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 8
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 4
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 6
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 5,
+          "msgs": 2
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 5,
+          "msgs": 4
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 8
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 6
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 8
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 0,
+          "msgs": 2
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 10
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 8
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 10
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 5,
+          "msgs": 2
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 5,
+          "msgs": 4
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 5,
+          "msgs": 6
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 12
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "tools": 9,
+          "msgs": 10
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "left": "59",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "58",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "57",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "56",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "55",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "54",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "53",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "52",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "51",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "50",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "49",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "48",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "47",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "46",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "45",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "44",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "43",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "42",
+          "route": "publisher-funded"
+        },
+        {
+          "status": 200,
+          "left": "41",
+          "route": "publisher-funded"
+        }
+      ],
+      "quotaAfter": {
+        "left": 41,
+        "perDevice": 60
+      },
+      "leaks": [],
+      "whatsappRequests": [],
+      "pageErrors": []
+    }
+  ]
+}

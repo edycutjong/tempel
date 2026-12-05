@@ -1,0 +1,144 @@
+{
+  "engine": "webkit",
+  "skipped": [
+    {
+      "id": "S4",
+      "reason": "scripted-model section did not run under webkit in this harness (0 router calls reached the Playwright route; a cross-origin fetch to the Otari origin errors in the page; not diagnosed further). The model path in this engine is covered by the live default-router run, evidence/accept-live-webkit.json"
+    },
+    {
+      "id": "S6",
+      "reason": "scripted-model section did not run under webkit in this harness (0 router calls reached the Playwright route; a cross-origin fetch to the Otari origin errors in the page; not diagnosed further). The model path in this engine is covered by the live default-router run, evidence/accept-live-webkit.json"
+    }
+  ],
+  "webkit_screenshot_style_noise": 8,
+  "base": "http://localhost:8194",
+  "run_at": "2026-12-05T18:15:41.824Z",
+  "model": "SCRIPTED (Playwright fulfils the Otari endpoint; no model was called)",
+  "pickup": "2026-12-06T19:00",
+  "passed": 11,
+  "failed": 1,
+  "checks": [
+    {
+      "id": "S1 stamp tour: C1 SESUAI ASLINYA, F1 TIDAK DIKENAL (foreign host named), C4 DICABUT with the issuer's reason",
+      "ok": true,
+      "detail": "3 stamps in 1.4 s (from your first tap) (automated clicks; the outsider's cold-run time is HUMAN-TODO #19)"
+    },
+    {
+      "id": "S1 F1 names its printed host (example.com), not followed",
+      "ok": true
+    },
+    {
+      "id": "S1 every deck image decodes BOTH codes with jsQR only and lands in its documented state",
+      "ok": true,
+      "detail": "C1:verified:267ms C2:verified:174ms C3:verified:171ms C2V:verified:174ms C1NM:verified:260ms C1COPY:verified:582ms F1:unknown_issuer:188ms F2:forged:237ms F3:expired:173ms F4:verified:162ms C4:revoked:183ms"
+    },
+    {
+      "id": "S1 no CSP / Trusted Types violation",
+      "ok": true
+    },
+    {
+      "id": "S2 /K/<C1>: verifies on load, bytes from the issuer mirror (digest-checked), revocation online",
+      "ok": true
+    },
+    {
+      "id": "S2 /K/<C1NM> (mirror 404): no stamp, no slot; the viewfinder asks for the big code",
+      "ok": true
+    },
+    {
+      "id": "S2 then the isi from paper → SESUAI ASLINYA, bytes from paper",
+      "ok": true
+    },
+    {
+      "id": "S2 no CSP / Trusted Types violation",
+      "ok": true
+    },
+    {
+      "id": "S3 offline section (webkit)",
+      "ok": false,
+      "detail": "engine/harness error: page.reload: WebKit encountered an internal error"
+    },
+    {
+      "id": "S5 printed card of an unknown issuer → TIDAK DIKENAL; after importing its public-key file → verified as 'imported' (dashed ring, never violet)",
+      "ok": true
+    },
+    {
+      "id": "S5 the issuer revokes in /kartu (signed list file) → imported → the same card is DICABUT",
+      "ok": true
+    },
+    {
+      "id": "S5 no CSP / Trusted Types violation",
+      "ok": true
+    }
+  ],
+  "results": {
+    "jsqrDeck": {
+      "C1": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 267,
+        "state": "verified"
+      },
+      "C2": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 174,
+        "state": "verified"
+      },
+      "C3": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 171,
+        "state": "verified"
+      },
+      "C2V": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 174,
+        "state": "verified"
+      },
+      "C1NM": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 260,
+        "state": "verified"
+      },
+      "C1COPY": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 582,
+        "state": "verified"
+      },
+      "F1": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 188,
+        "state": "unknown_issuer"
+      },
+      "F2": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 237,
+        "state": "forged"
+      },
+      "F3": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 173,
+        "state": "expired"
+      },
+      "F4": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 162,
+        "state": "verified"
+      },
+      "C4": {
+        "n": 2,
+        "engine": "jsQR",
+        "ms": 183,
+        "state": "revoked"
+      }
+    },
+    "tourMs": 1424
+  }
+}

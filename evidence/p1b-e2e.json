@@ -1,6 +1,9 @@
 {
+  "engine": "chromium",
+  "skipped": [],
+  "webkit_screenshot_style_noise": 0,
   "base": "http://localhost:8194",
-  "run_at": "2026-12-05T17:47:03.538Z",
+  "run_at": "2026-12-05T18:16:03.050Z",
   "model": "SCRIPTED (Playwright fulfils the Otari endpoint; no model was called)",
   "pickup": "2026-12-06T19:00",
   "passed": 26,
@@ -9,7 +12,7 @@
     {
       "id": "S1 stamp tour: C1 SESUAI ASLINYA, F1 TIDAK DIKENAL (foreign host named), C4 DICABUT with the issuer's reason",
       "ok": true,
-      "detail": "3 stamps in 1.0 s (from your first tap) (automated clicks; the outsider's cold-run time is HUMAN-TODO #19)"
+      "detail": "3 stamps in 1.1 s (from your first tap) (automated clicks; the outsider's cold-run time is HUMAN-TODO #19)"
     },
     {
       "id": "S1 F1 names its printed host (example.com), not followed",
@@ -18,7 +21,7 @@
     {
       "id": "S1 every deck image decodes BOTH codes with jsQR only and lands in its documented state",
       "ok": true,
-      "detail": "C1:verified:304ms C2:verified:149ms C3:verified:143ms C2V:verified:148ms C1NM:verified:233ms C1COPY:verified:463ms F1:unknown_issuer:154ms F2:forged:220ms F3:expired:145ms F4:verified:124ms C4:revoked:130ms"
+      "detail": "C1:verified:296ms C2:verified:138ms C3:verified:129ms C2V:verified:133ms C1NM:verified:232ms C1COPY:verified:478ms F1:unknown_issuer:163ms F2:forged:245ms F3:expired:126ms F4:verified:122ms C4:revoked:126ms"
     },
     {
       "id": "S1 no CSP / Trusted Types violation",
@@ -70,7 +73,7 @@
     {
       "id": "S4 A9 revoked mid-session: slot dropped from the runtime; the next lapak_2 call is refused with the issuer's reason (not 'did not link')",
       "ok": true,
-      "detail": "PASAR-AGAIN: Error from tool 'lapak_2': Refused by Tempel: card 627ad9950b50d020 (slot 2) is DICABUT (revoked) by Judge sandbox issuer (this tab only): \"seller moved — card withdrawn\". Do not use this stall; re-plan with"
+      "detail": "PASAR-AGAIN: Error from tool 'lapak_2': Refused by Tempel: card ce91060e341ef930 (slot 2) is DICABUT (revoked) by Judge sandbox issuer (this tab only): \"seller moved — card withdrawn\". Do not use this stall; re-plan with"
     },
     {
       "id": "S4 send_order review dialog carries the card's own number, the code-built text and the print date",
@@ -122,71 +125,71 @@
       "C1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 304,
+        "ms": 296,
         "state": "verified"
       },
       "C2": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 149,
+        "ms": 138,
         "state": "verified"
       },
       "C3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 143,
+        "ms": 129,
         "state": "verified"
       },
       "C2V": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 148,
+        "ms": 133,
         "state": "verified"
       },
       "C1NM": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 233,
+        "ms": 232,
         "state": "verified"
       },
       "C1COPY": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 463,
+        "ms": 478,
         "state": "verified"
       },
       "F1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 154,
+        "ms": 163,
         "state": "unknown_issuer"
       },
       "F2": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 220,
+        "ms": 245,
         "state": "forged"
       },
       "F3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 145,
+        "ms": 126,
         "state": "expired"
       },
       "F4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 124,
+        "ms": 122,
         "state": "verified"
       },
       "C4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 130,
+        "ms": 126,
         "state": "revoked"
       }
     },
-    "tourMs": 1094,
+    "tourMs": 1111,
     "offline": {
       "state": "verified",
       "src": "paper",
