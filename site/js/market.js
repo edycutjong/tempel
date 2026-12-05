@@ -397,12 +397,18 @@ export class Market {
   async refresh() {
     const changed = [];
     const issuers = this.trustedIssuers();
+    // One revocation fetch per issuer per pass, however many of its cards are in hand.
+    const memo = new Map();
+    const revocationFor = (kid, issuer) => {
+      const k = `${issuer.class}:${kid}:${issuer.spki_sha256 || ""}`;
+      if (!memo.has(k)) memo.set(k, this.revocationFor(kid, issuer));
+      return memo.get(k);
+    };
     for (const [slot, e] of this.slots) {
       const v = e.verdict;
       if (!v.pointer) continue;
       const again = await verifyCard(concatPointer(v.pointer), {
-        issuers, bundleBytes: v.bundleBytes || null, now: this.now(),
-        revocationFor: (kid, issuer) => this.revocationFor(kid, issuer),
+        issuers, bundleBytes: v.bundleBytes || null, now: this.now(), revocationFor,
       });
       if (again.state !== v.state) changed.push({ slot, from: v.state, to: again.state, reason: again.revocation?.entry?.reason ?? null });
       e.verdict = { ...again, form: v.form, printedHost: v.printedHost, bytesSource: again.state === "verified" ? v.bytesSource : null, kunciText: v.kunciText, isiText: v.isiText, printedName: again.state === "revoked" ? (v.bundle?.n ?? v.printedName ?? null) : null };

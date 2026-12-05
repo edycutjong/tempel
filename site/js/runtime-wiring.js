@@ -18,8 +18,9 @@ export async function swCall(message, timeoutMs = 5000) {
   if (!target) throw new Error("Service Worker not active");
   return new Promise((resolve, reject) => {
     const ch = new MessageChannel();
-    const t = setTimeout(() => reject(new Error("Service Worker did not answer")), timeoutMs);
-    ch.port1.onmessage = (e) => { clearTimeout(t); e.data?.ok ? resolve(e.data) : reject(new Error(e.data?.error || "Service Worker refused")); };
+    const t = setTimeout(() => { ch.port1.close(); reject(new Error("Service Worker did not answer")); }, timeoutMs);
+    // One answer per channel: close the port so no channel outlives its call.
+    ch.port1.onmessage = (e) => { clearTimeout(t); ch.port1.close(); e.data?.ok ? resolve(e.data) : reject(new Error(e.data?.error || "Service Worker refused")); };
     target.postMessage(message, [ch.port2]);
   });
 }
@@ -130,8 +131,18 @@ export function wireEngine(engine, market, hooks = {}) {
     const slot = slotOfReference(info.peerLabel);
     if (slot) {
       const b = bound.get(slot);
+      if (!b) { log({ type: "consent_denied", slot }); return "decline"; }
+      // The runtime calls onLinkRequired only for the FIRST call of a slot; every later call comes
+      // through here. Re-run the whole gate now, so an issuer's revocation stops the very next call.
+      try { await market.refresh(); } catch (err) { log({ type: "refresh_failed", slot, error: String(err) }); }
       const e = market.slots.get(slot);
-      if (!b || !e || e.verdict.state !== "verified" || e.verdict.card_id !== b.cardId) { log({ type: "consent_denied", slot }); return "decline"; }
+      if (!e || e.verdict.card_id !== b.cardId) { log({ type: "consent_denied", slot }); return "decline"; }
+      if (e.verdict.state !== "verified") {
+        const reason = refusalText(slot, e);
+        log({ type: "consent_denied", slot, state: e.verdict.state, text: reason });
+        // Thrown, it reaches the model as "Error from tool 'lapak_n': <reason>" (runtime/runner.js).
+        throw new Error(reason);
+      }
       const v = e.verdict;
       info = { ...info, card: { slot, seller: v.bundle?.n, issuer: v.issuer?.name, issuerClass: v.issuer?.class, card_id: v.card_id, kid: v.kid, prices_as_printed: v.iat } };
     } else {
