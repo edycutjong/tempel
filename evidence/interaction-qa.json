@@ -1,6 +1,6 @@
 {
   "origin": "https://tempel.edycu.dev",
-  "ran_at": "2026-12-05T18:41:52.698Z",
+  "ran_at": "2026-12-05T21:09:19.981Z",
   "links": [
     {
       "page": "/",
@@ -72,6 +72,60 @@
       "page": "/judge",
       "href": "https://otari.ai/dashboard#/keys",
       "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/about",
+      "href": "#main",
+      "ok": true,
+      "kind": "anchor"
+    },
+    {
+      "page": "/about",
+      "href": "/about",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/about",
+      "href": "#desk",
+      "ok": true,
+      "kind": "anchor"
+    },
+    {
+      "page": "/about",
+      "href": "#bytes",
+      "ok": true,
+      "kind": "anchor"
+    },
+    {
+      "page": "/about",
+      "href": "#how",
+      "ok": true,
+      "kind": "anchor"
+    },
+    {
+      "page": "/about",
+      "href": "#honest",
+      "ok": true,
+      "kind": "anchor"
+    },
+    {
+      "page": "/about",
+      "href": "#faq",
+      "ok": true,
+      "kind": "anchor"
+    },
+    {
+      "page": "/about",
+      "href": "/pitch",
+      "status": 200,
+      "kind": "link"
+    },
+    {
+      "page": "/about",
+      "href": "https://github.com/edycutjong/tempel",
+      "status": 404,
       "kind": "link"
     }
   ],
@@ -355,14 +409,86 @@
       "label": "Pesanan di atas 10 porsi sehar",
       "hover": true,
       "focus": true
+    },
+    {
+      "sig": "/about|a||skip",
+      "label": "Skip to the page",
+      "error": "elementHandle.hover: Timeout 3000ms exceeded."
+    },
+    {
+      "sig": "/about|a||wm",
+      "label": "Tempel",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/about|a||",
+      "label": "Try the desk",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/about|a||opt",
+      "label": "120 bytes",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/about|a||btn sm k",
+      "label": "Open Tempel",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/about|a||btn k",
+      "label": "View on GitHub",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/about|a||btn",
+      "label": "Pitch deck",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/about|button|button|",
+      "label": "FOTOKOPIsimulated copy, gen 2S",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/about|button|button|again",
+      "label": "CHECK AGAIN",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/about|summary||",
+      "label": "Do I need a key, a camera or a",
+      "error": "page.screenshot: Clipped area is either empty or outside the resulting image"
+    },
+    {
+      "sig": "/pitch|button|button|",
+      "label": "←",
+      "hover": true,
+      "focus": true
+    },
+    {
+      "sig": "/pitch|a||",
+      "label": "/about",
+      "hover": true,
+      "focus": true
     }
   ],
-  "findings": [],
+  "findings": [
+    "dead link https://github.com/edycutjong/tempel (404) on /about"
+  ],
   "summary": {
-    "links": 12,
-    "dead": 0,
-    "classes": 47,
-    "errors": 2,
-    "findings": 0
+    "links": 21,
+    "dead": 1,
+    "classes": 59,
+    "errors": 4,
+    "findings": 1
   }
 }

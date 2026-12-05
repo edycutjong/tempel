@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = (process.argv[2] || "https://tempel.edycu.dev").replace(/\/$/, "");
-const PAGES = ["/", "/judge", "/kartu"];
+const PAGES = ["/", "/judge", "/kartu", "/about", "/pitch"];
 const SEL = "a[href], button, summary, input:not([type=hidden]), textarea, select, [role=button], [role=tab]";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SHOT = { animations: "disabled", caret: "initial" };
