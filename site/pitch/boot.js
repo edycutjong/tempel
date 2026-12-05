@@ -11,5 +11,8 @@ const fitStage = () => {
   s.style.setProperty("--s", String(Math.min(w / 1920, h / 1080)));
   s.classList.add("fit");
 };
+// "interactive" = parsing done, before deferred modules run: the cover paints without waiting for pitch.js
+if (document.readyState !== "loading") fitStage();
+else document.addEventListener("readystatechange", () => { if (document.readyState === "interactive") fitStage(); });
 document.addEventListener("DOMContentLoaded", fitStage);
 addEventListener("resize", fitStage);
