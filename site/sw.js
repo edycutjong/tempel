@@ -10,11 +10,67 @@
 //   - anything else            → 403 (approval is per card, never per origin — A11)
 // Pins are written only by a page message from this origin, acknowledged back (pin ack gate).
 const PIN_CACHE = "tempel-pins-v1";
+// Offline: the app shell, the sponsor runtime, the trust list, fonts and the demo deck are
+// precached (list + content hash written by scripts/write-precache.mjs); revocation lists are
+// network-first with a cached copy, marked "offline-copy" so the page refuses orders on it.
+const PRECACHE_VERSION = "dev";
+const SHELL_CACHE = `tempel-shell-${PRECACHE_VERSION}`;
+const LIST_CACHE = "tempel-lists-v1";
+const REVOCATION_PATH = /^\/api\/trust\/revocations\/[0-9a-f]{8}$/;
 const MIRROR_HOSTS = new Set(["kartu.edycu.dev", "kartu-1.edycu.dev", "kartu-2.edycu.dev", "kartu-3.edycu.dev"]);
 const REVOKED_KEY = "https://tempel.invalid/__revoked";
 
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    try {
+      const res = await fetch("/precache.json", { cache: "no-store" });
+      if (res.ok) {
+        const { files } = await res.json();
+        const cache = await caches.open(SHELL_CACHE);
+        await cache.addAll(files.map((f) => new Request(f, { cache: "reload" })));
+      }
+    } catch { /* online-only until the next install */ }
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener("activate", (event) => event.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith("tempel-shell-") && k !== SHELL_CACHE) await caches.delete(k);
+  await self.clients.claim();
+})()));
+
+function offlineCopy(res) {
+  const h = new Headers(res.headers);
+  h.set("x-tempel-cache", "offline-copy");
+  return res.blob().then((body) => new Response(body, { status: res.status, headers: h }));
+}
+
+// The page's own files: network first (fresh deploys win), the precached copy when offline.
+async function shell(request, url) {
+  const cache = await caches.open(SHELL_CACHE);
+  try {
+    const res = await fetch(request);
+    if (res.ok && request.method === "GET" && !url.pathname.startsWith("/api/")) cache.put(request, res.clone());
+    return res;
+  } catch (e) {
+    const key = /^\/K\//i.test(url.pathname) || url.pathname === "/judge" ? "/index.html" : url.pathname === "/kartu" ? "/kartu.html" : url.pathname === "/" ? "/index.html" : url.pathname;
+    const hit = await cache.match(key, { ignoreSearch: true });
+    if (hit) return hit;
+    throw e;
+  }
+}
+
+async function revocationList(request) {
+  const cache = await caches.open(LIST_CACHE);
+  try {
+    const res = await fetch(request);
+    if (res.ok) await cache.put(request.url, res.clone());
+    return res;
+  } catch (e) {
+    const hit = await cache.match(request.url);
+    if (hit) return offlineCopy(hit);
+    throw e;
+  }
+}
 
 async function revokedSet() {
   const cache = await caches.open(PIN_CACHE);
@@ -82,6 +138,14 @@ self.addEventListener("message", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
+  if (event.request.method === "GET" && REVOCATION_PATH.test(url.pathname) && (url.host === "tempel.edycu.dev" || url.origin === self.location.origin)) {
+    event.respondWith(revocationList(event.request));
+    return;
+  }
+  if (url.origin === self.location.origin && event.request.method === "GET" && !url.pathname.startsWith("/api/")) {
+    event.respondWith(shell(event.request, url));
+    return;
+  }
   if (!MIRROR_HOSTS.has(url.host)) return; // everything else: the browser's normal path
   event.respondWith((async () => {
     const cardId = cardIdFromPath(url.pathname);

@@ -2,7 +2,7 @@
   "name": "tempel",
   "private": true,
   "type": "module",
-  "description": "Tempel \u2014 signed paper agent cards for street stalls, on the open agentic web.",
+  "description": "Tempel — signed paper agent cards for street stalls, on the open agentic web.",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -21,9 +21,15 @@
     "revoke": "node scripts/revoke-demo.mjs"
   },
   "dependencies": {
+    "jsqr": "^1.4.0",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "playwright": "^1.59.1"
+    "@fontsource/bowlby-one": "^5.3.0",
+    "@fontsource/courier-prime": "^5.3.0",
+    "@fontsource/figtree": "^5.3.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.59.1",
+    "pngjs": "^7.0.0"
   }
 }

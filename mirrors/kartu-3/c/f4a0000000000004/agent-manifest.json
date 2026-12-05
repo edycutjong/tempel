@@ -1,0 +1,65 @@
+{
+  "brand": "Warung Uji Coba (DEMO)",
+  "networks": [
+    {
+      "name": "lapak",
+      "front_man": "lapak",
+      "hocon": "./lapak.network.json",
+      "description": "Warung Uji Coba (DEMO) — Nasi rames, es teh",
+      "tags": [
+        "tempel-card",
+        "paper-peer",
+        "tempel-template-v1"
+      ],
+      "sample_queries": [
+        "What does Warung Uji Coba (DEMO) sell and for how much?",
+        "When is the stall open?",
+        "Where is the stall?",
+        "Can you take my card payment?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "A paper-card stall: answers questions only; calls no one."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "lapak",
+    "front_man": "lapak",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "lapak",
+        "front_man": "lapak",
+        "aliases": [
+          "lapak"
+        ],
+        "url": "lapak"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

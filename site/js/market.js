@@ -9,7 +9,8 @@
 // structured opening window) are enforced here, in code.
 import {
   CAPS, grantedFacts, hoursInWords, wibDate, hhmm, verifyCard, pointerFromText, bundleFromText,
-  acceptRevocationList, mirrorBaseFor, fromB64, base32Encode,
+  acceptRevocationList, mirrorBaseFor, fromB64, base32Encode, b64, hex, sha256, kidOf, importSpki,
+  generateIssuerKey, exportSpki, issueCard, signRevocationList, bytesEqual, decodeBundle,
 } from "../vendor/paper-peer/index.js";
 
 export const SLOTS = [1, 2, 3];
@@ -63,8 +64,14 @@ export class Market {
    * @param {()=>number} [deps.now] unix seconds
    * @param {(url)=>any} [deps.openWindow] window.open stand-in
    */
-  constructor({ issuers = [], fetchRevocationList = async () => null, fetchBundle = async () => null, now = () => Math.floor(Date.now() / 1000), openWindow = null, seqStore = null } = {}) {
-    this.issuers = issuers;
+  constructor({ issuers = [], fetchRevocationList = async () => null, fetchBundle = async () => null, now = () => Math.floor(Date.now() / 1000), openWindow = null, seqStore = null, issuerStore = null } = {}) {
+    this.issuers = issuers; // pinned (the trust list)
+    // Imported issuers (Settings → Issuers): SPKI + name, keyed by SHA-256(SPKI), with their imported signed list.
+    this.issuerStore = issuerStore;
+    this.imported = (() => { try { return issuerStore?.load?.() || []; } catch { return []; } })();
+    this.sandbox = null; // the /judge tab issuer (non-extractable key, this tab only)
+    this.pending = null; // a held kunci waiting for its isi (mirror unreachable), or a held isi waiting for its kunci
+    this.last = { basket: null, receipt: null };
     this.fetchRevocationList = fetchRevocationList;
     this.fetchBundle = fetchBundle;
     this.now = now;
@@ -78,13 +85,25 @@ export class Market {
   }
 
   onChange(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
+  on(type, fn) { (this.events ||= new Map()).set(fn, type); return () => this.events.delete(fn); }
+  _emit(type, data) { for (const [fn, t] of this.events || []) if (t === type) { try { fn(data); } catch (e) { console.error(e); } } }
   _changed() { this.version++; for (const fn of this.listeners) { try { fn(this); } catch (e) { console.error(e); } } }
 
   /** Revocation for one issuer: fetch, verify signature + anti-rollback; never trust transport. */
   async revocationFor(kidHex, issuer) {
+    if (issuer.class === "local") return this._listStatus(kidHex, issuer, this.sandbox?.list ?? null, "local (this tab)");
+    if (issuer.class === "imported") {
+      const imp = this.imported.find((i) => i.spki_sha256 === issuer.spki_sha256);
+      return this._listStatus(kidHex, issuer, imp?.list ?? null, imp?.list_imported_at ? `imported ${imp.list_imported_at.slice(0, 10)}` : "imported");
+    }
     if (issuer.class !== "pinned") return { status: "unknown", source: "none" };
     let raw = null;
-    try { raw = await this.fetchRevocationList(issuer); } catch { raw = null; }
+    let cached = false;
+    try {
+      const got = await this.fetchRevocationList(issuer);
+      // The app's fetcher may say the bytes came from the offline cache, not the network.
+      if (got && got.__cached) { cached = true; raw = got.list; } else raw = got;
+    } catch { raw = null; }
     if (!raw) return { status: "unknown", source: "unreachable" };
     const r = await acceptRevocationList(raw, {
       spki: issuer.spki, kidHex, highestSeq: this.highestSeq.get(kidHex) ?? -1, minSeq: issuer.min_seq ?? 0, now: this.now() * 1000,
@@ -92,7 +111,135 @@ export class Market {
     if (!r.ok) return { status: "unknown", source: "rejected", detail: r.reason };
     this.highestSeq.set(kidHex, r.list.seq);
     try { this.seqStore?.save?.(Object.fromEntries(this.highestSeq)); } catch {}
-    return { status: r.status, list: r.list, source: "issuer list", asOf: r.list.issued_at, seq: r.list.seq };
+    return { status: r.status, list: r.list, source: cached ? "issuer list (offline copy)" : "online", cached, asOf: r.list.issued_at, seq: r.list.seq };
+  }
+
+  /** A held list (sandbox / imported): signature + staleness re-checked on every use. */
+  async _listStatus(kidHex, issuer, list, source) {
+    if (!list) return { status: "unknown", source: `${source}: no list` };
+    const r = await acceptRevocationList(list, { spki: issuer.spki, kidHex, highestSeq: -1, minSeq: 0, now: this.now() * 1000 });
+    if (!r.ok) return { status: "unknown", source, detail: r.reason };
+    return { status: r.status, list: r.list, source, asOf: r.list.issued_at, seq: r.list.seq };
+  }
+
+  /** Every issuer a card may verify against: pinned first, then imported, then this tab's sandbox. */
+  trustedIssuers() {
+    const imported = this.imported.map((i) => ({ kid: i.kid, name: i.name, class: "imported", spki: fromB64(i.spki_b64), spki_sha256: i.spki_sha256, mirrors: [] }));
+    return [...this.issuers, ...imported, ...(this.sandbox ? [this.sandbox.issuer] : [])];
+  }
+
+  _saveImported() { try { this.issuerStore?.save?.(this.imported); } catch {} }
+
+  /**
+   * Settings → Issuers: import an issuer's public-key file {type:"tempel-issuer", name, spki_b64}.
+   * Never from a scanned card. A kid equal to a pinned kid is refused (A16): the 4-byte kid is only a
+   * search hint, and a ground collision must not let a second key sit beside a pinned one.
+   */
+  async importIssuer(file) {
+    const f = typeof file === "string" ? safeJson(file) : file;
+    if (!f || typeof f.name !== "string" || typeof f.spki_b64 !== "string") return { ok: false, reason: "not an issuer public-key file (needs name and spki_b64)" };
+    const name = f.name.trim().slice(0, 80);
+    if (!name) return { ok: false, reason: "issuer name is empty" };
+    let spki;
+    try { spki = fromB64(f.spki_b64); await importSpki(spki); } catch { return { ok: false, reason: "spki_b64 is not a P-256 public key" }; }
+    const kid = hex(await kidOf(spki));
+    const spkiSha = hex(await sha256(spki));
+    const pinned = this.issuers.find((i) => i.kid === kid);
+    if (pinned) return { ok: false, reason: `refused: this key's id ${kid} equals the pinned issuer "${pinned.name}" — a colliding key can never be trusted beside it (A16)` };
+    if (this.imported.some((i) => i.spki_sha256 === spkiSha)) return { ok: false, reason: "this issuer is already imported" };
+    if (/tempel (demo|pilot) issuer/i.test(name)) return { ok: false, reason: "refused: that name belongs to a pinned issuer" };
+    const entry = { name: `${name} (imported)`, kid, spki_b64: b64(spki), spki_sha256: spkiSha, imported_at: new Date(this.now() * 1000).toISOString(), list: null, list_imported_at: null };
+    this.imported.push(entry);
+    this._saveImported();
+    this._changed();
+    return { ok: true, issuer: { name: entry.name, kid, fingerprint: spkiSha.slice(0, 16) } };
+  }
+
+  /** Settings → Issuers: import a signed revocation list for an imported issuer (anti-rollback per issuer). */
+  async importRevocationList(file) {
+    const list = typeof file === "string" ? safeJson(file) : file;
+    if (!list || typeof list.kid !== "string") return { ok: false, reason: "not a revocation list file" };
+    if (this.issuers.some((i) => i.kid === list.kid)) return { ok: false, reason: "a pinned issuer's list comes only from its own online source" };
+    const candidates = this.imported.filter((i) => i.kid === list.kid);
+    if (!candidates.length) return { ok: false, reason: `no imported issuer with id ${list.kid}: import its public-key file first` };
+    for (const imp of candidates) {
+      const r = await acceptRevocationList(list, { spki: fromB64(imp.spki_b64), kidHex: imp.kid, highestSeq: imp.list?.seq ?? -1, minSeq: 0, now: this.now() * 1000 });
+      if (r.ok) {
+        imp.list = r.list;
+        imp.list_imported_at = new Date(this.now() * 1000).toISOString();
+        this._saveImported();
+        await this.refresh();
+        this._changed();
+        return { ok: true, seq: r.list.seq, revoked: r.list.revoked.length, status: r.status };
+      }
+      if (/replay/.test(r.reason)) return { ok: false, reason: r.reason };
+    }
+    return { ok: false, reason: "revocation list signature invalid for every imported key with that id" };
+  }
+
+  removeIssuer(spkiSha) {
+    const before = this.imported.length;
+    this.imported = this.imported.filter((i) => i.spki_sha256 !== spkiSha);
+    if (before === this.imported.length) return { ok: false, reason: "no such imported issuer" };
+    this._saveImported();
+    this._changed();
+    return { ok: true };
+  }
+
+  // ---- /judge sandbox issuer: the judge becomes an issuer in this tab --------------------------
+
+  async createSandboxIssuer() {
+    if (this.sandbox) return { ok: true, issuer: this.sandboxInfo() };
+    const keys = await generateIssuerKey({ extractable: false }); // non-extractable: it cannot leave this tab
+    const spki = await exportSpki(keys.publicKey);
+    const kid = hex(await kidOf(spki));
+    if (this.issuers.some((i) => i.kid === kid)) return { ok: false, reason: "sandbox key id collided with a pinned issuer; try again" };
+    const spkiSha = hex(await sha256(spki));
+    this.sandbox = {
+      privateKey: keys.privateKey, kid, spkiSha, seq: 0, revoked: [], list: null, cards: [],
+      issuer: { kid, name: "Judge sandbox issuer (this tab only)", class: "local", spki, mirrors: [] },
+    };
+    await this._signSandboxList();
+    this._changed();
+    return { ok: true, issuer: this.sandboxInfo() };
+  }
+
+  sandboxInfo() {
+    const s = this.sandbox;
+    return s ? { name: s.issuer.name, kid: s.kid, fingerprint: s.spkiSha.slice(0, 16), seq: s.seq, cards: s.cards.map((c) => ({ ...c })), revoked: s.revoked.map((r) => ({ ...r })) } : null;
+  }
+
+  async _signSandboxList() {
+    const s = this.sandbox;
+    s.seq += 1;
+    const issued = new Date(this.now() * 1000);
+    s.list = await signRevocationList(s.privateKey, {
+      kid: s.kid, seq: s.seq, issued_at: issued.toISOString(), next_update: new Date(issued.getTime() + 86400_000).toISOString(), revoked: s.revoked,
+    });
+  }
+
+  /** Issue a JUDGE SANDBOX copy of a seller bundle with the tab key (bundle on paper, no host). */
+  async sandboxIssue(bundle, caps = 15, label = null) {
+    if (!this.sandbox) return { ok: false, reason: "create the sandbox issuer first" };
+    const iat = this.now() - 60;
+    const issued = await issueCard({ privateKey: this.sandbox.privateKey, spki: this.sandbox.issuer.spki, bundle, caps, iat, exp: iat + 7 * 86400 });
+    const card = { label, card_id: issued.cardId, kid: issued.kid, seller: bundle.n, kunci_url: issued.kunciUrl, t1: issued.t1, b1: issued.b1, issuer: this.sandbox.issuer.name, iat, exp: iat + 7 * 86400 };
+    this.sandbox.cards.push({ card_id: card.card_id, seller: card.seller, label });
+    this._changed();
+    return { ok: true, card };
+  }
+
+  /** The tab issuer revokes one of its cards: re-signs its list (seq+1), then every card in hand is re-checked. */
+  async sandboxRevoke(cardId, reason = "card withdrawn by the issuer") {
+    const s = this.sandbox;
+    if (!s) return { ok: false, reason: "no sandbox issuer in this tab" };
+    if (!s.cards.some((c) => c.card_id === cardId)) return { ok: false, reason: "not a card of this sandbox issuer" };
+    if (s.revoked.some((r) => r.card_id === cardId)) return { ok: false, reason: "already revoked" };
+    s.revoked = [...s.revoked, { card_id: cardId, at: new Date(this.now() * 1000).toISOString(), reason: String(reason).slice(0, 120) }];
+    await this._signSandboxList();
+    const changed = await this.refresh();
+    this._changed();
+    return { ok: true, seq: s.seq, changed };
   }
 
   /** Verify a card from its printed/text forms. Never stores anything. */
@@ -100,47 +247,108 @@ export class Market {
     let parsed;
     try { parsed = pointerFromText(text); } catch (e) { return { state: "not_a_card", reason: e.message, checks: [] }; }
     let bundleBytes = null;
+    let bytesSource = null;
     if (bundle) {
-      try { bundleBytes = bundleFromText(bundle); } catch (e) { return { state: "forged", reason: `bundle text: ${e.message}`, checks: [] }; }
+      try { bundleBytes = bundleFromText(bundle); bytesSource = "paper"; } catch (e) { return { state: "forged", reason: `bundle text: ${e.message}`, checks: [{ id: "digest", ok: false, detail: `isi code unreadable: ${e.message}` }], form: parsed.form, printedHost: parsed.host }; }
     }
-    const v0 = await verifyCard(parsed.bytes, { issuers: this.issuers, now: this.now() });
+    const issuers = this.trustedIssuers();
+    const v0 = await verifyCard(parsed.bytes, { issuers, now: this.now() });
     // Online and no bundle on hand: try the issuer's pinned mirror (the host is untrusted; the digest decides).
+    let mirrorTried = null;
     if (!bundleBytes && v0.state === "pointer_valid_bundle_unverified") {
-      const iss = this.issuers.find((i) => i.name === v0.issuer?.name && i.class === v0.issuer?.class);
+      const iss = issuers.find((i) => i.name === v0.issuer?.name && i.class === v0.issuer?.class);
       const base = mirrorBaseFor(v0.pointer, iss);
       if (base) {
-        try { bundleBytes = await this.fetchBundle(`${base}/c/${v0.card_id}/bundle.tpb`); } catch { bundleBytes = null; }
+        mirrorTried = `${base}/c/${v0.card_id}/bundle.tpb`;
+        try { bundleBytes = await this.fetchBundle(mirrorTried); } catch { bundleBytes = null; }
+        if (bundleBytes) bytesSource = "mirror";
       }
     }
     const v = await verifyCard(parsed.bytes, {
-      issuers: this.issuers, bundleBytes, now: this.now(),
+      issuers, bundleBytes, now: this.now(),
       revocationFor: (kid, issuer) => this.revocationFor(kid, issuer),
     });
-    return { ...v, form: parsed.form, printedHost: parsed.host };
+    // A revoked card is refused before its bytes are read; when the bytes on hand still hash to the
+    // signed digest, its printed name is shown (struck through) so the buyer knows WHICH stall.
+    let printedName = null;
+    if (v.state === "revoked" && bundleBytes) {
+      try {
+        if (bytesEqual(await sha256(bundleBytes), v.pointer.digest)) printedName = (await decodeBundle(bundleBytes)).n;
+      } catch { printedName = null; }
+    }
+    return { ...v, form: parsed.form, printedHost: parsed.host, bytesSource: v.state === "verified" ? bytesSource : null, mirrorTried, kunciText: String(text).trim(), isiText: bundle, printedName };
   }
 
-  /** Put a verified (or refused) card into a slot. Refused cards are kept to show WHY. */
+  /** Put a verified (or refused) card into a slot. Refused cards are kept to show WHY. A re-scan of a card in hand replaces it. */
   async loadCard({ text, bundle = null, slot = null }) {
     const v = await this.verify({ text, bundle });
-    const free = slot ?? SLOTS.find((s) => !this.slots.has(s)) ?? null;
+    return this._place(v, slot);
+  }
+
+  _place(v, slot = null) {
+    const same = v.card_id ? [...this.slots.values()].find((e) => e.verdict.card_id === v.card_id && e.verdict.kid === v.kid) : null;
+    const free = slot ?? same?.slot ?? SLOTS.find((s) => !this.slots.has(s)) ?? null;
     if (!free || !SLOTS.includes(free)) return { ok: false, reason: "all 3 card slots are full; remove a card first", verdict: v };
     this.slots.set(free, { slot: free, verdict: v, loadedAt: this.now() });
     this._changed();
     return { ok: true, slot: free, verdict: v };
   }
 
+  /**
+   * One decoded frame (or a pasted text): every QR text found in it. Pairs the kunci (small code)
+   * with the isi (big code). A kunci alone is verified through the issuer's mirror; if no bytes can
+   * be had (mirror unreachable, offline) it is held and the viewfinder asks for the isi code.
+   * @returns {{kind:"card"|"need_isi"|"need_kunci"|"not_a_card", slot?, verdict?, ok?, reason?}}
+   */
+  async scan(texts, { slot = null } = {}) {
+    const list = (Array.isArray(texts) ? texts : [texts]).map((t) => String(t || "").trim()).filter(Boolean);
+    const isi = list.find((t) => /^B1:/i.test(t)) || null;
+    const kunci = list.find((t) => { try { pointerFromText(t); return true; } catch { return false; } }) || null;
+    if (kunci && (isi || this.pending?.isi)) {
+      const r = await this.loadCard({ text: kunci, bundle: isi || this.pending.isi, slot });
+      this.pending = null;
+      this._changed();
+      return { kind: "card", ...r };
+    }
+    if (kunci) {
+      const v = await this.verify({ text: kunci });
+      if (v.state === "pointer_valid_bundle_unverified") {
+        this.pending = { kunci, verdict: v };
+        this._changed();
+        return { kind: "need_isi", verdict: v };
+      }
+      this.pending = null;
+      return { kind: "card", ...this._place(v, slot) };
+    }
+    if (isi) {
+      if (this.pending?.kunci) {
+        const r = await this.loadCard({ text: this.pending.kunci, bundle: isi, slot });
+        this.pending = null;
+        this._changed();
+        return { kind: "card", ...r };
+      }
+      this.pending = { isi };
+      this._changed();
+      return { kind: "need_kunci" };
+    }
+    return { kind: "not_a_card", reason: list.length ? "this code is not a Tempel card" : "no code found" };
+  }
+
+  clearPending() { this.pending = null; this._changed(); }
+
   /** Re-run the whole gate for every card in hand (online revocation check). Returns slots whose state changed. */
   async refresh() {
     const changed = [];
+    const issuers = this.trustedIssuers();
     for (const [slot, e] of this.slots) {
       const v = e.verdict;
       if (!v.pointer) continue;
       const again = await verifyCard(concatPointer(v.pointer), {
-        issuers: this.issuers, bundleBytes: v.bundleBytes || null, now: this.now(),
+        issuers, bundleBytes: v.bundleBytes || null, now: this.now(),
         revocationFor: (kid, issuer) => this.revocationFor(kid, issuer),
       });
-      if (again.state !== v.state) changed.push({ slot, from: v.state, to: again.state });
-      e.verdict = { ...again, form: v.form, printedHost: v.printedHost };
+      if (again.state !== v.state) changed.push({ slot, from: v.state, to: again.state, reason: again.revocation?.entry?.reason ?? null });
+      e.verdict = { ...again, form: v.form, printedHost: v.printedHost, bytesSource: again.state === "verified" ? v.bytesSource : null, kunciText: v.kunciText, isiText: v.isiText, printedName: again.state === "revoked" ? (v.bundle?.n ?? v.printedName ?? null) : null };
     }
     if (changed.length) this._changed();
     return changed;
@@ -161,7 +369,7 @@ export class Market {
         if (!e) return { slot, state: "empty" };
         const v = e.verdict;
         return {
-          slot, state: v.state, card_id: v.card_id ?? null, seller: v.bundle?.n ?? null,
+          slot, state: v.state, card_id: v.card_id ?? null, seller: v.bundle?.n ?? (v.printedName ? `${v.printedName} (as printed; refused)` : null),
           link: v.pointer ? `https://tempel.edycu.dev/K/${base32Encode(concatPointer(v.pointer))}` : null,
           issuer: v.issuer?.name ?? null, caps: v.caps ?? [],
           expires: v.exp ? new Date(v.exp * 1000).toISOString().slice(0, 10) : null,
@@ -219,7 +427,7 @@ export class Market {
     }
     const stallList = [...stalls.values()];
     const grand = stallList.filter((s) => !s.closed).reduce((n, s) => n + s.subtotal_idr, 0);
-    return {
+    const basket = {
       ok: refusals.length === 0,
       stalls: stallList,
       grand_total_idr: grand,
@@ -231,6 +439,9 @@ export class Market {
       refusals,
       note: "Prices are as printed on each card on its issue date, not live prices.",
     };
+    this.last.basket = basket;
+    this._emit("basket", basket);
+    return basket;
   }
 
   /** Read-only check used by the confirm dialog AND by sendOrder. Sync: uses the slot's verdict. */
@@ -240,6 +451,7 @@ export class Market {
     const { v } = r;
     if (!(v.capsBits & CAPS.order_wa)) return { ok: false, reason: "this card does not take WhatsApp orders" };
     if (v.revocation?.status !== "fresh") return { ok: false, reason: `revocation status ${v.revocation?.status || "unknown"} — ordering is refused until the issuer's list is fresh` };
+    if (v.revocation?.cached) return { ok: false, reason: "offline: the revocation list is an offline copy — ordering needs a connection" };
     if (!items.length) return { ok: false, reason: "no items" };
     if (typeof note !== "string" || note.length > NOTE_MAX) return { ok: false, reason: `note must be at most ${NOTE_MAX} characters` };
     if (/https?:|www\.|[a-z0-9-]+\.[a-z]{2,}\/|wa\.me|\d[\d\s-]{6,}\d/i.test(note)) return { ok: false, reason: "the note may not contain links or phone numbers" };
@@ -278,10 +490,10 @@ export class Market {
     const v = e.verdict;
     if (v.state === "verified") {
       const again = await verifyCard(v.pointer.body.length ? concatPointer(v.pointer) : null, {
-        issuers: this.issuers, bundleBytes: v.bundleBytes, now: this.now(),
+        issuers: this.trustedIssuers(), bundleBytes: v.bundleBytes, now: this.now(),
         revocationFor: (kid, issuer) => this.revocationFor(kid, issuer),
       });
-      e.verdict = again;
+      e.verdict = { ...again, form: v.form, printedHost: v.printedHost, bytesSource: again.state === "verified" ? v.bytesSource : null, kunciText: v.kunciText, isiText: v.isiText };
       if (again.state !== "verified") this._changed();
     }
     const order = this.prepareOrder(args);
@@ -290,15 +502,20 @@ export class Market {
     if (this.openWindow) {
       try { opened = Boolean(this.openWindow(order.wa_link)); } catch { opened = false; }
     }
-    return {
+    const receipt = {
       ok: true, sent_to: order.to, seller: order.seller, card_id: order.card_id, message: order.message, wa_link: order.wa_link,
       status: opened ? "WhatsApp opened with the message — the buyer sends it to the seller" : "tap the link to open WhatsApp and send the message",
       never_confirmed: "A WhatsApp message is not a confirmation: the seller replies there.",
     };
+    this.last.receipt = { ...receipt, opened, at: this.now(), prices_as_printed: order.prices_as_printed, total_idr: order.total_idr };
+    this._emit("receipt", this.last.receipt);
+    return receipt;
   }
 }
 
-function concatPointer(p) {
+function safeJson(text) { try { return JSON.parse(text); } catch { return null; } }
+
+export function concatPointer(p) {
   const out = new Uint8Array(p.body.length + p.sig.length);
   out.set(p.body, 0);
   out.set(p.sig, p.body.length);

@@ -1,0 +1,17 @@
+{
+  "jsqr": "1.4.0",
+  "qrcode": "1.5.4",
+  "files": {
+    "vendor/libs/LICENSE-jsqr.txt": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "vendor/libs/LICENSE-qrcode.txt": "8df47c6ad9ac2c41eb9b2a72def9908959da0ede8dadd56c7b249c1bdb0c5ce6",
+    "vendor/libs/jsqr.mjs": "b630f7ce833fdcc4fda81dd0d3fcd96e9f3278822377be00ced4fdd184edbdb8",
+    "vendor/libs/qrcode.mjs": "8513d3a07e59b094641e07b3bca5f07939a1ed2987c560acc4b7beea0e6d1e75",
+    "fonts/LICENSE.txt": "7ce8742712fe28579274eeb0edff5d9a904a060c5ca774ece7f96f87ffdaed75",
+    "fonts/bowlby-one-latin-400-normal.woff2": "e2f3c84b26df8512d2cda4a9595e278e67b3efc86c5866b0a89ac45a16625e35",
+    "fonts/courier-prime-latin-400-normal.woff2": "f09844e1f4fe9e67df2cc77474519e68756d559b4648278b9dd4f03c8ac9c31f",
+    "fonts/courier-prime-latin-700-normal.woff2": "5c7ae1cc9aae183453565c836b74a1b988f5f2e52b65098decb909b3930957ec",
+    "fonts/figtree-latin-400-normal.woff2": "8f98dd642986f1fa39c45b89665a57372897c235b36028e0e4a136e43dc5f8ab",
+    "fonts/figtree-latin-600-normal.woff2": "367d713287918784702563518f59239989da815c80d3c7337686b9816635a08b",
+    "fonts/figtree-latin-800-normal.woff2": "90f6908a05e4dc417647be6d0637eb8ecb7977cab9e577ab284d02c2092111e3"
+  }
+}

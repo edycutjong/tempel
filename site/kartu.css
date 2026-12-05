@@ -1,0 +1,31 @@
+/* /kartu — card maker. Print: only the A5 sheet, at 100%, no backgrounds (toner-friendly). */
+.kartu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 24px; max-width: 1440px; margin: 0 auto; }
+.k-title { margin: 0; font: 400 56px/1 var(--font-display); }
+.k-lead { color: var(--muted); max-width: 62ch; }
+.k-col h2 { font: 400 24px var(--font-display); margin: 26px 0 8px; border-top: 2px solid var(--ink); padding-top: 10px; }
+.k-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.k-warn { border-left: 4px solid var(--ink); padding: 6px 10px; background: var(--paper); font-size: 16px; }
+.k-msg { min-height: 1.4em; font-weight: 600; } .k-msg[data-tone="bad"] { color: var(--revoked); }
+.k-form { display: grid; gap: 6px; }
+.k-form label { font-weight: 600; font-size: 16px; margin-top: 6px; }
+.k-form input[type="time"], .k-form input[type="number"] { font: 400 16px var(--font-data); padding: 6px; border: 1px solid var(--before); max-width: 12em; }
+.k-form fieldset { border: 1px solid var(--rule); padding: 8px 12px 12px; margin: 8px 0 0; display: grid; gap: 6px; }
+.k-form legend { font-weight: 600; padding: 0 4px; }
+.k-days, .k-caps { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.k-days-label { color: var(--muted); font-size: 15px; }
+.k-day { font-weight: 400 !important; font-size: 15px !important; margin: 0 !important; }
+.k-item { display: grid; grid-template-columns: 1fr 9em auto; gap: 6px; margin-bottom: 6px; }
+.k-item input { font: 400 16px var(--font-body); padding: 6px; border: 1px solid var(--before); }
+.k-meter { display: flex; gap: 10px; align-items: center; margin: 12px 0 0; }
+.k-meter meter { flex: 1; height: 14px; }
+.k-preview { position: sticky; top: 12px; align-self: start; }
+.k-preview-label { margin: 0 0 8px; color: var(--muted); }
+.sheet-holder svg { width: 100%; max-width: 560px; height: auto; background: #fff; box-shadow: 0 1px 0 var(--rule), 6px 8px 0 rgba(0,0,0,.08); }
+@media (max-width: 1023px) { .kartu { grid-template-columns: 1fr; } .k-preview { position: static; } }
+@page { size: A5 portrait; margin: 0; }
+@media print {
+  body.kartu-page { background: #fff; }
+  .kartu-page .bar, .kartu-page .k-col, .kartu-page .k-preview-label { display: none !important; }
+  .kartu-page .kartu { display: block; padding: 0; margin: 0; max-width: none; }
+  .kartu-page .sheet-holder svg { width: 148mm; height: 210mm; max-width: none; box-shadow: none; }
+}

@@ -18,7 +18,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Scan or paste up to 3 stall cards. I read only verified cards: what they sell, prices as printed, hours, and a basket for your budget that you can send to the stall on WhatsApp.";
+  static GREETING = "Scan up to 3 stall cards. I read only cards that verified: what they sell, prices as printed, hours — and I total a basket for your budget, which you can send to each stall on WhatsApp.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -58,6 +58,9 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       // After the template's consent hook, so Tempel's wrapper runs first (never "always").
+      // The /judge page's "try the gate directly" buttons use the same review dialog.
+      window.__tempelReview = AssistantMount.review;
+      window.__tempelEngine = booted.engine;
       AssistantMount.wiring = wireEngine(booted.engine, App.page, { log: (e) => (window.__tempelLog ||= []).push(e) });
       // Without a key the chat cannot answer yet. This is the same test as the
       // runtime's "API key required" badge in runtime/ui.js.
@@ -140,14 +143,81 @@ export class AssistantMount {
    *   allows the call when this returns nothing.
    */
   static async consent(info) {
-    // defaultConsent() adds the card at once. The card has no role, and the stylesheet
-    // hides the status line while it waits, so name the card and focus its title.
-    const answer = AssistantMount.defaultConsent(info);
-    AssistantMount.focusConsentCard();
-    const decision = await answer;
-    // Answering the card removes its buttons, so focus may fall to the page body.
+    // A card peer (lapak_n) gets Tempel's own consent card: seller, issuer and card id from the
+    // VERIFIED card bound to that slot, "Allow once" / "Decline", never "always" (Tempel's wiring
+    // also turns any "always" into a one-time allow). Any other peer gets the runtime's card.
+    if (!info.card) {
+      const answer = AssistantMount.defaultConsent(info);
+      AssistantMount.focusConsentCard();
+      const decision = await answer;
+      AssistantMount.keepFocusInChat();
+      return decision;
+    }
+    const decision = await new Promise((resolve) => AssistantMount.cardConsent(info, resolve));
     AssistantMount.keepFocusInChat();
     return decision;
+  }
+
+  /**
+   * Render the per-card consent card in the chat. DOM only (Trusted Types).
+   *
+   * :param info: The runtime's consent info plus info.card {slot, seller, issuer, issuerClass, card_id}.
+   * :param resolve: Receives "allow" or "decline".
+   */
+  static cardConsent(info, resolve) {
+    const msgs = document.querySelector("#ns-msgs");
+    const c = info.card;
+    const box = document.createElement("div");
+    box.className = "ns-msg bot ns-consent tempel-consent";
+    box.setAttribute("role", "group");
+    const title = document.createElement("div");
+    title.className = "ns-consent-title";
+    title.textContent = `Ask ${c.seller}'s own agent?`;
+    box.setAttribute("aria-label", title.textContent);
+    const facts = document.createElement("dl");
+    facts.className = "tempel-consent-facts";
+    for (const [k, v] of [["Card", `${c.card_id} (slot ${c.slot})`], ["Issuer", `${c.issuer}${c.issuerClass === "pinned" ? "" : c.issuerClass === "local" ? " — sandbox, this tab" : " — imported"}`], ["Runs", "from the verified card's own bytes, pinned in this browser"]]) {
+      const dt = document.createElement("dt");
+      dt.textContent = k;
+      const dd = document.createElement("dd");
+      dd.textContent = v;
+      facts.append(dt, dd);
+    }
+    box.append(title, facts);
+    if (info.requestText) {
+      const req = document.createElement("div");
+      req.className = "ns-consent-req";
+      req.textContent = `“${info.requestText.slice(0, 160)}”`;
+      box.append(req);
+    }
+    const actions = document.createElement("div");
+    actions.className = "ns-consent-actions";
+    const answer = (d) => {
+      const done = document.createElement("div");
+      done.className = "ns-consent-done";
+      done.textContent = d === "allow" ? "✓ Allowed once" : "✕ Declined";
+      actions.replaceWith(done);
+      resolve(d);
+    };
+    const allow = document.createElement("button");
+    allow.type = "button";
+    allow.textContent = "Allow once";
+    allow.dataset.d = "allow";
+    allow.addEventListener("click", () => answer("allow"), { once: true });
+    const decline = document.createElement("button");
+    decline.type = "button";
+    decline.className = "ghost";
+    decline.textContent = "Decline";
+    decline.dataset.d = "decline";
+    decline.addEventListener("click", () => answer("decline"), { once: true });
+    actions.append(allow, decline);
+    box.append(actions);
+    if (!msgs) { resolve("decline"); return; }
+    msgs.append(box);
+    msgs.scrollTop = msgs.scrollHeight;
+    title.tabIndex = -1;
+    const active = document.activeElement;
+    if (!active || active === document.body || active.closest("#agent-app")) title.focus();
   }
 
   /**

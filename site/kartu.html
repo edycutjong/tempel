@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Make a card — Tempel</title>
+    <meta name="description" content="Be an issuer: sign an A5 paper card for a stall, print it, revoke it.">
+    <meta name="theme-color" content="#ECEDE8">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/kartu.css">
+    <script type="module" src="/js/kartu.js"></script>
+  </head>
+  <body class="kartu-page">
+    <header class="bar">
+      <a class="wordmark" href="/" aria-label="Tempel home">Tempel</a>
+      <p class="bar-tag">Make a card — you are the issuer</p>
+      <nav class="bar-nav" aria-label="Main"><a href="/">Scan cards</a><a href="/judge">Judge path</a></nav>
+    </header>
+    <main class="kartu">
+      <section class="k-col" aria-labelledby="issuer-h">
+        <h1 class="k-title">Kartu</h1>
+        <p class="k-lead">Sign a paper card for a stall. Anyone can be an issuer: buyers trust your cards after they import your public-key file in Tempel's Settings → Issuers. Your cards then stamp with a dashed ring — the violet stamp is only for the issuers pinned in Tempel's trust list.</p>
+        <h2 id="issuer-h">1 · Issuer key</h2>
+        <div id="issuer-none">
+          <label for="issuer-name">Issuer name (printed on every card)</label>
+          <input id="issuer-name" type="text" maxlength="60" placeholder="e.g. RT 05 Kampung Melayu">
+          <div class="k-row">
+            <button id="issuer-create" class="btn" type="button">Create issuer key</button>
+            <label class="btn btn-ghost" for="issuer-load">Load key backup</label>
+            <input id="issuer-load" class="sr-only" type="file" accept=".json,application/json">
+          </div>
+        </div>
+        <div id="issuer-have" hidden>
+          <p class="mono" id="issuer-fp"></p>
+          <p class="k-warn"><strong>Export or lose this issuer.</strong> The private key lives only in this tab; without the backup file you cannot revoke your cards later.</p>
+          <div class="k-row">
+            <button id="export-key" class="btn" type="button">Export key backup</button>
+            <button id="export-pub" class="btn btn-ghost" type="button">Export public-key file</button>
+            <button id="export-list" class="btn btn-ghost" type="button">Export signed revocation list</button>
+          </div>
+        </div>
+        <p id="issuer-msg" role="status" class="k-msg"></p>
+
+        <h2>2 · Seller</h2>
+        <form id="seller" class="k-form" autocomplete="off">
+          <label for="f-n">Stall name</label><input id="f-n" name="n" type="text" maxlength="48" required value="Gado-Gado Bu Yati">
+          <label for="f-g">What they sell</label><input id="f-g" name="g" type="text" maxlength="80" value="Gado-gado, ketoprak, es teh">
+          <label for="f-l">Where (in words)</label><input id="f-l" name="l" type="text" maxlength="100" value="Depan pos ronda RT 05">
+          <fieldset><legend>Hours (WIB)</legend>
+            <label for="f-open">Opens</label><input id="f-open" name="open" type="time" value="09:00" required>
+            <label for="f-close">Closes</label><input id="f-close" name="close" type="time" value="20:00" required>
+            <div class="k-days" id="f-days" role="group" aria-label="Closed days"></div>
+          </fieldset>
+          <label for="f-w">WhatsApp number for orders (country code, digits only)</label><input id="f-w" name="w" type="text" inputmode="numeric" maxlength="15" value="628000000007">
+          <fieldset><legend>Menu (up to 12 items, integer rupiah)</legend><div id="f-menu"></div><button id="add-item" class="btn btn-small btn-ghost" type="button">Add item</button></fieldset>
+          <label for="f-p">Policy (≤ 300 characters; shown to buyers, never trusted for numbers)</label><textarea id="f-p" name="p" maxlength="300" rows="2">Pesanan di atas 10 porsi sehari sebelumnya.</textarea>
+          <fieldset><legend>What the card shares</legend><div id="f-caps" class="k-caps"></div></fieldset>
+          <label for="f-days-valid">Valid for (days, ≤ 400)</label><input id="f-days-valid" name="validity" type="number" min="1" max="400" value="180">
+        </form>
+        <p class="k-meter"><span id="meter-text" class="mono"></span><meter id="meter" min="0"></meter></p>
+        <p id="form-msg" role="status" class="k-msg"></p>
+        <div class="k-row">
+          <button id="issue" class="btn" type="button" disabled>Sign &amp; issue this card</button>
+          <button id="print" class="btn btn-ghost" type="button" disabled>Print A5</button>
+        </div>
+
+        <h2>3 · Cards issued here</h2>
+        <label for="revoke-why">Reason for a revocation</label>
+        <input id="revoke-why" type="text" maxlength="120" value="card withdrawn by the issuer">
+        <ul id="issued" class="console-list"></ul>
+      </section>
+      <section class="k-preview" aria-label="A5 preview">
+        <p class="k-preview-label mono" id="preview-label">Preview — not signed yet</p>
+        <div id="sheet-holder" class="sheet-holder"></div>
+      </section>
+    </main>
+  </body>
+</html>

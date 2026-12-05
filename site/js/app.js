@@ -12,7 +12,15 @@ async function fetchJson(url, init) {
 
 export const App = {
   page: new Market({
-    fetchRevocationList: (issuer) => (issuer.revocation_url ? fetchJson(issuer.revocation_url, { cache: "no-store", credentials: "omit" }) : null),
+    // The Service Worker answers from its offline copy only when the network fails, and says so in a
+    // header; the page then marks the list "offline copy" and refuses orders (they need a connection).
+    fetchRevocationList: async (issuer) => {
+      if (!issuer.revocation_url) return null;
+      const res = await fetch(issuer.revocation_url, { cache: "no-store", credentials: "omit" });
+      if (!res.ok) return null;
+      const list = await res.json();
+      return res.headers.get("x-tempel-cache") === "offline-copy" ? { __cached: true, list } : list;
+    },
     fetchBundle: async (url) => {
       const res = await fetch(url, { credentials: "omit" });
       return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
@@ -24,6 +32,10 @@ export const App = {
       const w = window.open(url, "_blank");
       if (w) { try { w.opener = null; } catch {} }
       return w;
+    },
+    issuerStore: {
+      load: () => { try { return JSON.parse(localStorage.getItem("tempel-issuers-v1") || "[]"); } catch { return []; } },
+      save: (list) => localStorage.setItem("tempel-issuers-v1", JSON.stringify(list)),
     },
     seqStore: {
       load: () => { try { return JSON.parse(localStorage.getItem("tempel-revocation-seq-v1") || "{}"); } catch { return {}; } },

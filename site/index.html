@@ -5,38 +5,118 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tempel — signed paper agent cards</title>
     <meta name="description" content="Scan a street stall's signed paper card. Tempel checks the issuer's signature, the printed bytes and the revocation list, then lets the stall's own agent answer.">
+    <meta name="theme-color" content="#ECEDE8">
+    <link rel="preload" href="/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/assistant.css">
     <script type="module" src="/js/page.js"></script>
     <script type="module" src="/site.js"></script>
   </head>
   <body>
-    <header class="top">
-      <h1>Tempel</h1>
-      <p>Signed paper agent cards for street stalls. A card verifies from paper: issuer signature, printed bytes, expiry, revocation. Only then does the stall's agent join the chat.</p>
+    <a class="skip" href="#desk">Skip to the desk</a>
+    <header class="bar">
+      <a class="wordmark" href="/" aria-label="Tempel home">Tempel</a>
+      <p class="bar-tag">signed paper cards for street stalls · kartu kertas bertanda tangan</p>
+      <nav class="bar-nav" aria-label="Main">
+        <a href="/kartu">Make a card</a>
+        <a href="/judge">Judge path</a>
+        <button id="settings-btn" type="button" class="btn btn-ghost btn-small" aria-haspopup="dialog">⚙ Settings</button>
+        <span id="net" class="net" role="status">online</span>
+      </nav>
     </header>
-    <main>
-      <section aria-labelledby="scan-heading" class="panel">
-        <h2 id="scan-heading">Check a card</h2>
-        <form id="card-form">
-          <label for="kunci">Card key (the small QR): <code>T1:…</code> or <code>…/K/…</code></label>
-          <textarea id="kunci" name="kunci" rows="3" required spellcheck="false" autocomplete="off"></textarea>
-          <label for="isi">Card contents (the big QR, optional): <code>B1:…</code></label>
-          <textarea id="isi" name="isi" rows="3" spellcheck="false" autocomplete="off"></textarea>
-          <button type="submit">Check and add to my cards</button>
-        </form>
-        <p id="verdict" role="status" aria-live="polite"></p>
-        <ol id="checks" class="checks"></ol>
-      </section>
-      <section aria-labelledby="slots-heading" class="panel">
-        <h2 id="slots-heading">Cards in hand</h2>
+    <p id="offline-banner" class="offline" hidden>Offline — verifying from paper and cache · ordering needs a connection.</p>
+
+    <section id="judge" class="judge" aria-labelledby="judge-title" hidden>
+      <h1 id="judge-title" class="judge-title">Judge path</h1>
+      <p class="judge-sub">Nothing here needs a printer, a camera or a key. Every card you tap is an <em>image</em>: its pixels go through the same decoder as a phone camera.</p>
+      <ol class="steps">
+        <li class="step">
+          <h2><span class="step-n">1</span> Stamp tour <small>no model · timed</small></h2>
+          <p>Tap the three cards in order: a genuine card, a forged sticker that copies its look, a card its issuer revoked.</p>
+          <div id="tour-cards" class="deck-row"></div>
+          <p class="tour-time">Time: <span id="tour-time" role="status">ready</span> <button id="tour-reset" class="btn btn-small btn-ghost" type="button">Reset</button></p>
+          <details><summary>More refusals (untimed)</summary><div id="tour-extras" class="deck-row"></div></details>
+        </li>
+        <li class="step">
+          <h2><span class="step-n">2</span> Three stalls in hand</h2>
+          <p>Load the demo cards of Bu Sari, Pak Darto and Mbak Lia into the three slots.</p>
+          <button id="load-deck" class="btn" type="button">Load C1-C3</button>
+        </li>
+        <li class="step">
+          <h2><span class="step-n">3</span> Ask <small>needs a model</small></h2>
+          <p class="query" id="query-text"></p>
+          <button id="ask-btn" class="btn" type="button">Put it in the chat</button>
+          <p class="step-note">The assistant reads only verified cards; it asks a stall's own agent (you approve each card), and a basket is totalled by code.</p>
+        </li>
+        <li class="step">
+          <h2><span class="step-n">4</span> Now you be the issuer</h2>
+          <p>Create a signing key in this tab (non-extractable, gone when the tab closes). It issues JUDGE SANDBOX copies of the three cards, and they replace the cards in hand. Then revoke Pak Darto.</p>
+          <button id="sandbox-btn" class="btn" type="button">Create my issuer key</button>
+          <p id="sandbox-fp" class="mono"></p>
+          <div id="sandbox-sheets" class="sandbox-sheets"></div>
+          <div id="sandbox-console" class="console" hidden>
+            <h3>Issuer console</h3>
+            <label for="revoke-reason">Reason</label>
+            <input id="revoke-reason" type="text" maxlength="120" value="seller moved — card withdrawn">
+            <ul id="console-list" class="console-list"></ul>
+          </div>
+        </li>
+        <li class="step">
+          <h2><span class="step-n">5</span> Send it</h2>
+          <p>Ask the assistant to send the order — or try the order gate directly. Sandbox Bu Sari's order is handed to WhatsApp; sandbox Pak Darto, once revoked, is refused with your reason.</p>
+          <button id="send-ask" class="btn btn-ghost" type="button">Put "send it" in the chat</button>
+          <div id="gate-direct" class="gate" hidden>
+            <button data-direct="C1" class="btn" type="button">Send sandbox Bu Sari's order</button>
+            <button data-direct="C2" class="btn" type="button">Send sandbox Pak Darto's order</button>
+            <p id="gate-result" class="gate-result" role="status"></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <main id="desk" class="meja">
+      <section class="desk" aria-labelledby="scan-heading">
+        <h2 id="scan-heading" class="sr-only">Scan a card</h2>
+        <div id="vf" class="vf">
+          <video id="vf-video" playsinline muted aria-label="Camera viewfinder"></video>
+          <div class="vf-guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="vf-empty">
+            <p class="vf-lead">Arahkan kamera ke kartu</p>
+            <p class="vf-gloss">Point the camera at a card — both codes in view — or load a photo.</p>
+          </div>
+          <div id="vf-ask" class="vf-ask" hidden>
+            <p id="vf-ask-title" class="vf-ask-title"></p>
+            <p id="vf-ask-text"></p>
+            <button id="vf-ask-cancel" class="btn btn-small btn-ghost" type="button">Cancel</button>
+          </div>
+        </div>
+        <div class="vf-controls">
+          <button id="cam-btn" class="btn" type="button">Use camera</button>
+          <label class="btn btn-ghost" for="photo">Load a photo of a card</label>
+          <input id="photo" class="sr-only" type="file" accept="image/*">
+          <span id="vf-meta" class="mono vf-meta"></span>
+        </div>
+        <p id="scan-status" class="scan-status" role="status" aria-live="polite"></p>
+        <div class="deck-wrap">
+          <p class="deck-title">Demo deck — tap a card <span>(fictional DEMO sellers)</span></p>
+          <div id="deck" class="deck-row"></div>
+        </div>
+        <h2 class="slots-title">Kartu di tangan <span class="gloss">Cards in hand</span> <span id="slots-count" class="mono">0/3</span></h2>
         <ol id="slots" class="slots"></ol>
+        <details class="paste">
+          <summary>Paste a card's text instead (T1:… / …/K/… and B1:…)</summary>
+          <form id="paste-form">
+            <label for="paste-text">Card text</label>
+            <textarea id="paste-text" rows="3" spellcheck="false" autocomplete="off"></textarea>
+            <button class="btn btn-small" type="submit">Check</button>
+          </form>
+        </details>
       </section>
+
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask the market</h2>
-        <p>Ask about the verified cards in hand: what they sell, prices as printed, hours, a basket for your budget.</p>
-        <p class="assistant-note">Your messages and the verified card facts go to the LLM provider in the settings below (the site-paid default, or your own key). You confirm a WhatsApp order before it opens.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still check cards above.</p>
+        <h2 id="assistant-heading">Tanya pasar <span class="gloss">Ask the market</span></h2>
+        <p class="assistant-note">Reads only verified cards in hand. Your messages and the verified card facts go to the AI provider in the settings (the site's capped default, or your own key). You confirm every WhatsApp order.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this stays, the assistant could not load; checking cards still works.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
@@ -45,7 +125,30 @@
           </div>
           <div data-ns-slot="settings"></div>
         </div>
+        <div id="basket" class="results" hidden></div>
+        <div id="receipt" class="results" hidden></div>
       </section>
     </main>
+
+    <dialog id="verdict" class="drawer" aria-labelledby="verdict-title">
+      <div id="verdict-body"></div>
+    </dialog>
+
+    <dialog id="settings" class="drawer" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <button id="ai-settings" class="btn btn-ghost" type="button">AI model settings (your own key, Otari, OpenRouter) ↓</button>
+      <h3>Issuers</h3>
+      <p class="step-note">A card verifies only against an issuer listed here. Pinned issuers come with the site; anyone else can be an issuer — add one only from its own public-key file, never from a scanned card. Imported issuers stamp with a dashed ring, never violet.</p>
+      <ul id="issuer-list" class="issuer-list"></ul>
+      <form id="import-form" class="import">
+        <label for="import-file">Import an issuer's public-key file or signed revocation list (.json)</label>
+        <input id="import-file" type="file" accept="application/json,.json">
+        <label for="import-text">…or paste it</label>
+        <textarea id="import-text" rows="3" spellcheck="false"></textarea>
+        <button class="btn btn-small" type="submit">Import</button>
+        <p id="import-result" role="status"></p>
+      </form>
+      <button id="settings-close" class="btn btn-ghost" type="button">Close</button>
+    </dialog>
   </body>
 </html>

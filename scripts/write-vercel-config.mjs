@@ -34,7 +34,7 @@ const csp = [
   "style-src-attr 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "media-src 'self' blob:",
-  `connect-src 'self' ${PROVIDERS.join(" ")} ${MIRRORS.join(" ")}`,
+  `connect-src 'self' https://tempel.edycu.dev ${PROVIDERS.join(" ")} ${MIRRORS.join(" ")}`,
   "frame-src 'self'",
   "worker-src 'self'",
   "base-uri 'none'",
@@ -55,7 +55,7 @@ const config = {
   installCommand: "",
   cleanUrls: false,
   trailingSlash: false,
-  rewrites: [{ source: "/K/:code", destination: "/index.html" }, { source: "/api/llm/:path*", destination: "/api/llm" }],
+  rewrites: [{ source: "/K/:code", destination: "/index.html" }, { source: "/judge", destination: "/index.html" }, { source: "/kartu", destination: "/kartu.html" }, { source: "/api/llm/:path*", destination: "/api/llm" }],
   headers: [
     {
       source: "/((?!bridge/).*)",

@@ -56,6 +56,18 @@ export function networkUrlFor(verdict, slot, issuers) {
   return base ? mirrorNetworkUrl(base, verdict.card_id) : virtualNetworkUrl(slot, verdict.card_id);
 }
 
+const WORD = { revoked: "DICABUT (revoked)", expired: "KEDALUWARSA (expired)", forged: "PALSU (tampered)", unknown_issuer: "TIDAK DIKENAL (unknown issuer)", not_yet_valid: "not yet valid", pointer_valid_bundle_unverified: "not verified (contents not checked — no bytes)" };
+
+/** The reason a slot cannot be linked, in words the model can repeat to the buyer. */
+export function refusalText(slot, entry) {
+  if (!entry) return `Slot ${slot} holds no card. Ask the buyer to scan one; do not invent a stall.`;
+  const v = entry.verdict;
+  const who = v.bundle?.n || (v.card_id ? `card ${v.card_id}` : `the card in slot ${slot}`);
+  const why = v.revocation?.entry?.reason || v.checks?.find((c) => !c.ok)?.detail || v.reason || "";
+  const by = v.issuer?.name ? ` by ${v.issuer.name}` : "";
+  return `Refused by Tempel: ${who} (slot ${slot}) is ${WORD[v.state] || v.state}${v.state === "revoked" ? by : ""}${why ? `: "${why}"` : ""}. Do not use this stall; re-plan with the verified cards only and tell the buyer why.`;
+}
+
 export async function pinCard(verdict, slot, issuers) {
   const networkUrl = networkUrlFor(verdict, slot, issuers);
   const { files } = expandBundle(verdict.bundle, verdict.capsBits, { iat: verdict.iat });
@@ -89,12 +101,21 @@ export function wireEngine(engine, market, hooks = {}) {
     if (!slot) return null;
     // Without a controlling SW the runtime's peer fetches would bypass the pin and read the mirror's
     // bytes unchecked — so no link at all (fail closed).
-    if (!navigator.serviceWorker?.controller) { log({ type: "link_refused", slot, reason: "no controlling Service Worker" }); return null; }
+    if (!navigator.serviceWorker?.controller) {
+      log({ type: "link_refused", slot, reason: "no controlling Service Worker" });
+      throw new Error("Tempel cannot pin this card's agent in this browser (no Service Worker), so it is not contacted. Answer from website_card_offer only.");
+    }
     // Re-run the whole gate now (revocation may have landed since the scan).
     await market.refresh();
     const entry = market.slots.get(slot);
-    if (!entry || entry.verdict.state !== "verified") { log({ type: "link_refused", slot, reason: entry?.verdict.state ?? "empty" }); return null; } // null = "not linked"
-    const { networkUrl } = await pinCard(entry.verdict, slot, market.issuers);
+    if (!entry || entry.verdict.state !== "verified") {
+      const reason = refusalText(slot, entry);
+      log({ type: "link_refused", slot, reason: entry?.verdict.state ?? "empty", text: reason });
+      // A thrown error reaches the model as "Error from tool 'lapak_n': <reason>" (runtime/runner.js),
+      // instead of the runtime's misleading "The user did not link …" for a null answer.
+      throw new Error(reason);
+    }
+    const { networkUrl } = await pinCard(entry.verdict, slot, market.trustedIssuers());
     bound.set(slot, { cardId: entry.verdict.card_id, networkUrl });
     hooks.onLink?.(slot, networkUrl);
     return networkUrl;
@@ -102,14 +123,27 @@ export function wireEngine(engine, market, hooks = {}) {
 
   const defaultConsent = engine.onConsent;
   engine.onConsent = async (info) => {
-    // A peer call for a slot whose card is no longer verified is denied without asking.
-    for (const [slot, b] of bound) {
-      if (info.peerOrigin && b.networkUrl.includes(info.peerOrigin)) {
-        const e = market.slots.get(slot);
-        if (!e || e.verdict.state !== "verified" || e.verdict.card_id !== b.cardId) { log({ type: "consent_denied", slot }); return "decline"; }
+    // Consent is per CARD, not per host: the runtime labels a link peer with its reference
+    // (lapak_n), so the slot — and the exact card bound to it — is known even when several cards
+    // share one mirror host.
+    const slot = slotOfReference(info.peerLabel);
+    if (slot) {
+      const b = bound.get(slot);
+      const e = market.slots.get(slot);
+      if (!b || !e || e.verdict.state !== "verified" || e.verdict.card_id !== b.cardId) { log({ type: "consent_denied", slot }); return "decline"; }
+      const v = e.verdict;
+      info = { ...info, card: { slot, seller: v.bundle?.n, issuer: v.issuer?.name, issuerClass: v.issuer?.class, card_id: v.card_id, kid: v.kid, prices_as_printed: v.iat } };
+    } else {
+      // Any other peer on a mirror host that is not a bound card: refuse without asking.
+      for (const [s2, b] of bound) {
+        if (info.peerOrigin && b.networkUrl.includes(info.peerOrigin)) {
+          const e = market.slots.get(s2);
+          if (!e || e.verdict.state !== "verified" || e.verdict.card_id !== b.cardId) { log({ type: "consent_denied", slot: s2 }); return "decline"; }
+        }
       }
     }
     const answer = typeof defaultConsent === "function" ? await defaultConsent(info) : "decline";
+    log({ type: "consent", slot, answer });
     return answer === "always" ? "allow" : answer; // never remember a whole host
   };
 
