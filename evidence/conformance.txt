@@ -21,7 +21,7 @@ OK: these files are up to date:
   - site/bridge/agent-manifest.json
 exit=0
 
-## check_partner.mjs https://tempel.edycu.dev/pasar   (live)
+## check_partner.mjs https://tempel.edycu.dev/pasar  (live; any caller)
 Partner network: https://tempel.edycu.dev/pasar
 Caller origin: any site. Pass --origin <this site's origin> to check yours.
 Read: https://tempel.edycu.dev/agent-manifest.json (200)
@@ -56,11 +56,42 @@ WARNING: pasar uses link slot "lapak_3": an unbound slot makes this site's chat 
 OK: https://tempel.edycu.dev/pasar can be called from other sites.
 exit=0
 
-## check_partner.mjs https://tempel.edycu.dev/pasar --origin https://kartu-1.edycu.dev  (live)
-Unexpected argument: --origin https://kartu-1.edycu.dev
-exit=2
+## check_partner.mjs https://tempel.edycu.dev/pasar --origin https://kartu-1.edycu.dev  (live; a caller on another origin)
+Partner network: https://tempel.edycu.dev/pasar
+Caller origin: https://kartu-1.edycu.dev
+Read: https://tempel.edycu.dev/agent-manifest.json (200)
+Read: https://tempel.edycu.dev/pasar.network.json (200)
+Read: https://tempel.edycu.dev/links.json (200)
+Read: https://tempel.edycu.dev/bridge/action-bridge.html (200)
+Read: https://tempel.edycu.dev/runtime/action-bridge.js (200)
+Read: https://tempel.edycu.dev/bridge/agent-manifest.json (200)
+Read: https://tempel.edycu.dev/bridge/bridge-actions.js (200)
 
-## check_partner.mjs https://kartu-1.edycu.dev/c/c1a0000000000001/lapak --origin https://tempel.edycu.dev   (live issuer mirror)
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads https://tempel.edycu.dev/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins and are in the partner's actions.agentTools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the market assistant on Tempel. Buyers scan signed paper cards from street-food stalls; you help them see what the stalls on their verified cards sell, compare prices as printed, and build a basket within budget."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - pasar (front agent): model google/gemini-3.7-flash, max_steps 12
+      link slot lapak_1, not bound
+      link slot lapak_2, not bound
+      link slot lapak_3, not bound
+  - kasir: model google/gemini-3.7-flash, max_steps 12
+      nothing beyond the partner's own agents
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "https://tempel.edycu.dev"
+  tools of the calling agent: "https://tempel.edycu.dev/pasar"
+  link_labels in the .hocon: "https://tempel.edycu.dev/pasar": "Tempel" (suggested; write your own)
+  Tool name the model sees: pasar
+
+WARNING: pasar uses link slot "lapak_1": an unbound slot makes this site's chat ask the visitor for a URL.
+WARNING: pasar uses link slot "lapak_2": an unbound slot makes this site's chat ask the visitor for a URL.
+WARNING: pasar uses link slot "lapak_3": an unbound slot makes this site's chat ask the visitor for a URL.
+OK: https://tempel.edycu.dev/pasar can be called from https://kartu-1.edycu.dev.
+exit=0
+
+## check_partner.mjs https://kartu-1.edycu.dev/c/c1a0000000000001/lapak --origin https://tempel.edycu.dev  (live issuer mirror)
 Partner network: https://kartu-1.edycu.dev/c/c1a0000000000001/lapak
 Caller origin: https://tempel.edycu.dev
 Read: https://kartu-1.edycu.dev/c/c1a0000000000001/agent-manifest.json (200)
