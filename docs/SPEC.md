@@ -38,7 +38,7 @@ Without a URL the pointer is exactly **120 bytes**. Text forms (all decode to th
 ## 2. Bundle (isi)
 
 Bytes = `0x01` ‖ deflate-raw(canonical JSON). Text form `B1:` + base45. Canonical JSON: keys sorted, no whitespace,
-integers only, strings NFC, no control characters; a decoder MUST re-serialise and refuse a non-canonical input.
+integers only, strings NFC, no control characters, no U+2028/U+2029, no bidi embedding/override/isolate characters (U+202A-U+202E, U+2066-U+2069), no lone surrogates; a decoder MUST re-serialise and refuse a non-canonical input.
 
 | Key | Type | Rule |
 |---|---|---|

@@ -4,7 +4,7 @@ import { bundleDigest, bundleToText, encodeBundle } from "./bundle.js";
 import { kidOf } from "./crypto.js";
 import { pointerToText, pointerToUrl, signPointer } from "./card.js";
 
-export async function issueCard({ privateKey, spki, bundle, caps, iat, exp, cardId = null, mirrorIndex = 0, url = null }) {
+export async function issueCard({ privateKey, spki, bundle, caps, iat, exp, cardId = null, mirrorIndex = 0, url = null, kunciPrefix = undefined }) {
   const bundleBytes = await encodeBundle(bundle);
   const digest = await bundleDigest(bundleBytes);
   const kid = await kidOf(spki);
@@ -15,7 +15,7 @@ export async function issueCard({ privateKey, spki, bundle, caps, iat, exp, card
     kid: hex(kid),
     pointerBytes,
     bundleBytes,
-    kunciUrl: pointerToUrl(pointerBytes),
+    kunciUrl: pointerToUrl(pointerBytes, kunciPrefix),
     t1: pointerToText(pointerBytes),
     b1: bundleToText(bundleBytes),
   };
@@ -27,9 +27,9 @@ export function mirrorNetworkUrl(mirrorBase, cardIdHex) {
 }
 
 /** Hostless / sandbox cards pin under a reserved virtual path on the slot's own origin. */
-export function virtualNetworkUrl(slot, cardIdHex) {
+export function virtualNetworkUrl(slot, cardIdHex, { hostForSlot = (n) => `kartu-${n}.edycu.dev` } = {}) {
   if (![1, 2, 3].includes(slot)) throw new Error("slot must be 1-3");
-  return `https://kartu-${slot}.edycu.dev/p/${cardIdHex}/lapak`;
+  return `https://${hostForSlot(slot)}/p/${cardIdHex}/lapak`;
 }
 
 /** Resolve the mirror base for a verified pointer: explicit URL wins, else issuer.mirrors[index]. */

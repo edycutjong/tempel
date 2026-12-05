@@ -39,6 +39,10 @@ const str = (v, max, name, { required = false } = {}) => {
   if (v !== v.normalize("NFC")) throw new Error(`bundle: ${name} is not NFC`);
   // No control characters: printed text only.
   if (/[\u0000-\u001f\u007f]/.test(v)) throw new Error(`bundle: ${name} has control characters`);
+  // Also refused: line/paragraph separators, bidi embeddings/overrides/isolates (text that renders in a
+  // different order than it is stored), and lone surrogates (they make encodeURIComponent throw).
+  if (/[\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(v)) throw new Error(`bundle: ${name} has separator or bidi control characters`);
+  if (/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(v)) throw new Error(`bundle: ${name} has a lone surrogate`);
 };
 
 const int = (v, lo, hi, name) => {

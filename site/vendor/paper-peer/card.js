@@ -97,7 +97,11 @@ export function parsePointer(bytes) {
 }
 
 export const pointerToText = (bytes) => `T1:${base45Encode(bytes)}`;
-export const pointerToUrl = (bytes) => `${KUNCI_URL_PREFIX}${base32Encode(bytes)}`;
+/** Printed kunci URL. `prefix` = a deployer's own verifier, ending in "/K/" (any host parses, see pointerFromText). */
+export const pointerToUrl = (bytes, prefix = KUNCI_URL_PREFIX) => {
+  if (!/^HTTPS:\/\/[A-Z0-9.-]+(?::\d+)?\/K\/$/.test(prefix)) throw new Error("kunci prefix must be HTTPS://<HOST>/K/ in upper case (QR alphanumeric mode)");
+  return `${prefix}${base32Encode(bytes)}`;
+};
 
 /**
  * Accepts every printed/text form of a kunci: T1:<base45>, the /K/ URL (any case of scheme

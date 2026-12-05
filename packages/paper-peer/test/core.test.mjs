@@ -224,3 +224,19 @@ test("A15 fresh profile + validly signed list below min_seq → replay", async (
   assert.equal(r.ok, false);
   assert.match(r.reason, /replay/);
 });
+
+test("a2a r03: bundle strings refuse separators, bidi controls and lone surrogates; deployers set their own kunci prefix", async () => {
+  const { encodeBundle, issueCard, generateIssuerKey, exportSpki, pointerFromText, virtualNetworkUrl } = await import("../src/index.js");
+  const base = { ...DEMO_SELLERS.C2.bundle, n: "Warung Uji" };
+  for (const bad of ["Warung Uji", "Warung ‮Uji", "Warung \ud800Uji", "Warung \udc00Uji"]) {
+    await assert.rejects(encodeBundle({ ...base, n: bad }), /separator|bidi|surrogate/);
+  }
+  await encodeBundle({ ...base, n: "Warung 😀 Uji" }); // a paired surrogate (emoji) is fine
+  const keys = await generateIssuerKey();
+  const spki = await exportSpki(keys.publicKey);
+  const card = await issueCard({ privateKey: keys.privateKey, spki, bundle: base, caps: 15, iat: 1764900000, exp: 1764900000 + 86400, kunciPrefix: "HTTPS://VERIFY.EXAMPLE.ORG/K/" });
+  assert.match(card.kunciUrl, /^HTTPS:\/\/VERIFY\.EXAMPLE\.ORG\/K\//);
+  assert.equal(pointerFromText(card.kunciUrl).host, "verify.example.org");
+  await assert.rejects(issueCard({ privateKey: keys.privateKey, spki, bundle: base, caps: 15, iat: 1764900000, exp: 1764900000 + 86400, kunciPrefix: "https://lower.case/K/" }), /upper case/);
+  assert.equal(virtualNetworkUrl(2, "c0ffee0000000002", { hostForSlot: (n) => `peer-${n}.example.org` }), "https://peer-2.example.org/p/c0ffee0000000002/lapak");
+});
