@@ -1,0 +1,8 @@
+node_modules
+mirrors
+test
+e2e
+bench
+packages/paper-peer/test
+vendor/agentify-website/templates
+.git

@@ -1,0 +1,25 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    # Dormant while the repository is private (no Actions minutes); switches on at the public flip.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Sponsor conformance check (agentify-website build_network.mjs --check)
+        run: npm run check:network
+      - name: Unit + golden + integrity tests
+        run: npm test
+      - name: Payload measurement reproduces
+        run: npm run bench:payload

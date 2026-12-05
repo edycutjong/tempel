@@ -24,9 +24,20 @@ export async function swCall(message, timeoutMs = 5000) {
   });
 }
 
+// Trusted Types: serviceWorker.register() takes a TrustedScriptURL. Tempel's one policy allows
+// exactly one script URL, its own Service Worker. (The runtime keeps its own policy.)
+let ttPolicy = null;
+function swScriptUrl(url) {
+  if (!globalThis.trustedTypes) return url;
+  ttPolicy ||= globalThis.trustedTypes.createPolicy("tempel", {
+    createScriptURL: (u) => { if (u !== "/sw.js") throw new TypeError(`tempel policy: refused script URL ${u}`); return u; },
+  });
+  return ttPolicy.createScriptURL(url);
+}
+
 export async function ensureServiceWorker(url = "/sw.js") {
   if (!("serviceWorker" in navigator)) throw new Error("This browser has no Service Worker: Tempel cannot pin verified cards");
-  await navigator.serviceWorker.register(url, { scope: "/" });
+  await navigator.serviceWorker.register(swScriptUrl(url), { scope: "/" });
   await navigator.serviceWorker.ready;
   if (!navigator.serviceWorker.controller) {
     await new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));

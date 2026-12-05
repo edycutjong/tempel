@@ -2,7 +2,7 @@
   "name": "tempel",
   "private": true,
   "type": "module",
-  "description": "Tempel — signed paper agent cards for street stalls, on the open agentic web.",
+  "description": "Tempel \u2014 signed paper agent cards for street stalls, on the open agentic web.",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -13,7 +13,10 @@
     "check:network": "node vendor/agentify-website/scripts/build_network.mjs site/pasar.hocon --manifest site/agent-manifest.json --runtime site/runtime --check",
     "sync:vendor": "node scripts/sync-vendor.mjs",
     "bench:payload": "node bench/payload.mjs",
-    "serve": "node vendor/agentify-website/scripts/serve_site.mjs site --port 8080"
+    "serve": "node vendor/agentify-website/scripts/serve_site.mjs site --port 8080",
+    "e2e:pin": "node e2e/pin.e2e.mjs",
+    "smoke:otari": "node scripts/otari-smoke.mjs --model google/gemini-3.7-flash",
+    "vercel:config": "node scripts/write-vercel-config.mjs"
   },
   "dependencies": {
     "qrcode": "^1.5.4"
