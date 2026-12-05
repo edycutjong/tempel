@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempel — pitch deck</title>
+<meta name="description" content="Tempel in ten slides: a street stall with no website joins the open agentic web from a signed A5 sheet. Six sheets are verified live in the deck.">
+<meta name="author" content="Edy Cu">
+<meta name="theme-color" content="#272825">
+<link rel="canonical" href="https://tempel.edycu.dev/pitch">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tempel">
+<meta property="og:title" content="Tempel — pitch deck">
+<meta property="og:description" content="Signed paper cards put street stalls without websites on the open agentic web. Any legible copy verifies; the seller runs no server.">
+<meta property="og:url" content="https://tempel.edycu.dev/pitch">
+<meta property="og:image" content="https://tempel.edycu.dev/og-image.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tempel: an agent you can photocopy. A photocopied A5 seller card with two QR codes, stamped SESUAI ASLINYA.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/pitch/boot.js"></script>
+<style>
+@font-face{font-family:"Bowlby One";src:url(/fonts/bowlby-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/fonts/figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/fonts/figtree-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/fonts/figtree-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(/fonts/courier-prime-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(/fonts/courier-prime-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* design.md §4 — fotokopi-legalisir, the same :root as /about. Violet (--after) is the stamp's alone. */
+:root{
+  --bg:#ECEDE8; --paper:#FBFBF8; --ink:#1C1C1A; --muted:#5D5E58; --before:#76776F;
+  --after:#5530A6; --revoked:#B3261C; --lokal:var(--ink); --rule:#C8C9C2; --platen:#272825;
+  --font-display:"Bowlby One","Arial Black",sans-serif;
+  --font-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --font-data:"Courier Prime","Courier New",monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .11 0 0 0 0 .1 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23t)'/%3E%3C/svg%3E");
+  --glass:linear-gradient(160deg,#363732 0%,var(--platen) 42%,#1c1d1a 100%);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#121311;color:var(--ink);font:400 28px/1.45 var(--font-body);overflow:hidden;-webkit-text-size-adjust:100%}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+b{font-weight:800}
+/* ---------- the stage: 1920 × 1080, scaled to fit from documentElement.clientWidth/Height (pitch.js) */
+.viewport{position:fixed;inset:0;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,.5));background:var(--bg)}
+.js .stage:not(.fit){visibility:hidden}
+.slide{position:absolute;inset:0;padding:84px 112px 118px;overflow:hidden;background-color:var(--bg);background-image:var(--grain);transition:opacity .38s ease,visibility 0s linear 0s}
+.js .slide:not(.on){visibility:hidden;opacity:0;transition:opacity .38s ease,visibility 0s linear .38s}
+.slide.dark{background-image:var(--grain),var(--glass);color:#E9EAE4}
+.slide.dark::after{content:"";position:absolute;inset:14px;border-radius:8px;pointer-events:none;box-shadow:inset 0 0 0 2px #3b3c37,inset 0 0 0 3px #50514b;background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.05) 46%,transparent 60%)}
+html:not(.js) body{overflow:auto;background:var(--bg)}
+html:not(.js) .viewport{position:static;overflow:visible}
+html:not(.js) .stage{position:static;transform:none;height:auto}
+html:not(.js) .slide{position:relative;height:1080px;border-bottom:8px solid #121311}
+/* ---------- shared type */
+.lbl{display:inline-block;font:700 20px/1.3 var(--font-data);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:2.5px solid var(--ink);padding-top:12px;margin:0}
+.dark .lbl{color:#B9BAB3;border-color:#E9EAE4}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;letter-spacing:-.005em}
+h2{font-size:80px;line-height:1.02;margin:22px 0 0}
+.sign{display:inline-block;background:var(--ink);color:var(--paper);padding:.04em .2em .12em;transform:rotate(-1.2deg);box-shadow:8px 10px 0 rgba(28,28,26,.16);white-space:nowrap}
+.dark .sign{background:var(--paper);color:var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.35)}
+.src{font:400 19px/1.4 var(--font-data);color:var(--muted)}
+.dark .src{color:#A9AAA2}
+code{font-family:var(--font-data);font-weight:700}
+.foot{position:absolute;left:112px;right:112px;bottom:40px;display:flex;align-items:center;gap:24px;font:700 17px/1 var(--font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.foot .wm{display:flex;align-items:center;gap:12px;font:400 26px/1 var(--font-display);letter-spacing:0;text-transform:none;color:var(--ink)}
+.foot .wm img{width:34px;height:34px}
+.foot .n{margin-left:auto}
+.foot .ver{text-transform:none;letter-spacing:.06em}
+.dark .foot{color:#A9AAA2}
+.dark .foot .wm{color:#E9EAE4}
+.notes{display:none}
+/* ---------- the copier glass, the sheet and the stamp (same geometry as /about) */
+.sheet{position:relative;transform:rotate(-1.6deg);box-shadow:0 22px 40px rgba(0,0,0,.5);background:var(--paper);aspect-ratio:1000/1419}
+.sheet>img{width:100%;height:100%;object-fit:cover}
+.slot{position:absolute;left:65.4%;top:75.6%;width:31.2%;aspect-ratio:1;pointer-events:none;mix-blend-mode:multiply}
+.slot svg{width:100%;height:100%;display:block;overflow:visible}
+.cap .cap-ink{stroke:currentColor}
+.cap .cap-ring{font:700 8.6px var(--font-data);letter-spacing:.12em;fill:currentColor}
+.cap .cap-word{font-family:var(--font-display);fill:currentColor;letter-spacing:.02em}
+.cap-after{color:var(--after)} .cap-revoked{color:var(--revoked)} .cap-lokal{color:var(--lokal)} .cap-before{color:var(--before)}
+.cap-stale .cap-word{fill:none;stroke:currentColor;stroke-width:.6px}
+.cap-press{animation:press .18s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:50% 50%}
+@keyframes press{from{transform:scale(1.35);opacity:0}60%{opacity:1}to{transform:scale(1);opacity:1}}
+.ptag{position:absolute;top:-20px;left:30px;z-index:2;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);font:700 17px/1.3 var(--font-data);letter-spacing:.1em;padding:7px 12px;text-transform:uppercase;white-space:nowrap}
+.qrsvg{background:#fff;padding:12px;display:block}
+/* ---------- 1 cover */
+.s-cover{display:grid;grid-template-columns:minmax(0,1fr) 600px;column-gap:88px;align-items:center}
+.s-cover::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(200,201,194,.55) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(200,201,194,.55) 1.5px,transparent 1.5px);background-size:48px 48px;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.4) 70%,transparent);mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.4) 70%,transparent)}
+.s-cover>div,.s-cover>figure{position:relative}
+.s-cover h1{font-size:102px;line-height:.99;margin:26px 0 30px}
+.s-cover h1 .sign{margin-top:12px}
+.cv-sub{font-size:33px;line-height:1.42;max-width:25em;margin:0;color:#2c2d2a}
+.cv-qr{display:flex;align-items:center;gap:28px;margin-top:36px}
+.cv-qr .qrsvg{width:150px;height:150px;border:1.5px solid var(--rule)}
+.cv-qr p{margin:0;font:400 22px/1.5 var(--font-data);color:var(--muted)}
+.cv-qr p b{display:block;font-weight:700;font-size:30px;color:var(--ink)}
+.cv-glass{position:relative;padding:46px 52px 50px;border-radius:14px;background:var(--glass);box-shadow:inset 0 0 0 12px #3b3c37,inset 0 0 0 13px #50514b,0 40px 70px -40px rgba(0,0,0,.6)}
+.cv-glass figcaption{margin-top:26px;font:700 16px/1.4 var(--font-data);letter-spacing:.08em;text-transform:uppercase;color:#B9BAB3}
+/* ---------- 2 the gap */
+.s-gap{display:grid;grid-template-columns:minmax(0,1fr) 520px;column-gap:110px;align-items:center}
+.s-gap h2{font-size:84px;max-width:13em}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px}
+.ledger h3{font:700 20px/1.3 var(--font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.ledger ul{list-style:none;margin:0;padding:0;border-top:2.5px solid var(--ink)}
+.ledger li{position:relative;font:600 42px/1.2 var(--font-body);padding:20px 0;border-bottom:1.5px solid var(--rule)}
+.ledger .x li{color:var(--before)}
+.ledger .x s{text-decoration:none;position:relative}
+.ledger .x s::after{content:"";position:absolute;left:-8px;right:-8px;top:52%;height:7px;background:var(--ink);border-radius:3px;transform:rotate(-1.6deg);transform-origin:0 50%}
+.js .slide.on .ledger .x s::after{animation:strike .5s cubic-bezier(.6,0,.3,1) .5s both}
+.js .slide.on .ledger .x li:nth-child(2) s::after{animation-delay:.68s}
+.js .slide.on .ledger .x li:nth-child(3) s::after{animation-delay:.86s}
+@keyframes strike{from{transform:rotate(-1.6deg) scaleX(0)}to{transform:rotate(-1.6deg) scaleX(1)}}
+.ledger .has li{font-weight:800}
+.pinned{position:relative;transform:rotate(2.4deg);box-shadow:0 34px 60px -26px rgba(0,0,0,.5)}
+.pinned::before,.pinned::after{content:"";position:absolute;top:-22px;width:150px;height:46px;background:rgba(236,232,210,.72);box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:1}
+.pinned::before{left:-30px;transform:rotate(-24deg)}
+.pinned::after{right:-30px;transform:rotate(22deg)}
+.gap-cap{margin-top:30px;text-align:center}
+/* ---------- 3 the card */
+.s-card{display:grid;grid-template-columns:600px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:96px}
+.s-card header{grid-column:1/-1}
+.s-card h2{font-size:72px}
+.codes{display:flex;gap:40px;align-items:flex-end;margin-top:56px}
+.codes figure{margin:0}
+.codes .qrsvg{border:1.5px solid var(--rule)}
+.codes .k .qrsvg{width:250px;height:250px}
+.codes .i .qrsvg{width:310px;height:310px}
+.codes figcaption{margin-top:16px;font:400 20px/1.45 var(--font-data);color:var(--muted)}
+.codes figcaption b{display:block;color:var(--ink);font-family:var(--font-data);font-size:24px;letter-spacing:.06em}
+.copy-line{margin:38px 0 0;font:400 40px/1.1 var(--font-display)}
+.anat{margin-top:56px}
+.anat h3{font:700 20px/1.3 var(--font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.g120{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));border:2px solid var(--ink);background:var(--paper)}
+.g120 .b{font:700 19px/1 var(--font-data);text-align:center;padding:13px 0;border-right:1px solid rgba(28,28,26,.14);border-bottom:1px solid rgba(28,28,26,.14);color:var(--ink)}
+.g120 .b:nth-child(24n){border-right:0}
+[data-f="ver"]{--f:var(--paper)} [data-f="flags"]{--f:#E2E3DC} [data-f="kid"]{--f:var(--ink);--t:var(--paper)}
+[data-f="card"]{--f:#4A4B45;--t:var(--paper)} [data-f="iat"]{--f:#D3D4CC} [data-f="exp"]{--f:#B9BAB2}
+[data-f="caps"]{--f:#8C8D85;--t:var(--paper)} [data-f="sig"]{--f:#2E2F2B;--t:#A9AAA2}
+[data-f="digest"]{--f:repeating-linear-gradient(135deg,#F6F6F2 0 7px,#DADBD3 7px 9px)}
+.g120 .b{background:var(--f);color:var(--t,var(--ink))}
+.slide.on .g120 .b{animation:cell .5s ease both;animation-delay:calc(var(--i,0) * 6ms)}
+@keyframes cell{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fields{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 26px}
+.fields li{display:grid;grid-template-columns:26px auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:9px 0;border-bottom:1.5px solid var(--rule)}
+.fields i{grid-row:span 2;width:26px;height:26px;background:var(--f);border:1.5px solid var(--ink)}
+.fields b{font:700 18px/1.2 var(--font-data);letter-spacing:.08em}
+.fields small{font:400 17px/1.2 var(--font-data);color:var(--muted);justify-self:end}
+.fields span{grid-column:2/-1;font:400 19px/1.3 var(--font-data);color:#3b3c38;overflow-wrap:anywhere}
+/* ---------- 4 verify: the desk, live */
+.s-desk{display:grid;grid-template-columns:560px minmax(0,1fr);column-gap:96px;align-items:start}
+.dk-sheet{position:relative;margin-top:22px}
+.dk-sheet .sheet{width:100%}
+.scan{position:absolute;left:0;right:0;top:-14%;height:22%;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(210,255,236,0),rgba(214,255,240,.55) 46%,rgba(255,255,255,.85) 50%,rgba(214,255,240,.55) 54%,rgba(210,255,236,0));mix-blend-mode:screen}
+.scan.go{animation:sweep .95s cubic-bezier(.45,0,.55,1) both}
+@keyframes sweep{0%{top:-14%;opacity:0}8%{opacity:1}88%{opacity:1}100%{top:96%;opacity:0}}
+.qrbox{position:absolute;border:3px dashed var(--ink);opacity:0;transition:opacity .25s ease;pointer-events:none}
+.qrbox span{position:absolute;top:-30px;background:var(--ink);color:var(--paper);font:700 15px/1 var(--font-data);letter-spacing:.06em;padding:6px 8px;white-space:nowrap}
+.qrbox.k{left:61.5%;top:5.6%;width:36.4%;height:26.2%}
+.qrbox.k span{right:-3px}
+.qrbox.i{left:2.8%;top:53.8%;width:62%;height:44%}
+.qrbox.i span{left:-3px;top:auto;bottom:-30px}
+.desk[data-state="decoded"] .qrbox[data-on="1"]{opacity:1}
+.sheet.thump{animation:thump .24s .09s ease-out}
+@keyframes thump{0%{transform:rotate(-1.6deg) translateY(0)}35%{transform:rotate(-1.6deg) translateY(3px) scale(.997)}100%{transform:rotate(-1.6deg) translateY(0)}}
+.s-desk h2{font-size:68px;color:#F4F4F0}
+.slip{margin-top:34px;background:var(--paper);color:var(--ink);padding:20px 26px 16px;box-shadow:0 18px 34px rgba(0,0,0,.45);transform:rotate(.6deg)}
+.slip-h{font:700 16px/1.3 var(--font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:grid;grid-template-columns:104px 330px minmax(0,1fr);column-gap:18px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--rule)}
+.checks .st{font:700 18px/1 var(--font-data);letter-spacing:.05em;border:2px solid currentColor;padding:7px 0;text-align:center}
+.checks .nm{font:800 23px/1.2 var(--font-body);letter-spacing:.02em}
+.checks .nm i{font-style:normal;font-weight:400;color:var(--muted)}
+.checks .dt{font:400 19px/1.3 var(--font-data);color:#3b3c38;overflow-wrap:anywhere}
+.checks li[data-status="fail"] .st,.checks li[data-status="fail"] .dt{color:var(--revoked)}
+.checks li[data-status="skip"] .st,.checks li[data-status="skip"] .dt,.checks li[data-status="wait"] .st{color:var(--before)}
+.verdict{font:700 22px/1.35 var(--font-data);margin:14px 0 2px;min-height:1.35em}
+.verdict[data-tone="revoked"]{color:var(--revoked)}
+.live{font:400 18px/1.45 var(--font-data);color:#B9BAB3;margin:24px 0 0;min-height:2.9em}
+.live b{color:#fff;letter-spacing:.06em}
+.dk-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
+.dk-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px 10px;background:rgba(251,251,248,.06);border:1.5px solid #50514b;color:#E9EAE4;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.dk-tabs button:hover{border-color:#E9EAE4;transform:translateY(-3px)}
+.dk-tabs button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.dk-tabs button[aria-pressed="true"]{border-color:#fff;background:rgba(251,251,248,.14);box-shadow:inset 0 -5px 0 #fff}
+.dk-tabs img{width:52px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.dk-tabs b{display:block;font:700 15px/1.2 var(--font-data);letter-spacing:.05em}
+.dk-tabs i{display:block;font:400 15px/1.25 var(--font-body);font-style:normal;color:#B9BAB3}
+.dk-tabs em{display:block;margin-top:4px;font:700 14px/1.2 var(--font-data);font-style:normal;letter-spacing:.04em;min-height:1.2em;color:#fff}
+.dk-tabs em[data-tone="revoked"]{color:#FF9E94}
+.js .desk:not([data-run]) .slot svg,.js .desk:not([data-run]) .checks .st,.js .desk:not([data-run]) .verdict,.js .desk:not([data-run]) .dk-tabs em{visibility:hidden}
+/* ---------- 5 the runtime */
+.s-rt{display:grid;grid-template-columns:minmax(0,1fr) 880px;column-gap:90px;align-items:start}
+.s-rt h2{font-size:66px}
+.flow{list-style:none;margin:44px 0 0;padding:0;counter-reset:f}
+.flow li{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:baseline;padding:16px 0;border-bottom:1.5px solid var(--rule);counter-increment:f}
+.flow li::before{content:"0" counter(f);font:400 46px/1 var(--font-display)}
+.flow b{font:700 24px/1.2 var(--font-data);letter-spacing:.1em}
+.flow span{display:block;font:600 32px/1.3 var(--font-body);margin-top:4px}
+.flow li:last-child{border-bottom:0;background:linear-gradient(90deg,rgba(28,28,26,.07),transparent)}
+.screen{margin:22px 0 0}
+.shot{position:relative;overflow:hidden;border:2px solid var(--ink);box-shadow:16px 18px 0 rgba(28,28,26,.14)}
+.shot img{width:100%}
+.screen .ring{position:absolute;left:1.4%;top:64.4%;width:83.4%;height:34.6%;border:4px solid var(--ink);border-radius:12px;box-shadow:0 0 0 2000px rgba(236,237,232,.42)}
+.screen figcaption{margin-top:28px}
+/* ---------- 6 one live run */
+.s-live{display:grid;grid-template-columns:600px minmax(0,1fr);column-gap:80px;align-items:start}
+.s-live h2{font-size:76px}
+.rcpt{margin-top:44px;font:400 24px/1.6 var(--font-data);border-top:2.5px dashed var(--ink);border-bottom:2.5px dashed var(--ink);padding:12px 0}
+.rcpt div{display:flex;justify-content:space-between;gap:16px}
+.rcpt .t{font-weight:700;border-top:1.5px solid var(--rule);margin-top:6px;padding-top:6px}
+.mini{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:22px}
+.mini li{border-top:2.5px solid var(--ink);padding-top:10px;font:600 21px/1.3 var(--font-body)}
+.mini b{display:block;font:400 54px/1 var(--font-display);margin-bottom:6px}
+.term{margin-top:14px;background:var(--platen);color:#E4E5DF;border-radius:14px;padding:34px 38px 30px;font:400 24.5px/1.52 var(--font-data);box-shadow:inset 0 0 0 1.5px #45463f,0 40px 60px -40px rgba(0,0,0,.6)}
+.termbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;font:700 16px/1 var(--font-data);letter-spacing:.08em;color:#A9AAA2;text-transform:uppercase}
+.termbar button{all:unset;cursor:pointer;color:#E4E5DF;border-bottom:1.5px solid currentColor;padding:4px 0}
+.termbar button:hover{color:#fff}
+.termbar button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.term ol{list-style:none;margin:0;padding:0}
+.term li{white-space:pre-wrap;overflow-wrap:anywhere}
+.term li.h{color:#A9AAA2}
+.term li.q{color:#fff;font-weight:700;margin-top:14px}
+.term li.c{color:#C9C9F0}
+.term li.ok{color:#fff;margin-top:14px;border-top:1.5px dashed #5a5b54;padding-top:14px}
+.term.replay li{visibility:hidden}
+.term.replay li.on{visibility:visible}
+/* ---------- 7 revoke */
+.s-rv{display:grid;grid-template-columns:minmax(0,1fr) 780px;column-gap:96px;align-items:center}
+.s-rv h2{font-size:62px;color:#F4F4F0;max-width:12em}
+.big{margin:40px 0 0;font:400 250px/.9 var(--font-display);color:#fff;letter-spacing:-.02em}
+.big small{font-size:96px;margin-left:16px;letter-spacing:0}
+.rv-cap{margin:22px 0 0;max-width:30em;font:400 24px/1.45 var(--font-data);color:#D6D7D0}
+.register{position:relative;background:var(--paper);color:var(--ink);padding:36px 38px 30px;transform:rotate(-.6deg);box-shadow:0 40px 60px -30px rgba(0,0,0,.7)}
+.register h3{font-size:34px;line-height:1.1;margin:0 0 18px;max-width:14em}
+.register dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;margin:0;font:400 21px/1.45 var(--font-data)}
+.register dt{font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.register dd{margin:0;overflow-wrap:anywhere}
+.register ol{list-style:none;margin:20px 0 0;padding:0;border-top:2.5px solid var(--ink)}
+.register li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;padding:13px 0;border-bottom:1.5px solid var(--rule);font:400 20px/1.45 var(--font-data)}
+.register li code{color:var(--revoked)}
+.register li time{grid-column:2;color:var(--muted);font-size:18px}
+.register .stamp{position:absolute;right:26px;top:22px;font:400 30px/1 var(--font-display);color:var(--revoked);border:4px solid var(--revoked);padding:8px 12px;transform:rotate(7deg)}
+.register .live{color:var(--muted);margin-top:18px}
+.register .live b{color:var(--ink)}
+/* ---------- 8 proof */
+.s-proof h2{font-size:76px}
+.rc6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:52px;border-top:2.5px solid var(--ink)}
+.rc6 p{margin:0;padding:30px 34px 28px 0;border-bottom:1.5px solid var(--rule)}
+.rc6 p:not(:nth-child(3n+1)){padding-left:34px;border-left:1.5px solid var(--rule)}
+.rc6 .num{display:block;font:400 112px/1 var(--font-display);letter-spacing:-.01em}
+.rc6 .num small{font-size:46px;margin-left:8px}
+.rc6 .lab{display:block;font:600 28px/1.3 var(--font-body);margin-top:12px}
+.rc6 .src{display:block;margin-top:8px}
+/* ---------- 9 honest */
+.s-honest{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:110px;align-items:center}
+.limits{list-style:none;margin:48px 0 0;padding:0}
+.limits li{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:start;padding:46px 0;border-bottom:1.5px solid var(--rule)}
+.limits li:first-child{border-top:2.5px solid var(--ink)}
+.limits .no{font:700 26px/1.3 var(--font-data);letter-spacing:.04em;color:var(--muted);padding-top:20px}
+.limits blockquote{margin:0;font:800 70px/1.08 var(--font-body);letter-spacing:-.015em}
+.next{margin-top:0;background:var(--paper);padding:34px 38px 30px;border:2px solid var(--ink);box-shadow:14px 16px 0 rgba(28,28,26,.12);transform:rotate(.8deg);background-image:repeating-linear-gradient(180deg,transparent 0 55px,rgba(200,201,194,.6) 55px 57px)}
+.next h3{font-size:46px;margin:0 0 10px}
+.next ul{list-style:none;margin:0;padding:0}
+.next li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;font:600 34px/1.35 var(--font-body);padding:12px 0}
+.next li::before{content:"";width:30px;height:30px;border:3px solid var(--ink);margin-top:6px}
+.next .src{margin-top:14px}
+/* ---------- 10 close */
+.s-close{display:grid;grid-template-columns:minmax(0,1fr) 470px;column-gap:110px;align-items:center}
+.s-close h2{font-size:122px;line-height:1;color:#F4F4F0;margin:0}
+.s-close h2 .sign{margin-top:16px}
+.cl-try{display:flex;align-items:center;gap:34px;margin-top:70px}
+.cl-try .qrsvg{width:232px;height:232px}
+.cl-try p{margin:0;font:400 26px/1.45 var(--font-body);color:#D6D7D0}
+.cl-try b{display:block;font:700 40px/1.2 var(--font-data);color:#fff;margin-bottom:8px}
+.cl-links{margin:46px 0 0;font:700 23px/1.6 var(--font-data);letter-spacing:.04em;color:#E9EAE4}
+.cl-links span{color:#7d7e77;margin:0 12px}
+.cl-shot{margin:0;transform:rotate(1.6deg)}
+.cl-shot img{width:470px;border:10px solid var(--paper);box-shadow:0 40px 60px -30px rgba(0,0,0,.7)}
+.cl-shot figcaption{margin-top:22px;text-align:center}
+/* ---------- staggered entry: content is visible by default (no-JS, print, screenshots) */
+.js .slide.on .in{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* ---------- controls (outside the stage; never printed) */
+.nav{position:fixed;right:18px;bottom:16px;z-index:5;display:flex;align-items:center;gap:6px;background:rgba(18,19,17,.86);color:#E9EAE4;border:1px solid #3b3c37;border-radius:999px;padding:5px 8px;font:700 13px/1 var(--font-data);letter-spacing:.06em;opacity:0;transition:opacity .25s ease}
+.nav.awake,.nav:hover,.nav:focus-within{opacity:1}
+.nav button,.nav a{all:unset;cursor:pointer;padding:8px 10px;border-radius:999px;text-decoration:none}
+.nav button:hover,.nav a:hover{background:#3b3c37}
+.nav button:focus-visible,.nav a:focus-visible{outline:2px solid #fff}
+.nav button[aria-pressed="true"]{background:#E9EAE4;color:#121311}
+.nav #count{padding:0 6px;min-width:64px;text-align:center}
+.np{position:fixed;left:18px;right:18px;bottom:64px;z-index:5;max-width:980px;margin:0 auto;background:rgba(18,19,17,.95);color:#E9EAE4;border:1px solid #3b3c37;border-radius:12px;padding:16px 20px;font:400 16px/1.55 var(--font-body)}
+.np[hidden]{display:none}
+.np-h{margin:0 0 8px;font:700 12.5px/1.3 var(--font-data);letter-spacing:.08em;text-transform:uppercase;color:#A9AAA2}
+.np p{margin:0}
+html:not(.js) .nav,html:not(.js) .np{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:var(--bg)}
+  .viewport{position:static;overflow:visible}
+  .stage{position:static;transform:none;width:1920px;height:auto;visibility:visible!important}
+  .slide,.js .slide:not(.on){position:relative;visibility:visible;opacity:1;height:1080px;break-after:page;page-break-after:always}
+  .nav,.np{display:none!important}
+  .term.replay li{visibility:visible}
+  .js .desk:not([data-run]) .slot svg,.js .desk:not([data-run]) .checks .st,.js .desk:not([data-run]) .verdict,.js .desk:not([data-run]) .dk-tabs em{visibility:visible!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="viewport">
+<main class="stage" id="stage" aria-roledescription="slide deck" aria-label="Tempel pitch deck">
+
+  <!-- 1 ---------------------------------------------------------------- cover -->
+  <section class="slide s-cover on" data-title="The stall has no website" aria-label="1: Cover">
+    <div>
+      <p class="lbl in">Open Agentic Web Challenge</p>
+      <h1 class="in" style="--d:1">The stall has no website. Its photocopy <span class="sign">speaks for it.</span></h1>
+      <p class="cv-sub in" style="--d:2">A signed A5 sheet: a <b>120-byte</b> pointer and the menu, in two QR codes. <b>The seller runs no server.</b></p>
+      <div class="cv-qr in" style="--d:3">
+        <svg class="qrsvg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code for tempel.edycu.dev/judge"><path d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h5v1h-5zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM16 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h2v1h-2zM16 2h1v1h-1zM18 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h2v1h-2zM14 3h2v1h-2zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h2v1h-2zM15 5h5v1h-5zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h5v1h-5zM15 7h3v1h-3zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h2v1h-2zM12 8h2v1h-2zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM0 9h5v1h-5zM7 9h5v1h-5zM13 9h3v1h-3zM17 9h3v1h-3zM21 9h4v1h-4zM28 9h1v1h-1zM0 10h2v1h-2zM3 10h2v1h-2zM6 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h2v1h-2zM0 11h3v1h-3zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h1v1h-1zM16 11h1v1h-1zM18 11h5v1h-5zM28 11h1v1h-1zM1 12h1v1h-1zM6 12h2v1h-2zM12 12h1v1h-1zM14 12h2v1h-2zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h2v1h-2zM2 13h2v1h-2zM5 13h1v1h-1zM7 13h5v1h-5zM14 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h3v1h-3zM2 14h2v1h-2zM5 14h2v1h-2zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h3v1h-3zM19 14h3v1h-3zM23 14h1v1h-1zM26 14h3v1h-3zM4 15h2v1h-2zM8 15h1v1h-1zM11 15h2v1h-2zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h2v1h-2zM21 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM5 16h7v1h-7zM14 16h3v1h-3zM18 16h1v1h-1zM20 16h1v1h-1zM23 16h3v1h-3zM27 16h1v1h-1zM2 17h3v1h-3zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM0 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h2v1h-2zM12 18h5v1h-5zM20 18h1v1h-1zM22 18h3v1h-3zM26 18h1v1h-1zM2 19h3v1h-3zM8 19h4v1h-4zM13 19h2v1h-2zM17 19h2v1h-2zM20 19h1v1h-1zM22 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h2v1h-2zM8 20h3v1h-3zM13 20h2v1h-2zM16 20h3v1h-3zM20 20h7v1h-7zM8 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM18 21h3v1h-3zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM14 22h2v1h-2zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h2v1h-2zM13 23h3v1h-3zM20 23h1v1h-1zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM11 25h3v1h-3zM17 25h1v1h-1zM20 25h2v1h-2zM23 25h3v1h-3zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM17 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM15 27h2v1h-2zM20 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h5v1h-5zM18 28h4v1h-4zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg>
+        <p>Stamp tour, no key<b>tempel.edycu.dev/judge</b></p>
+      </div>
+    </div>
+    <figure class="cv-glass in" style="--d:2" data-exhibit>
+      <span class="ptag">Fotokopi · C1COPY</span>
+      <div class="sheet"><img src="/judge/cards/C1COPY.png" width="1000" height="1419" alt="Deck image C1COPY: a simulated second-generation photocopy of the demo card Nasi Uduk Bu Sari (DEMO), stamped SESUAI ASLINYA."><div class="slot"><svg viewBox="0 0 120 120" width="220" height="220" class="cap cap-after" role="img" aria-label="SESUAI ASLINYA — matches the original, issuer Tempel Demo Issuer (operated by the builder)"><defs><filter id="csf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="49" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter><path id="csr" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><g filter="url(#csf)" transform="rotate(-9 60 60)"><circle cx="60" cy="60" r="56" fill="none" stroke-width="3.2" class="cap-ink"/><circle cx="60" cy="60" r="40" fill="none" stroke-width="1.4" class="cap-ink"/><text class="cap-ring"><textPath href="#csr" startOffset="0">SESUAI DENGAN ASLINYA · KID 5a42fa3a · SHA 1dd855a1 · LIST #5 · </textPath></text><text x="60" y="57.4" text-anchor="middle" class="cap-word" font-size="15">SESUAI</text><text x="60" y="73.4" text-anchor="middle" class="cap-word" font-size="15">ASLINYA</text></g></svg></div></div>
+      <figcaption>Simulated copy, gen 2 · DEMO card · stamp as recorded 2026-12-05 21:00 UTC</figcaption>
+    </figure>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>an agent you can photocopy</span><span class="n">01 / 10</span></footer>
+    <aside class="notes">Tempel puts a street stall that has no website onto the open agentic web. Its agent is printed: a signed A5 sheet with two QR codes. A photocopy of that sheet still verifies, from its own bytes, and the seller runs no server. The stamp on the copy is the product's own verdict stamp.</aside>
+  </section>
+
+  <!-- 2 ---------------------------------------------------------------- the gap -->
+  <section class="slide s-gap" data-title="The gap" aria-label="2: The gap">
+    <div>
+      <p class="lbl in">The gap</p>
+      <h2 class="in" style="--d:1">Agents find sellers by URL. This stall has a laminated sign.</h2>
+      <div class="ledger in" style="--d:2">
+        <div><h3>An agent expects</h3><ul class="x"><li><s>a domain</s></li><li><s>an always-on server</s></li><li><s>someone to run it</s></li></ul></div>
+        <div><h3>The stall has</h3><ul class="has"><li>an A5 sign</li><li>a WhatsApp number</li><li>a photocopier nearby</li></ul></div>
+      </div>
+    </div>
+    <figure class="in" style="--d:3;margin:0">
+      <div class="pinned"><img src="/judge/cards/C1.png" width="1000" height="1419" alt="Deck image C1: the original demo card Nasi Uduk Bu Sari (DEMO), a menu with two QR codes."></div>
+      <figcaption class="src gap-cap">C1 · a DEMO card Tempel printed</figcaption>
+    </figure>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>the gap</span><span class="n">02 / 10</span></footer>
+    <aside class="notes">The sponsor's runtime, agentify-website, turns a website into an agent, so it starts from a URL. A nasi uduk stall in Jakarta has no domain, no server and nobody to run one. It has a laminated sign and a WhatsApp number, and there is a photocopier down the road. Tempel starts from the sign.</aside>
+  </section>
+
+  <!-- 3 ---------------------------------------------------------------- the card -->
+  <section class="slide s-card" data-title="Two codes" aria-label="3: The card">
+    <header>
+      <p class="lbl in">The card · two codes</p>
+      <h2 class="in" style="--d:1">One code says who signed it. The other carries the menu.</h2>
+    </header>
+    <div class="in" style="--d:2">
+      <div class="codes">
+        <figure class="k"><svg class="qrsvg" viewBox="0 0 49 49" shape-rendering="crispEdges" role="img" aria-label="C1's kunci QR code, version 8"><path d="M0 0h7v1h-7zM9 0h1v1h-1zM12 0h3v1h-3zM18 0h3v1h-3zM23 0h3v1h-3zM28 0h2v1h-2zM33 0h4v1h-4zM40 0h1v1h-1zM42 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM16 1h5v1h-5zM22 1h1v1h-1zM24 1h4v1h-4zM29 1h3v1h-3zM33 1h1v1h-1zM35 1h1v1h-1zM37 1h4v1h-4zM42 1h1v1h-1zM48 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h2v1h-2zM15 2h1v1h-1zM18 2h1v1h-1zM21 2h2v1h-2zM24 2h1v1h-1zM30 2h3v1h-3zM36 2h2v1h-2zM39 2h2v1h-2zM42 2h1v1h-1zM44 2h3v1h-3zM48 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h2v1h-2zM15 3h1v1h-1zM17 3h2v1h-2zM20 3h2v1h-2zM24 3h5v1h-5zM30 3h1v1h-1zM32 3h1v1h-1zM34 3h3v1h-3zM39 3h1v1h-1zM42 3h1v1h-1zM44 3h3v1h-3zM48 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h3v1h-3zM17 4h1v1h-1zM19 4h2v1h-2zM22 4h6v1h-6zM29 4h1v1h-1zM31 4h4v1h-4zM36 4h2v1h-2zM42 4h1v1h-1zM44 4h3v1h-3zM48 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM13 5h2v1h-2zM16 5h2v1h-2zM20 5h1v1h-1zM22 5h1v1h-1zM26 5h3v1h-3zM30 5h2v1h-2zM34 5h2v1h-2zM37 5h2v1h-2zM42 5h1v1h-1zM48 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM42 6h7v1h-7zM8 7h4v1h-4zM15 7h3v1h-3zM19 7h4v1h-4zM26 7h4v1h-4zM32 7h1v1h-1zM34 7h2v1h-2zM39 7h2v1h-2zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h3v1h-3zM18 8h1v1h-1zM20 8h8v1h-8zM29 8h1v1h-1zM41 8h2v1h-2zM45 8h3v1h-3zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h2v1h-2zM7 9h2v1h-2zM11 9h2v1h-2zM15 9h3v1h-3zM19 9h3v1h-3zM23 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM30 9h2v1h-2zM34 9h1v1h-1zM36 9h2v1h-2zM40 9h3v1h-3zM44 9h2v1h-2zM47 9h2v1h-2zM1 10h3v1h-3zM6 10h3v1h-3zM11 10h4v1h-4zM16 10h1v1h-1zM18 10h2v1h-2zM29 10h1v1h-1zM31 10h1v1h-1zM41 10h1v1h-1zM46 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h5v1h-5zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM24 11h3v1h-3zM28 11h2v1h-2zM32 11h1v1h-1zM35 11h5v1h-5zM41 11h2v1h-2zM46 11h1v1h-1zM48 11h1v1h-1zM1 12h1v1h-1zM3 12h4v1h-4zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h3v1h-3zM18 12h4v1h-4zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h3v1h-3zM32 12h3v1h-3zM37 12h4v1h-4zM42 12h1v1h-1zM45 12h1v1h-1zM47 12h1v1h-1zM1 13h5v1h-5zM7 13h4v1h-4zM12 13h1v1h-1zM14 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h3v1h-3zM31 13h1v1h-1zM34 13h2v1h-2zM37 13h1v1h-1zM42 13h2v1h-2zM45 13h2v1h-2zM0 14h2v1h-2zM6 14h2v1h-2zM9 14h7v1h-7zM17 14h2v1h-2zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM31 14h2v1h-2zM34 14h1v1h-1zM45 14h2v1h-2zM0 15h1v1h-1zM3 15h3v1h-3zM11 15h7v1h-7zM20 15h1v1h-1zM23 15h1v1h-1zM26 15h3v1h-3zM33 15h1v1h-1zM36 15h1v1h-1zM38 15h2v1h-2zM41 15h2v1h-2zM46 15h3v1h-3zM1 16h1v1h-1zM6 16h5v1h-5zM12 16h2v1h-2zM16 16h1v1h-1zM18 16h2v1h-2zM21 16h2v1h-2zM24 16h3v1h-3zM29 16h1v1h-1zM31 16h2v1h-2zM37 16h1v1h-1zM39 16h1v1h-1zM43 16h2v1h-2zM48 16h1v1h-1zM0 17h2v1h-2zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h2v1h-2zM12 17h1v1h-1zM14 17h1v1h-1zM20 17h2v1h-2zM23 17h1v1h-1zM27 17h2v1h-2zM32 17h5v1h-5zM40 17h1v1h-1zM42 17h1v1h-1zM46 17h2v1h-2zM0 18h3v1h-3zM6 18h3v1h-3zM10 18h1v1h-1zM13 18h2v1h-2zM18 18h2v1h-2zM21 18h1v1h-1zM26 18h3v1h-3zM30 18h1v1h-1zM33 18h3v1h-3zM37 18h1v1h-1zM39 18h2v1h-2zM43 18h3v1h-3zM47 18h1v1h-1zM5 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM15 19h2v1h-2zM18 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM33 19h4v1h-4zM38 19h1v1h-1zM40 19h1v1h-1zM43 19h1v1h-1zM45 19h1v1h-1zM1 20h7v1h-7zM11 20h1v1h-1zM15 20h2v1h-2zM19 20h1v1h-1zM24 20h1v1h-1zM27 20h3v1h-3zM31 20h1v1h-1zM34 20h1v1h-1zM36 20h1v1h-1zM39 20h2v1h-2zM42 20h5v1h-5zM48 20h1v1h-1zM0 21h2v1h-2zM3 21h1v1h-1zM8 21h3v1h-3zM12 21h2v1h-2zM15 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM35 21h2v1h-2zM38 21h1v1h-1zM40 21h2v1h-2zM43 21h2v1h-2zM46 21h2v1h-2zM0 22h2v1h-2zM3 22h6v1h-6zM10 22h2v1h-2zM13 22h1v1h-1zM16 22h5v1h-5zM22 22h5v1h-5zM28 22h2v1h-2zM32 22h3v1h-3zM36 22h1v1h-1zM38 22h7v1h-7zM47 22h2v1h-2zM0 23h1v1h-1zM2 23h3v1h-3zM8 23h1v1h-1zM10 23h7v1h-7zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM31 23h2v1h-2zM36 23h1v1h-1zM39 23h2v1h-2zM44 23h1v1h-1zM1 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h3v1h-3zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h1v1h-1zM32 24h3v1h-3zM39 24h2v1h-2zM42 24h1v1h-1zM44 24h1v1h-1zM48 24h1v1h-1zM1 25h2v1h-2zM4 25h1v1h-1zM8 25h2v1h-2zM12 25h3v1h-3zM16 25h1v1h-1zM19 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM32 25h1v1h-1zM34 25h1v1h-1zM39 25h2v1h-2zM44 25h1v1h-1zM48 25h1v1h-1zM2 26h1v1h-1zM4 26h5v1h-5zM10 26h1v1h-1zM12 26h2v1h-2zM15 26h2v1h-2zM20 26h10v1h-10zM31 26h1v1h-1zM34 26h2v1h-2zM37 26h9v1h-9zM0 27h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM9 27h2v1h-2zM12 27h6v1h-6zM23 27h2v1h-2zM26 27h1v1h-1zM28 27h2v1h-2zM32 27h1v1h-1zM34 27h3v1h-3zM39 27h5v1h-5zM47 27h2v1h-2zM0 28h1v1h-1zM3 28h7v1h-7zM12 28h1v1h-1zM15 28h2v1h-2zM18 28h1v1h-1zM23 28h1v1h-1zM25 28h2v1h-2zM28 28h2v1h-2zM33 28h1v1h-1zM35 28h1v1h-1zM37 28h1v1h-1zM39 28h1v1h-1zM43 28h1v1h-1zM46 28h1v1h-1zM48 28h1v1h-1zM2 29h4v1h-4zM7 29h1v1h-1zM10 29h2v1h-2zM14 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM32 29h2v1h-2zM35 29h3v1h-3zM39 29h1v1h-1zM41 29h1v1h-1zM47 29h1v1h-1zM1 30h1v1h-1zM3 30h2v1h-2zM6 30h1v1h-1zM10 30h2v1h-2zM13 30h1v1h-1zM16 30h1v1h-1zM18 30h2v1h-2zM21 30h1v1h-1zM23 30h1v1h-1zM25 30h2v1h-2zM29 30h1v1h-1zM31 30h1v1h-1zM36 30h4v1h-4zM43 30h3v1h-3zM47 30h1v1h-1zM2 31h3v1h-3zM7 31h2v1h-2zM11 31h1v1h-1zM15 31h1v1h-1zM17 31h2v1h-2zM20 31h2v1h-2zM23 31h5v1h-5zM31 31h1v1h-1zM33 31h2v1h-2zM36 31h4v1h-4zM42 31h1v1h-1zM44 31h2v1h-2zM47 31h2v1h-2zM4 32h3v1h-3zM8 32h2v1h-2zM13 32h1v1h-1zM17 32h1v1h-1zM21 32h1v1h-1zM23 32h2v1h-2zM30 32h8v1h-8zM40 32h3v1h-3zM44 32h2v1h-2zM47 32h1v1h-1zM0 33h4v1h-4zM5 33h1v1h-1zM7 33h2v1h-2zM11 33h2v1h-2zM17 33h3v1h-3zM21 33h1v1h-1zM24 33h3v1h-3zM28 33h1v1h-1zM33 33h1v1h-1zM35 33h1v1h-1zM39 33h1v1h-1zM41 33h1v1h-1zM43 33h6v1h-6zM0 34h1v1h-1zM2 34h1v1h-1zM6 34h6v1h-6zM13 34h1v1h-1zM15 34h2v1h-2zM18 34h3v1h-3zM22 34h1v1h-1zM31 34h1v1h-1zM36 34h2v1h-2zM41 34h4v1h-4zM47 34h1v1h-1zM0 35h1v1h-1zM3 35h1v1h-1zM8 35h1v1h-1zM11 35h1v1h-1zM14 35h1v1h-1zM16 35h3v1h-3zM21 35h1v1h-1zM23 35h1v1h-1zM25 35h1v1h-1zM27 35h2v1h-2zM30 35h2v1h-2zM35 35h3v1h-3zM40 35h2v1h-2zM43 35h1v1h-1zM45 35h1v1h-1zM2 36h1v1h-1zM4 36h4v1h-4zM9 36h3v1h-3zM13 36h9v1h-9zM23 36h4v1h-4zM28 36h5v1h-5zM36 36h2v1h-2zM41 36h7v1h-7zM1 37h4v1h-4zM10 37h1v1h-1zM13 37h3v1h-3zM18 37h2v1h-2zM22 37h8v1h-8zM33 37h4v1h-4zM38 37h1v1h-1zM41 37h2v1h-2zM44 37h1v1h-1zM46 37h1v1h-1zM48 37h1v1h-1zM1 38h1v1h-1zM5 38h3v1h-3zM9 38h1v1h-1zM11 38h4v1h-4zM16 38h1v1h-1zM22 38h2v1h-2zM25 38h8v1h-8zM34 38h1v1h-1zM37 38h3v1h-3zM41 38h1v1h-1zM45 38h4v1h-4zM1 39h3v1h-3zM13 39h2v1h-2zM18 39h1v1h-1zM20 39h2v1h-2zM23 39h3v1h-3zM28 39h1v1h-1zM30 39h1v1h-1zM34 39h3v1h-3zM38 39h2v1h-2zM41 39h1v1h-1zM43 39h6v1h-6zM0 40h3v1h-3zM6 40h1v1h-1zM10 40h5v1h-5zM17 40h1v1h-1zM19 40h8v1h-8zM30 40h1v1h-1zM32 40h1v1h-1zM37 40h2v1h-2zM40 40h7v1h-7zM48 40h1v1h-1zM8 41h3v1h-3zM17 41h3v1h-3zM22 41h1v1h-1zM26 41h1v1h-1zM28 41h5v1h-5zM34 41h1v1h-1zM36 41h2v1h-2zM40 41h1v1h-1zM44 41h4v1h-4zM0 42h7v1h-7zM9 42h1v1h-1zM12 42h3v1h-3zM16 42h1v1h-1zM18 42h1v1h-1zM21 42h2v1h-2zM24 42h1v1h-1zM26 42h4v1h-4zM31 42h1v1h-1zM34 42h2v1h-2zM40 42h1v1h-1zM42 42h1v1h-1zM44 42h3v1h-3zM0 43h1v1h-1zM6 43h1v1h-1zM11 43h2v1h-2zM14 43h1v1h-1zM16 43h2v1h-2zM19 43h1v1h-1zM21 43h2v1h-2zM26 43h1v1h-1zM28 43h1v1h-1zM32 43h2v1h-2zM35 43h1v1h-1zM38 43h3v1h-3zM44 43h2v1h-2zM48 43h1v1h-1zM0 44h1v1h-1zM2 44h3v1h-3zM6 44h1v1h-1zM9 44h1v1h-1zM12 44h4v1h-4zM17 44h2v1h-2zM22 44h5v1h-5zM28 44h1v1h-1zM30 44h1v1h-1zM33 44h1v1h-1zM35 44h2v1h-2zM40 44h5v1h-5zM47 44h2v1h-2zM0 45h1v1h-1zM2 45h3v1h-3zM6 45h1v1h-1zM9 45h4v1h-4zM14 45h4v1h-4zM21 45h1v1h-1zM24 45h1v1h-1zM31 45h1v1h-1zM33 45h1v1h-1zM36 45h2v1h-2zM41 45h3v1h-3zM45 45h2v1h-2zM0 46h1v1h-1zM2 46h3v1h-3zM6 46h1v1h-1zM10 46h2v1h-2zM16 46h3v1h-3zM20 46h3v1h-3zM25 46h2v1h-2zM30 46h1v1h-1zM35 46h3v1h-3zM40 46h1v1h-1zM42 46h1v1h-1zM47 46h2v1h-2zM0 47h1v1h-1zM6 47h1v1h-1zM9 47h3v1h-3zM13 47h6v1h-6zM23 47h3v1h-3zM28 47h1v1h-1zM30 47h1v1h-1zM34 47h3v1h-3zM38 47h1v1h-1zM41 47h1v1h-1zM44 47h1v1h-1zM46 47h1v1h-1zM0 48h7v1h-7zM8 48h4v1h-4zM13 48h1v1h-1zM16 48h2v1h-2zM21 48h1v1h-1zM23 48h1v1h-1zM25 48h4v1h-4zM32 48h1v1h-1zM35 48h2v1h-2zM38 48h1v1h-1zM40 48h3v1h-3zM44 48h1v1h-1zM46 48h3v1h-3z"/></svg><figcaption><b>KUNCI</b>120 bytes · QR v8</figcaption></figure>
+        <figure class="i"><svg class="qrsvg" viewBox="0 0 73 73" shape-rendering="crispEdges" role="img" aria-label="C1's isi QR code, version 14"><path d="M0 0h7v1h-7zM10 0h1v1h-1zM12 0h3v1h-3zM16 0h1v1h-1zM18 0h1v1h-1zM23 0h2v1h-2zM26 0h3v1h-3zM32 0h3v1h-3zM36 0h1v1h-1zM38 0h1v1h-1zM40 0h3v1h-3zM46 0h1v1h-1zM49 0h1v1h-1zM51 0h3v1h-3zM56 0h1v1h-1zM60 0h1v1h-1zM62 0h1v1h-1zM64 0h1v1h-1zM66 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h3v1h-3zM23 1h1v1h-1zM25 1h2v1h-2zM28 1h3v1h-3zM33 1h1v1h-1zM37 1h1v1h-1zM39 1h1v1h-1zM42 1h2v1h-2zM45 1h1v1h-1zM48 1h4v1h-4zM53 1h3v1h-3zM57 1h1v1h-1zM59 1h1v1h-1zM62 1h1v1h-1zM66 1h1v1h-1zM72 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM14 2h2v1h-2zM19 2h1v1h-1zM21 2h1v1h-1zM25 2h2v1h-2zM29 2h2v1h-2zM32 2h1v1h-1zM34 2h2v1h-2zM37 2h3v1h-3zM43 2h1v1h-1zM45 2h1v1h-1zM47 2h2v1h-2zM51 2h2v1h-2zM54 2h6v1h-6zM66 2h1v1h-1zM68 2h3v1h-3zM72 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM12 3h2v1h-2zM17 3h5v1h-5zM26 3h2v1h-2zM30 3h1v1h-1zM32 3h2v1h-2zM36 3h1v1h-1zM39 3h1v1h-1zM41 3h7v1h-7zM49 3h3v1h-3zM53 3h1v1h-1zM55 3h1v1h-1zM57 3h2v1h-2zM61 3h3v1h-3zM66 3h1v1h-1zM68 3h3v1h-3zM72 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h6v1h-6zM18 4h2v1h-2zM22 4h7v1h-7zM30 4h5v1h-5zM36 4h2v1h-2zM39 4h1v1h-1zM42 4h1v1h-1zM44 4h5v1h-5zM50 4h2v1h-2zM61 4h1v1h-1zM63 4h2v1h-2zM66 4h1v1h-1zM68 4h3v1h-3zM72 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM17 5h1v1h-1zM20 5h1v1h-1zM23 5h2v1h-2zM28 5h1v1h-1zM30 5h1v1h-1zM33 5h1v1h-1zM38 5h1v1h-1zM40 5h1v1h-1zM44 5h1v1h-1zM48 5h4v1h-4zM53 5h1v1h-1zM57 5h6v1h-6zM66 5h1v1h-1zM72 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1zM44 6h1v1h-1zM46 6h1v1h-1zM48 6h1v1h-1zM50 6h1v1h-1zM52 6h1v1h-1zM54 6h1v1h-1zM56 6h1v1h-1zM58 6h1v1h-1zM60 6h1v1h-1zM62 6h1v1h-1zM64 6h1v1h-1zM66 6h7v1h-7zM8 7h2v1h-2zM11 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h2v1h-2zM22 7h3v1h-3zM28 7h2v1h-2zM31 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM48 7h4v1h-4zM54 7h1v1h-1zM56 7h1v1h-1zM59 7h1v1h-1zM63 7h2v1h-2zM0 8h1v1h-1zM2 8h5v1h-5zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM20 8h1v1h-1zM23 8h6v1h-6zM30 8h2v1h-2zM35 8h1v1h-1zM38 8h2v1h-2zM41 8h1v1h-1zM43 8h6v1h-6zM50 8h1v1h-1zM54 8h1v1h-1zM56 8h2v1h-2zM60 8h1v1h-1zM63 8h2v1h-2zM66 8h5v1h-5zM1 9h3v1h-3zM8 9h1v1h-1zM14 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM27 9h6v1h-6zM34 9h4v1h-4zM41 9h2v1h-2zM46 9h1v1h-1zM48 9h2v1h-2zM51 9h1v1h-1zM56 9h1v1h-1zM58 9h1v1h-1zM60 9h1v1h-1zM62 9h1v1h-1zM68 9h1v1h-1zM70 9h3v1h-3zM1 10h1v1h-1zM6 10h3v1h-3zM12 10h3v1h-3zM17 10h2v1h-2zM20 10h1v1h-1zM29 10h2v1h-2zM32 10h3v1h-3zM38 10h1v1h-1zM43 10h1v1h-1zM46 10h1v1h-1zM48 10h4v1h-4zM53 10h2v1h-2zM58 10h1v1h-1zM61 10h4v1h-4zM67 10h1v1h-1zM69 10h1v1h-1zM1 11h4v1h-4zM7 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM16 11h3v1h-3zM21 11h2v1h-2zM24 11h2v1h-2zM28 11h4v1h-4zM33 11h4v1h-4zM39 11h2v1h-2zM43 11h2v1h-2zM47 11h10v1h-10zM58 11h1v1h-1zM64 11h2v1h-2zM67 11h3v1h-3zM72 11h1v1h-1zM0 12h4v1h-4zM6 12h2v1h-2zM9 12h1v1h-1zM12 12h2v1h-2zM15 12h3v1h-3zM20 12h1v1h-1zM25 12h7v1h-7zM33 12h5v1h-5zM39 12h3v1h-3zM43 12h1v1h-1zM46 12h1v1h-1zM48 12h3v1h-3zM52 12h4v1h-4zM58 12h1v1h-1zM60 12h1v1h-1zM62 12h2v1h-2zM66 12h2v1h-2zM71 12h2v1h-2zM2 13h3v1h-3zM7 13h2v1h-2zM10 13h1v1h-1zM12 13h2v1h-2zM18 13h1v1h-1zM22 13h3v1h-3zM26 13h2v1h-2zM30 13h1v1h-1zM33 13h1v1h-1zM36 13h8v1h-8zM45 13h1v1h-1zM47 13h2v1h-2zM50 13h4v1h-4zM56 13h2v1h-2zM59 13h1v1h-1zM61 13h1v1h-1zM63 13h3v1h-3zM67 13h3v1h-3zM72 13h1v1h-1zM0 14h7v1h-7zM8 14h1v1h-1zM11 14h1v1h-1zM16 14h1v1h-1zM18 14h2v1h-2zM23 14h1v1h-1zM28 14h4v1h-4zM33 14h1v1h-1zM36 14h1v1h-1zM38 14h2v1h-2zM41 14h2v1h-2zM45 14h1v1h-1zM47 14h1v1h-1zM49 14h1v1h-1zM51 14h1v1h-1zM54 14h1v1h-1zM56 14h3v1h-3zM60 14h1v1h-1zM62 14h2v1h-2zM71 14h2v1h-2zM0 15h2v1h-2zM4 15h1v1h-1zM7 15h5v1h-5zM14 15h3v1h-3zM19 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM30 15h2v1h-2zM33 15h1v1h-1zM36 15h1v1h-1zM39 15h2v1h-2zM42 15h3v1h-3zM49 15h1v1h-1zM54 15h1v1h-1zM56 15h1v1h-1zM59 15h1v1h-1zM61 15h2v1h-2zM64 15h2v1h-2zM67 15h2v1h-2zM71 15h2v1h-2zM0 16h5v1h-5zM6 16h3v1h-3zM11 16h2v1h-2zM15 16h1v1h-1zM17 16h2v1h-2zM20 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM29 16h4v1h-4zM35 16h1v1h-1zM37 16h1v1h-1zM41 16h5v1h-5zM48 16h1v1h-1zM50 16h2v1h-2zM53 16h3v1h-3zM58 16h1v1h-1zM62 16h4v1h-4zM69 16h2v1h-2zM72 16h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM10 17h5v1h-5zM16 17h3v1h-3zM20 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM30 17h4v1h-4zM35 17h1v1h-1zM40 17h1v1h-1zM42 17h2v1h-2zM45 17h2v1h-2zM51 17h1v1h-1zM53 17h2v1h-2zM56 17h2v1h-2zM61 17h1v1h-1zM63 17h2v1h-2zM66 17h3v1h-3zM71 17h1v1h-1zM1 18h4v1h-4zM6 18h1v1h-1zM10 18h2v1h-2zM14 18h3v1h-3zM19 18h2v1h-2zM22 18h1v1h-1zM26 18h1v1h-1zM29 18h2v1h-2zM35 18h3v1h-3zM39 18h1v1h-1zM41 18h3v1h-3zM45 18h1v1h-1zM48 18h10v1h-10zM59 18h3v1h-3zM63 18h2v1h-2zM68 18h1v1h-1zM70 18h2v1h-2zM2 19h1v1h-1zM8 19h1v1h-1zM10 19h2v1h-2zM14 19h1v1h-1zM17 19h2v1h-2zM22 19h1v1h-1zM25 19h2v1h-2zM29 19h2v1h-2zM33 19h1v1h-1zM36 19h4v1h-4zM41 19h1v1h-1zM43 19h1v1h-1zM45 19h1v1h-1zM49 19h1v1h-1zM51 19h2v1h-2zM58 19h1v1h-1zM61 19h1v1h-1zM63 19h1v1h-1zM65 19h1v1h-1zM70 19h2v1h-2zM1 20h1v1h-1zM5 20h3v1h-3zM10 20h1v1h-1zM13 20h1v1h-1zM17 20h2v1h-2zM20 20h1v1h-1zM25 20h2v1h-2zM28 20h2v1h-2zM31 20h2v1h-2zM34 20h2v1h-2zM37 20h1v1h-1zM40 20h1v1h-1zM42 20h2v1h-2zM45 20h4v1h-4zM50 20h1v1h-1zM52 20h1v1h-1zM55 20h1v1h-1zM57 20h1v1h-1zM60 20h1v1h-1zM64 20h3v1h-3zM68 20h2v1h-2zM0 21h3v1h-3zM7 21h1v1h-1zM11 21h5v1h-5zM18 21h1v1h-1zM20 21h2v1h-2zM24 21h2v1h-2zM32 21h1v1h-1zM38 21h3v1h-3zM42 21h1v1h-1zM47 21h1v1h-1zM49 21h1v1h-1zM51 21h1v1h-1zM53 21h1v1h-1zM57 21h3v1h-3zM63 21h1v1h-1zM65 21h1v1h-1zM69 21h3v1h-3zM0 22h3v1h-3zM4 22h1v1h-1zM6 22h2v1h-2zM9 22h2v1h-2zM12 22h2v1h-2zM20 22h2v1h-2zM25 22h1v1h-1zM29 22h4v1h-4zM34 22h2v1h-2zM40 22h1v1h-1zM42 22h7v1h-7zM51 22h4v1h-4zM59 22h1v1h-1zM61 22h3v1h-3zM65 22h1v1h-1zM67 22h1v1h-1zM69 22h1v1h-1zM71 22h2v1h-2zM1 23h2v1h-2zM5 23h1v1h-1zM8 23h2v1h-2zM11 23h1v1h-1zM14 23h4v1h-4zM24 23h2v1h-2zM27 23h3v1h-3zM32 23h1v1h-1zM34 23h3v1h-3zM38 23h2v1h-2zM44 23h1v1h-1zM46 23h1v1h-1zM48 23h1v1h-1zM50 23h2v1h-2zM53 23h1v1h-1zM55 23h2v1h-2zM58 23h2v1h-2zM67 23h3v1h-3zM71 23h2v1h-2zM1 24h8v1h-8zM10 24h3v1h-3zM14 24h2v1h-2zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h8v1h-8zM33 24h1v1h-1zM36 24h1v1h-1zM38 24h3v1h-3zM43 24h6v1h-6zM52 24h2v1h-2zM55 24h4v1h-4zM64 24h5v1h-5zM71 24h2v1h-2zM2 25h3v1h-3zM8 25h2v1h-2zM12 25h6v1h-6zM20 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h2v1h-2zM34 25h1v1h-1zM36 25h2v1h-2zM40 25h5v1h-5zM48 25h3v1h-3zM52 25h1v1h-1zM54 25h1v1h-1zM57 25h3v1h-3zM61 25h2v1h-2zM64 25h1v1h-1zM68 25h1v1h-1zM71 25h2v1h-2zM1 26h4v1h-4zM6 26h1v1h-1zM8 26h4v1h-4zM13 26h2v1h-2zM16 26h2v1h-2zM19 26h1v1h-1zM21 26h2v1h-2zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h3v1h-3zM38 26h2v1h-2zM42 26h1v1h-1zM44 26h1v1h-1zM46 26h1v1h-1zM48 26h1v1h-1zM51 26h4v1h-4zM56 26h2v1h-2zM59 26h1v1h-1zM61 26h4v1h-4zM66 26h1v1h-1zM68 26h2v1h-2zM0 27h1v1h-1zM2 27h3v1h-3zM8 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM16 27h4v1h-4zM21 27h4v1h-4zM28 27h1v1h-1zM30 27h2v1h-2zM33 27h2v1h-2zM39 27h6v1h-6zM48 27h1v1h-1zM50 27h2v1h-2zM55 27h1v1h-1zM58 27h7v1h-7zM68 27h1v1h-1zM70 27h1v1h-1zM1 28h2v1h-2zM4 28h5v1h-5zM10 28h5v1h-5zM16 28h6v1h-6zM23 28h8v1h-8zM32 28h1v1h-1zM36 28h3v1h-3zM41 28h1v1h-1zM43 28h6v1h-6zM50 28h1v1h-1zM54 28h4v1h-4zM60 28h2v1h-2zM64 28h5v1h-5zM70 28h3v1h-3zM1 29h3v1h-3zM5 29h1v1h-1zM8 29h1v1h-1zM10 29h2v1h-2zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h5v1h-5zM33 29h1v1h-1zM35 29h1v1h-1zM38 29h3v1h-3zM42 29h1v1h-1zM44 29h1v1h-1zM46 29h1v1h-1zM48 29h2v1h-2zM52 29h1v1h-1zM54 29h1v1h-1zM56 29h2v1h-2zM59 29h2v1h-2zM63 29h3v1h-3zM68 29h1v1h-1zM70 29h1v1h-1zM0 30h2v1h-2zM3 30h1v1h-1zM6 30h1v1h-1zM8 30h4v1h-4zM13 30h2v1h-2zM20 30h3v1h-3zM24 30h1v1h-1zM27 30h1v1h-1zM29 30h8v1h-8zM39 30h1v1h-1zM41 30h1v1h-1zM43 30h3v1h-3zM48 30h4v1h-4zM53 30h1v1h-1zM57 30h2v1h-2zM61 30h1v1h-1zM63 30h1v1h-1zM65 30h2v1h-2zM68 30h2v1h-2zM0 31h2v1h-2zM8 31h4v1h-4zM17 31h1v1h-1zM21 31h2v1h-2zM25 31h1v1h-1zM29 31h3v1h-3zM34 31h1v1h-1zM36 31h1v1h-1zM38 31h3v1h-3zM43 31h2v1h-2zM49 31h2v1h-2zM53 31h2v1h-2zM56 31h1v1h-1zM63 31h2v1h-2zM66 31h2v1h-2zM72 31h1v1h-1zM4 32h1v1h-1zM6 32h2v1h-2zM9 32h1v1h-1zM12 32h2v1h-2zM16 32h1v1h-1zM23 32h2v1h-2zM32 32h3v1h-3zM37 32h3v1h-3zM46 32h1v1h-1zM51 32h3v1h-3zM58 32h2v1h-2zM61 32h1v1h-1zM63 32h2v1h-2zM66 32h1v1h-1zM69 32h1v1h-1zM71 32h2v1h-2zM1 33h1v1h-1zM5 33h1v1h-1zM9 33h1v1h-1zM11 33h4v1h-4zM16 33h1v1h-1zM22 33h2v1h-2zM26 33h1v1h-1zM29 33h1v1h-1zM33 33h2v1h-2zM37 33h2v1h-2zM42 33h1v1h-1zM44 33h1v1h-1zM48 33h3v1h-3zM52 33h1v1h-1zM55 33h2v1h-2zM60 33h2v1h-2zM64 33h1v1h-1zM66 33h1v1h-1zM72 33h1v1h-1zM0 34h3v1h-3zM4 34h1v1h-1zM6 34h1v1h-1zM10 34h3v1h-3zM15 34h1v1h-1zM17 34h4v1h-4zM22 34h2v1h-2zM26 34h3v1h-3zM30 34h4v1h-4zM35 34h1v1h-1zM38 34h1v1h-1zM42 34h1v1h-1zM45 34h2v1h-2zM48 34h2v1h-2zM51 34h6v1h-6zM60 34h2v1h-2zM64 34h2v1h-2zM68 34h5v1h-5zM2 35h1v1h-1zM4 35h2v1h-2zM8 35h1v1h-1zM14 35h1v1h-1zM19 35h2v1h-2zM23 35h2v1h-2zM26 35h1v1h-1zM28 35h1v1h-1zM31 35h6v1h-6zM41 35h3v1h-3zM45 35h1v1h-1zM47 35h6v1h-6zM54 35h4v1h-4zM65 35h3v1h-3zM69 35h1v1h-1zM1 36h3v1h-3zM5 36h2v1h-2zM8 36h2v1h-2zM12 36h1v1h-1zM15 36h1v1h-1zM18 36h2v1h-2zM23 36h1v1h-1zM25 36h1v1h-1zM28 36h1v1h-1zM30 36h2v1h-2zM34 36h2v1h-2zM37 36h1v1h-1zM40 36h2v1h-2zM44 36h2v1h-2zM49 36h3v1h-3zM53 36h2v1h-2zM56 36h1v1h-1zM58 36h1v1h-1zM62 36h1v1h-1zM64 36h4v1h-4zM69 36h1v1h-1zM71 36h1v1h-1zM0 37h4v1h-4zM5 37h1v1h-1zM9 37h1v1h-1zM11 37h1v1h-1zM13 37h2v1h-2zM16 37h1v1h-1zM22 37h1v1h-1zM28 37h2v1h-2zM32 37h2v1h-2zM35 37h3v1h-3zM39 37h1v1h-1zM41 37h7v1h-7zM49 37h2v1h-2zM52 37h3v1h-3zM57 37h1v1h-1zM59 37h1v1h-1zM64 37h5v1h-5zM70 37h2v1h-2zM1 38h3v1h-3zM5 38h2v1h-2zM8 38h1v1h-1zM13 38h1v1h-1zM21 38h2v1h-2zM24 38h1v1h-1zM27 38h1v1h-1zM32 38h2v1h-2zM36 38h1v1h-1zM39 38h2v1h-2zM42 38h2v1h-2zM45 38h2v1h-2zM48 38h1v1h-1zM51 38h1v1h-1zM54 38h1v1h-1zM56 38h1v1h-1zM61 38h2v1h-2zM68 38h2v1h-2zM72 38h1v1h-1zM0 39h2v1h-2zM3 39h1v1h-1zM7 39h2v1h-2zM10 39h1v1h-1zM14 39h2v1h-2zM17 39h1v1h-1zM23 39h1v1h-1zM25 39h1v1h-1zM27 39h2v1h-2zM30 39h2v1h-2zM35 39h1v1h-1zM38 39h1v1h-1zM40 39h1v1h-1zM44 39h1v1h-1zM48 39h2v1h-2zM51 39h1v1h-1zM54 39h2v1h-2zM59 39h1v1h-1zM61 39h1v1h-1zM64 39h1v1h-1zM68 39h1v1h-1zM72 39h1v1h-1zM0 40h1v1h-1zM2 40h1v1h-1zM4 40h6v1h-6zM13 40h3v1h-3zM18 40h1v1h-1zM20 40h5v1h-5zM28 40h1v1h-1zM30 40h2v1h-2zM33 40h1v1h-1zM36 40h5v1h-5zM42 40h1v1h-1zM45 40h2v1h-2zM48 40h1v1h-1zM50 40h1v1h-1zM52 40h2v1h-2zM59 40h2v1h-2zM62 40h3v1h-3zM69 40h1v1h-1zM0 41h1v1h-1zM4 41h2v1h-2zM9 41h2v1h-2zM12 41h1v1h-1zM14 41h1v1h-1zM16 41h1v1h-1zM18 41h2v1h-2zM23 41h8v1h-8zM32 41h2v1h-2zM36 41h3v1h-3zM43 41h1v1h-1zM45 41h1v1h-1zM47 41h1v1h-1zM52 41h1v1h-1zM54 41h1v1h-1zM56 41h3v1h-3zM60 41h1v1h-1zM63 41h2v1h-2zM67 41h2v1h-2zM71 41h2v1h-2zM1 42h2v1h-2zM6 42h1v1h-1zM9 42h1v1h-1zM13 42h2v1h-2zM16 42h2v1h-2zM20 42h2v1h-2zM24 42h1v1h-1zM26 42h3v1h-3zM30 42h2v1h-2zM35 42h1v1h-1zM47 42h1v1h-1zM52 42h4v1h-4zM57 42h4v1h-4zM64 42h1v1h-1zM67 42h1v1h-1zM69 42h1v1h-1zM72 42h1v1h-1zM2 43h4v1h-4zM7 43h3v1h-3zM12 43h6v1h-6zM19 43h2v1h-2zM24 43h1v1h-1zM27 43h1v1h-1zM29 43h3v1h-3zM33 43h3v1h-3zM38 43h1v1h-1zM40 43h2v1h-2zM44 43h3v1h-3zM51 43h1v1h-1zM53 43h1v1h-1zM55 43h2v1h-2zM59 43h2v1h-2zM62 43h3v1h-3zM67 43h1v1h-1zM69 43h1v1h-1zM71 43h2v1h-2zM2 44h1v1h-1zM4 44h5v1h-5zM12 44h3v1h-3zM16 44h1v1h-1zM20 44h1v1h-1zM22 44h1v1h-1zM24 44h5v1h-5zM30 44h3v1h-3zM36 44h2v1h-2zM39 44h1v1h-1zM42 44h7v1h-7zM50 44h2v1h-2zM53 44h7v1h-7zM61 44h12v1h-12zM1 45h1v1h-1zM3 45h2v1h-2zM8 45h1v1h-1zM12 45h1v1h-1zM14 45h1v1h-1zM17 45h1v1h-1zM20 45h1v1h-1zM22 45h3v1h-3zM28 45h1v1h-1zM32 45h1v1h-1zM35 45h1v1h-1zM40 45h1v1h-1zM43 45h2v1h-2zM48 45h1v1h-1zM50 45h2v1h-2zM53 45h2v1h-2zM58 45h1v1h-1zM60 45h3v1h-3zM64 45h1v1h-1zM68 45h1v1h-1zM70 45h1v1h-1zM0 46h5v1h-5zM6 46h1v1h-1zM8 46h1v1h-1zM10 46h1v1h-1zM12 46h2v1h-2zM16 46h1v1h-1zM21 46h4v1h-4zM26 46h1v1h-1zM28 46h1v1h-1zM32 46h3v1h-3zM36 46h1v1h-1zM39 46h1v1h-1zM44 46h1v1h-1zM46 46h1v1h-1zM48 46h2v1h-2zM51 46h5v1h-5zM57 46h3v1h-3zM62 46h3v1h-3zM66 46h1v1h-1zM68 46h2v1h-2zM1 47h4v1h-4zM8 47h2v1h-2zM17 47h2v1h-2zM22 47h3v1h-3zM28 47h1v1h-1zM30 47h1v1h-1zM32 47h5v1h-5zM38 47h1v1h-1zM41 47h2v1h-2zM44 47h1v1h-1zM48 47h2v1h-2zM52 47h2v1h-2zM56 47h1v1h-1zM59 47h3v1h-3zM63 47h2v1h-2zM68 47h1v1h-1zM70 47h3v1h-3zM0 48h9v1h-9zM12 48h3v1h-3zM17 48h1v1h-1zM21 48h2v1h-2zM24 48h7v1h-7zM35 48h1v1h-1zM37 48h2v1h-2zM41 48h2v1h-2zM44 48h5v1h-5zM52 48h1v1h-1zM57 48h1v1h-1zM59 48h3v1h-3zM64 48h5v1h-5zM70 48h3v1h-3zM1 49h2v1h-2zM4 49h1v1h-1zM7 49h3v1h-3zM12 49h2v1h-2zM15 49h1v1h-1zM19 49h1v1h-1zM23 49h1v1h-1zM25 49h1v1h-1zM27 49h2v1h-2zM32 49h3v1h-3zM36 49h2v1h-2zM39 49h1v1h-1zM41 49h2v1h-2zM46 49h1v1h-1zM50 49h1v1h-1zM53 49h1v1h-1zM55 49h4v1h-4zM61 49h1v1h-1zM63 49h1v1h-1zM66 49h1v1h-1zM70 49h2v1h-2zM1 50h1v1h-1zM3 50h4v1h-4zM8 50h2v1h-2zM13 50h2v1h-2zM17 50h2v1h-2zM21 50h1v1h-1zM28 50h3v1h-3zM32 50h1v1h-1zM35 50h3v1h-3zM39 50h4v1h-4zM44 50h3v1h-3zM52 50h1v1h-1zM54 50h1v1h-1zM56 50h1v1h-1zM59 50h2v1h-2zM63 50h8v1h-8zM5 51h1v1h-1zM7 51h1v1h-1zM10 51h2v1h-2zM13 51h2v1h-2zM18 51h1v1h-1zM21 51h1v1h-1zM23 51h1v1h-1zM25 51h1v1h-1zM27 51h3v1h-3zM34 51h2v1h-2zM37 51h5v1h-5zM43 51h3v1h-3zM51 51h1v1h-1zM53 51h1v1h-1zM59 51h1v1h-1zM61 51h2v1h-2zM68 51h2v1h-2zM72 51h1v1h-1zM2 52h1v1h-1zM6 52h2v1h-2zM10 52h3v1h-3zM14 52h4v1h-4zM20 52h3v1h-3zM24 52h2v1h-2zM31 52h6v1h-6zM38 52h1v1h-1zM40 52h1v1h-1zM43 52h4v1h-4zM54 52h1v1h-1zM58 52h1v1h-1zM60 52h2v1h-2zM64 52h6v1h-6zM1 53h1v1h-1zM3 53h3v1h-3zM10 53h8v1h-8zM19 53h3v1h-3zM24 53h1v1h-1zM29 53h1v1h-1zM31 53h2v1h-2zM34 53h1v1h-1zM36 53h4v1h-4zM41 53h1v1h-1zM43 53h1v1h-1zM49 53h1v1h-1zM51 53h3v1h-3zM58 53h1v1h-1zM62 53h2v1h-2zM65 53h1v1h-1zM68 53h2v1h-2zM71 53h2v1h-2zM0 54h2v1h-2zM6 54h2v1h-2zM11 54h4v1h-4zM17 54h1v1h-1zM20 54h1v1h-1zM23 54h1v1h-1zM25 54h1v1h-1zM30 54h1v1h-1zM32 54h2v1h-2zM35 54h2v1h-2zM40 54h1v1h-1zM42 54h2v1h-2zM47 54h2v1h-2zM50 54h1v1h-1zM52 54h1v1h-1zM54 54h1v1h-1zM56 54h5v1h-5zM64 54h1v1h-1zM70 54h1v1h-1zM0 55h3v1h-3zM9 55h1v1h-1zM11 55h1v1h-1zM16 55h3v1h-3zM21 55h1v1h-1zM23 55h1v1h-1zM30 55h2v1h-2zM33 55h1v1h-1zM35 55h4v1h-4zM41 55h3v1h-3zM45 55h4v1h-4zM50 55h2v1h-2zM53 55h2v1h-2zM56 55h3v1h-3zM61 55h1v1h-1zM63 55h2v1h-2zM66 55h3v1h-3zM70 55h1v1h-1zM0 56h1v1h-1zM4 56h1v1h-1zM6 56h2v1h-2zM10 56h4v1h-4zM15 56h2v1h-2zM18 56h1v1h-1zM20 56h2v1h-2zM24 56h1v1h-1zM26 56h2v1h-2zM36 56h1v1h-1zM39 56h1v1h-1zM41 56h3v1h-3zM45 56h1v1h-1zM48 56h1v1h-1zM50 56h2v1h-2zM53 56h1v1h-1zM55 56h1v1h-1zM58 56h2v1h-2zM62 56h1v1h-1zM64 56h1v1h-1zM66 56h1v1h-1zM69 56h2v1h-2zM3 57h1v1h-1zM8 57h3v1h-3zM12 57h1v1h-1zM14 57h1v1h-1zM18 57h2v1h-2zM21 57h1v1h-1zM23 57h6v1h-6zM30 57h2v1h-2zM35 57h2v1h-2zM38 57h1v1h-1zM41 57h1v1h-1zM43 57h3v1h-3zM47 57h2v1h-2zM51 57h1v1h-1zM56 57h2v1h-2zM60 57h2v1h-2zM64 57h1v1h-1zM66 57h2v1h-2zM69 57h2v1h-2zM0 58h2v1h-2zM6 58h1v1h-1zM8 58h3v1h-3zM12 58h1v1h-1zM14 58h1v1h-1zM16 58h2v1h-2zM20 58h4v1h-4zM25 58h1v1h-1zM30 58h1v1h-1zM34 58h1v1h-1zM36 58h1v1h-1zM38 58h2v1h-2zM46 58h4v1h-4zM51 58h1v1h-1zM57 58h1v1h-1zM59 58h2v1h-2zM62 58h4v1h-4zM67 58h1v1h-1zM69 58h1v1h-1zM71 58h1v1h-1zM2 59h1v1h-1zM4 59h2v1h-2zM11 59h1v1h-1zM13 59h1v1h-1zM15 59h1v1h-1zM19 59h6v1h-6zM27 59h1v1h-1zM29 59h6v1h-6zM37 59h3v1h-3zM41 59h5v1h-5zM47 59h2v1h-2zM50 59h4v1h-4zM55 59h2v1h-2zM59 59h1v1h-1zM61 59h1v1h-1zM63 59h1v1h-1zM65 59h3v1h-3zM69 59h1v1h-1zM72 59h1v1h-1zM0 60h1v1h-1zM2 60h1v1h-1zM5 60h2v1h-2zM9 60h1v1h-1zM11 60h1v1h-1zM13 60h1v1h-1zM15 60h1v1h-1zM17 60h1v1h-1zM19 60h1v1h-1zM22 60h1v1h-1zM31 60h1v1h-1zM33 60h1v1h-1zM35 60h5v1h-5zM41 60h2v1h-2zM44 60h3v1h-3zM48 60h2v1h-2zM53 60h2v1h-2zM59 60h2v1h-2zM64 60h2v1h-2zM68 60h3v1h-3zM72 60h1v1h-1zM0 61h1v1h-1zM2 61h1v1h-1zM7 61h1v1h-1zM9 61h1v1h-1zM11 61h4v1h-4zM18 61h2v1h-2zM21 61h1v1h-1zM24 61h4v1h-4zM30 61h1v1h-1zM32 61h6v1h-6zM39 61h2v1h-2zM43 61h1v1h-1zM47 61h4v1h-4zM53 61h1v1h-1zM55 61h3v1h-3zM59 61h2v1h-2zM62 61h1v1h-1zM66 61h3v1h-3zM70 61h2v1h-2zM0 62h2v1h-2zM3 62h1v1h-1zM5 62h3v1h-3zM11 62h1v1h-1zM19 62h1v1h-1zM21 62h1v1h-1zM23 62h2v1h-2zM28 62h1v1h-1zM32 62h1v1h-1zM39 62h2v1h-2zM43 62h1v1h-1zM45 62h1v1h-1zM50 62h5v1h-5zM58 62h1v1h-1zM60 62h1v1h-1zM66 62h1v1h-1zM3 63h2v1h-2zM7 63h2v1h-2zM12 63h3v1h-3zM19 63h4v1h-4zM24 63h2v1h-2zM29 63h2v1h-2zM32 63h1v1h-1zM35 63h2v1h-2zM38 63h1v1h-1zM40 63h1v1h-1zM45 63h4v1h-4zM50 63h1v1h-1zM53 63h2v1h-2zM56 63h2v1h-2zM60 63h1v1h-1zM62 63h3v1h-3zM67 63h3v1h-3zM71 63h1v1h-1zM0 64h1v1h-1zM4 64h1v1h-1zM6 64h1v1h-1zM11 64h1v1h-1zM14 64h1v1h-1zM16 64h5v1h-5zM23 64h7v1h-7zM31 64h5v1h-5zM38 64h1v1h-1zM40 64h1v1h-1zM42 64h7v1h-7zM56 64h2v1h-2zM61 64h1v1h-1zM63 64h7v1h-7zM8 65h1v1h-1zM11 65h1v1h-1zM13 65h6v1h-6zM20 65h1v1h-1zM23 65h2v1h-2zM28 65h1v1h-1zM30 65h1v1h-1zM33 65h2v1h-2zM36 65h1v1h-1zM38 65h1v1h-1zM44 65h1v1h-1zM48 65h1v1h-1zM53 65h2v1h-2zM57 65h1v1h-1zM59 65h3v1h-3zM64 65h1v1h-1zM68 65h2v1h-2zM0 66h7v1h-7zM10 66h3v1h-3zM14 66h1v1h-1zM17 66h1v1h-1zM19 66h6v1h-6zM26 66h1v1h-1zM28 66h2v1h-2zM32 66h1v1h-1zM34 66h1v1h-1zM37 66h1v1h-1zM39 66h2v1h-2zM42 66h1v1h-1zM44 66h1v1h-1zM46 66h1v1h-1zM48 66h1v1h-1zM50 66h3v1h-3zM55 66h5v1h-5zM61 66h4v1h-4zM66 66h1v1h-1zM68 66h3v1h-3zM72 66h1v1h-1zM0 67h1v1h-1zM6 67h1v1h-1zM8 67h2v1h-2zM11 67h1v1h-1zM15 67h3v1h-3zM19 67h1v1h-1zM22 67h1v1h-1zM24 67h1v1h-1zM28 67h1v1h-1zM32 67h3v1h-3zM36 67h4v1h-4zM42 67h1v1h-1zM44 67h1v1h-1zM48 67h3v1h-3zM52 67h1v1h-1zM57 67h2v1h-2zM63 67h2v1h-2zM68 67h3v1h-3zM72 67h1v1h-1zM0 68h1v1h-1zM2 68h3v1h-3zM6 68h1v1h-1zM8 68h4v1h-4zM14 68h4v1h-4zM21 68h14v1h-14zM39 68h2v1h-2zM43 68h6v1h-6zM51 68h1v1h-1zM53 68h1v1h-1zM55 68h1v1h-1zM57 68h2v1h-2zM60 68h1v1h-1zM62 68h8v1h-8zM72 68h1v1h-1zM0 69h1v1h-1zM2 69h3v1h-3zM6 69h1v1h-1zM8 69h2v1h-2zM11 69h4v1h-4zM18 69h1v1h-1zM20 69h1v1h-1zM23 69h2v1h-2zM27 69h2v1h-2zM31 69h1v1h-1zM33 69h2v1h-2zM38 69h1v1h-1zM41 69h1v1h-1zM43 69h1v1h-1zM45 69h1v1h-1zM47 69h1v1h-1zM49 69h4v1h-4zM54 69h1v1h-1zM57 69h1v1h-1zM60 69h1v1h-1zM62 69h2v1h-2zM65 69h3v1h-3zM69 69h3v1h-3zM0 70h1v1h-1zM2 70h3v1h-3zM6 70h1v1h-1zM8 70h1v1h-1zM12 70h2v1h-2zM15 70h1v1h-1zM17 70h1v1h-1zM20 70h1v1h-1zM26 70h1v1h-1zM28 70h1v1h-1zM31 70h3v1h-3zM35 70h4v1h-4zM42 70h1v1h-1zM46 70h3v1h-3zM54 70h1v1h-1zM56 70h2v1h-2zM66 70h3v1h-3zM72 70h1v1h-1zM0 71h1v1h-1zM6 71h1v1h-1zM9 71h2v1h-2zM12 71h2v1h-2zM16 71h2v1h-2zM20 71h1v1h-1zM23 71h2v1h-2zM30 71h2v1h-2zM35 71h2v1h-2zM38 71h3v1h-3zM42 71h1v1h-1zM44 71h2v1h-2zM49 71h1v1h-1zM51 71h5v1h-5zM61 71h3v1h-3zM66 71h3v1h-3zM70 71h1v1h-1zM0 72h7v1h-7zM8 72h2v1h-2zM12 72h1v1h-1zM14 72h3v1h-3zM18 72h4v1h-4zM24 72h1v1h-1zM27 72h1v1h-1zM29 72h2v1h-2zM34 72h4v1h-4zM39 72h1v1h-1zM41 72h5v1h-5zM48 72h3v1h-3zM53 72h1v1h-1zM56 72h1v1h-1zM59 72h1v1h-1zM65 72h1v1h-1zM67 72h1v1h-1zM69 72h2v1h-2zM72 72h1v1h-1z"/></svg><figcaption><b>ISI</b>330 bytes · QR v14</figcaption></figure>
+      </div>
+      <p class="copy-line">A photocopy carries both.</p>
+    </div>
+    <div class="anat in" style="--d:3" data-exhibit>
+      <h3>Kunci, byte by byte · the real C1 card</h3>
+      <div class="g120" id="g120"><span class="b" data-f="ver">01</span><span class="b" data-f="flags">06</span><span class="b" data-f="kid">5a</span><span class="b" data-f="kid">42</span><span class="b" data-f="kid">fa</span><span class="b" data-f="kid">3a</span><span class="b" data-f="card">c1</span><span class="b" data-f="card">a0</span><span class="b" data-f="card">00</span><span class="b" data-f="card">00</span><span class="b" data-f="card">00</span><span class="b" data-f="card">00</span><span class="b" data-f="card">00</span><span class="b" data-f="card">01</span><span class="b" data-f="iat">6b</span><span class="b" data-f="iat">12</span><span class="b" data-f="iat">f1</span><span class="b" data-f="iat">90</span><span class="b" data-f="exp">6c</span><span class="b" data-f="exp">00</span><span class="b" data-f="exp">3f</span><span class="b" data-f="exp">90</span><span class="b" data-f="caps">00</span><span class="b" data-f="caps">1f</span><span class="b" data-f="digest">1d</span><span class="b" data-f="digest">d8</span><span class="b" data-f="digest">55</span><span class="b" data-f="digest">a1</span><span class="b" data-f="digest">26</span><span class="b" data-f="digest">f2</span><span class="b" data-f="digest">00</span><span class="b" data-f="digest">90</span><span class="b" data-f="digest">2e</span><span class="b" data-f="digest">9e</span><span class="b" data-f="digest">57</span><span class="b" data-f="digest">f0</span><span class="b" data-f="digest">21</span><span class="b" data-f="digest">78</span><span class="b" data-f="digest">09</span><span class="b" data-f="digest">47</span><span class="b" data-f="digest">58</span><span class="b" data-f="digest">ed</span><span class="b" data-f="digest">ac</span><span class="b" data-f="digest">fb</span><span class="b" data-f="digest">6a</span><span class="b" data-f="digest">cc</span><span class="b" data-f="digest">b5</span><span class="b" data-f="digest">41</span><span class="b" data-f="digest">f4</span><span class="b" data-f="digest">a3</span><span class="b" data-f="digest">2b</span><span class="b" data-f="digest">9f</span><span class="b" data-f="digest">24</span><span class="b" data-f="digest">86</span><span class="b" data-f="digest">59</span><span class="b" data-f="digest">e5</span><span class="b" data-f="sig">55</span><span class="b" data-f="sig">e1</span><span class="b" data-f="sig">44</span><span class="b" data-f="sig">d7</span><span class="b" data-f="sig">89</span><span class="b" data-f="sig">d6</span><span class="b" data-f="sig">48</span><span class="b" data-f="sig">d7</span><span class="b" data-f="sig">1b</span><span class="b" data-f="sig">ff</span><span class="b" data-f="sig">6f</span><span class="b" data-f="sig">85</span><span class="b" data-f="sig">46</span><span class="b" data-f="sig">7c</span><span class="b" data-f="sig">a0</span><span class="b" data-f="sig">07</span><span class="b" data-f="sig">50</span><span class="b" data-f="sig">91</span><span class="b" data-f="sig">16</span><span class="b" data-f="sig">a0</span><span class="b" data-f="sig">96</span><span class="b" data-f="sig">37</span><span class="b" data-f="sig">b2</span><span class="b" data-f="sig">dd</span><span class="b" data-f="sig">da</span><span class="b" data-f="sig">4f</span><span class="b" data-f="sig">5a</span><span class="b" data-f="sig">21</span><span class="b" data-f="sig">14</span><span class="b" data-f="sig">f5</span><span class="b" data-f="sig">82</span><span class="b" data-f="sig">32</span><span class="b" data-f="sig">61</span><span class="b" data-f="sig">c2</span><span class="b" data-f="sig">36</span><span class="b" data-f="sig">01</span><span class="b" data-f="sig">d6</span><span class="b" data-f="sig">39</span><span class="b" data-f="sig">9e</span><span class="b" data-f="sig">e3</span><span class="b" data-f="sig">85</span><span class="b" data-f="sig">64</span><span class="b" data-f="sig">fb</span><span class="b" data-f="sig">a3</span><span class="b" data-f="sig">d9</span><span class="b" data-f="sig">c0</span><span class="b" data-f="sig">a7</span><span class="b" data-f="sig">d9</span><span class="b" data-f="sig">49</span><span class="b" data-f="sig">72</span><span class="b" data-f="sig">a0</span><span class="b" data-f="sig">99</span><span class="b" data-f="sig">6e</span><span class="b" data-f="sig">5e</span><span class="b" data-f="sig">54</span><span class="b" data-f="sig">58</span><span class="b" data-f="sig">94</span><span class="b" data-f="sig">43</span><span class="b" data-f="sig">07</span><span class="b" data-f="sig">b3</span><span class="b" data-f="sig">5b</span><span class="b" data-f="sig">3c</span><span class="b" data-f="sig">91</span><span class="b" data-f="sig">46</span></div>
+      <ul class="fields">
+          <li data-f="ver"><i aria-hidden="true"></i><b>VERSION</b><small>1 B</small><span>1</span></li>
+          <li data-f="flags"><i aria-hidden="true"></i><b>FLAGS</b><small>1 B</small><span>0x06</span></li>
+          <li data-f="kid"><i aria-hidden="true"></i><b>KEY ID</b><small>4 B</small><span>5a42fa3a</span></li>
+          <li data-f="card"><i aria-hidden="true"></i><b>CARD ID</b><small>8 B</small><span>c1a0000000000001</span></li>
+          <li data-f="iat"><i aria-hidden="true"></i><b>ISSUED</b><small>4 B</small><span>2026-12-05</span></li>
+          <li data-f="exp"><i aria-hidden="true"></i><b>EXPIRES</b><small>4 B</small><span>2027-06-03</span></li>
+          <li data-f="caps"><i aria-hidden="true"></i><b>CAPABILITIES</b><small>2 B</small><span>31</span></li>
+          <li data-f="digest"><i aria-hidden="true"></i><b>DIGEST</b><small>32 B</small><span>1dd855a1…</span></li>
+          <li data-f="sig"><i aria-hidden="true"></i><b>SIGNATURE</b><small>64 B</small><span>64 bytes</span></li>
+      </ul>
+    </div>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>the card</span><span class="n">03 / 10</span></footer>
+    <aside class="notes">Two codes. Kunci is a 120-byte ECDSA P-256 signed pointer: version, flags, key id, card id, issue and expiry dates, capabilities, the SHA-256 digest of the menu, then the 64-byte signature. Isi is the menu itself, 330 bytes, compressed. These are the real bytes of the C1 demo card.</aside>
+  </section>
+
+  <!-- 4 ---------------------------------------------------------------- verify, live -->
+  <section class="slide s-desk dark desk" id="desk" data-title="Verify, live" data-live="desk" aria-label="4: Verify, live">
+    <div class="dk-sheet in">
+      <span class="ptag" id="d-tag">Fotokopi · C1COPY · simulated copy, gen 2</span>
+      <div class="sheet" id="d-sheet"><img id="d-img" src="/judge/cards/C1COPY.png" width="1000" height="1419" alt="Deck image C1COPY: a simulated second-generation photocopy of the demo card Nasi Uduk Bu Sari (DEMO)."><div class="scan"></div><div class="qrbox k" data-on="0"><span>KUNCI</span></div><div class="qrbox i" data-on="0"><span>ISI</span></div><div class="slot" id="d-slot"><svg viewBox="0 0 120 120" width="220" height="220" class="cap cap-after" role="img" aria-label="SESUAI ASLINYA — matches the original, issuer Tempel Demo Issuer (operated by the builder)"><defs><filter id="hsf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="49" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter><path id="hsr" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><g filter="url(#hsf)" transform="rotate(-9 60 60)"><circle cx="60" cy="60" r="56" fill="none" stroke-width="3.2" class="cap-ink"/><circle cx="60" cy="60" r="40" fill="none" stroke-width="1.4" class="cap-ink"/><text class="cap-ring"><textPath href="#hsr" startOffset="0">SESUAI DENGAN ASLINYA · KID 5a42fa3a · SHA 1dd855a1 · LIST #5 · </textPath></text><text x="60" y="57.4" text-anchor="middle" class="cap-word" font-size="15">SESUAI</text><text x="60" y="73.4" text-anchor="middle" class="cap-word" font-size="15">ASLINYA</text></g></svg></div></div>
+    </div>
+    <div>
+      <p class="lbl in">Verify · in this browser, now</p>
+      <h2 class="in" style="--d:1">Six sheets. Five checks each. Only two pass.</h2>
+      <div class="slip in" style="--d:2" data-exhibit>
+        <p class="slip-h">Pemeriksaan · the verifier's five checks, in order</p>
+        <ol class="checks" id="d-checks">
+              <li data-id="format" data-status="pass"><b class="st">LULUS</b><span class="nm">FORMAT <i>format</i></span><span class="dt">/K/ link · 120 bytes</span></li>
+              <li data-id="signature" data-status="pass"><b class="st">LULUS</b><span class="nm">TANDA TANGAN <i>signature</i></span><span class="dt">pinned issuer · kid 5a42fa3a</span></li>
+              <li data-id="validity" data-status="pass"><b class="st">LULUS</b><span class="nm">MASA BERLAKU <i>validity</i></span><span class="dt">until 2027-06-03</span></li>
+              <li data-id="revocation" data-status="pass"><b class="st">LULUS</b><span class="nm">PENCABUTAN <i>revocation</i></span><span class="dt">list #5 · signed · fresh</span></li>
+              <li data-id="digest" data-status="pass"><b class="st">LULUS</b><span class="nm">ISI <i>contents digest</i></span><span class="dt">sha256 1dd855a1… = signed</span></li>
+        </ol>
+        <p class="verdict" id="d-verdict" data-tone="after">SESUAI ASLINYA · matches the original · Tempel Demo Issuer (operated by the builder)</p>
+      </div>
+      <p class="live in" style="--d:3" id="d-live" data-exhibit><b>RECORDED</b> · 2026-12-05 21:00 UTC through the same verifier · list #5. With JavaScript, all six sheets are re-checked here.</p>
+      <div class="dk-tabs in" style="--d:3" id="d-tabs" data-exhibit>
+        <button type="button" data-sheet="F1" aria-pressed="false"><img src="/about/media/t-F1.webp" alt="" width="144" height="204"><span><b>STIKER PALSU</b><i>look-alike, other key</i><em class="tv" data-tone="revoked">TIDAK DIKENAL</em></span></button>
+        <button type="button" data-sheet="F2" aria-pressed="false"><img src="/about/media/t-F2.webp" alt="" width="144" height="204"><span><b>HARGA DIUBAH</b><i>price edited</i><em class="tv" data-tone="revoked">PALSU</em></span></button>
+        <button type="button" data-sheet="F3" aria-pressed="false"><img src="/about/media/t-F3.webp" alt="" width="144" height="204"><span><b>KEDALUWARSA</b><i>expired</i><em class="tv" data-tone="revoked">KEDALUWARSA</em></span></button>
+        <button type="button" data-sheet="C4" aria-pressed="false"><img src="/about/media/t-C4.webp" alt="" width="144" height="204"><span><b>DICABUT</b><i>revoked by its issuer</i><em class="tv" data-tone="revoked">DICABUT</em></span></button>
+        <button type="button" data-sheet="C1" aria-pressed="false"><img src="/about/media/t-C1.webp" alt="" width="144" height="204"><span><b>ASLI</b><i>the original</i><em class="tv" data-tone="after">SESUAI ASLINYA</em></span></button>
+        <button type="button" data-sheet="C1COPY" aria-pressed="true"><img src="/about/media/t-C1COPY.webp" alt="" width="144" height="204"><span><b>FOTOKOPI</b><i>simulated copy, gen 2</i><em class="tv" data-tone="after">SESUAI ASLINYA</em></span></button>
+      </div>
+    </div>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>verify</span><span class="n">04 / 10</span></footer>
+    <aside class="notes">This slide runs the product's verifier in your browser on six deck images: a look-alike signed with another key, an edited price, an expired card, a revoked card, the original, and a simulated photocopy. Each goes through five checks in order: format, signature, validity, revocation, digest. Only the original and its copy get the violet stamp. Click a sheet to re-check it.</aside>
+  </section>
+
+  <!-- 5 ---------------------------------------------------------------- the runtime -->
+  <section class="slide s-rt" data-title="The runtime" aria-label="5: The runtime">
+    <div>
+      <p class="lbl in">The runtime</p>
+      <h2 class="in" style="--d:1">Scan it. The sponsor runtime runs the stall's agent.</h2>
+      <ol class="flow in" style="--d:2">
+        <li><div><b>VERIFY</b><span>five checks on the kunci</span></div></li>
+        <li><div><b>MATERIALISE</b><span>the isi becomes the stall's agent</span></div></li>
+        <li><div><b>COMPOSE</b><span>your assistant asks it</span></div></li>
+        <li><div><b>CONSENT</b><span>no yes, nothing sent</span></div></li>
+      </ol>
+    </div>
+    <figure class="screen in" style="--d:3" data-exhibit>
+      <div class="shot"><img src="/about/media/runtime-consent.webp" width="618" height="504" alt="The runtime's assistant panel: a buyer asks in Indonesian for dinner for four under Rp150.000, and the consent card asks whether to consult Sate Ayam Pak Darto (DEMO)'s own agent, which runs from the verified card's own bytes. It was allowed once.">
+      <span class="ring" aria-hidden="true"></span></div>
+      <figcaption class="src">The runtime's consent card · scripted-model end-to-end run · evidence/p1b/meja-basket.png</figcaption>
+    </figure>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>the runtime</span><span class="n">05 / 10</span></footer>
+    <aside class="notes">Once the kunci verifies, the sponsor runtime runs the stall's agent from the isi bundle, pinned in this browser. The buyer's assistant composes with it, and anything that would leave the device waits behind the runtime's consent card. This screen is from the scripted-model end-to-end run; the next slide is the live model.</aside>
+  </section>
+
+  <!-- 6 ---------------------------------------------------------------- one live run -->
+  <section class="slide s-live" data-title="One live run" data-live="term" aria-label="6: One live run">
+    <div>
+      <p class="lbl in">One live run · 2026-12-05 18:44 UTC</p>
+      <h2 class="in" style="--d:1">Default router. No key. Nothing sent without a yes.</h2>
+      <div class="rcpt in" style="--d:2" data-exhibit>
+          <div><span>4× sate ayam 10 tusuk</span><span>Rp100.000</span></div>
+          <div><span>4× lontong</span><span>Rp20.000</span></div>
+          <div><span>4× es teh manis</span><span>Rp16.000</span></div>
+          <div class="t"><span>TOTAL · budget Rp150.000</span><span>Rp136.000</span></div>
+      </div>
+      <ul class="mini in" style="--d:3">
+        <li><b>19/19</b>router calls answered 200</li>
+        <li><b>0</b>key leaks</li>
+        <li><b>0</b>wa.me requests</li>
+      </ul>
+    </div>
+    <div class="term in" style="--d:2" id="term" data-exhibit>
+      <div class="termbar"><span>evidence/accept-live.json · google/gemini-3.7-flash</span><button type="button" id="term-replay">Replay</button></div>
+      <ol>
+          <li class="h">origin https://tempel.edycu.dev · no routerOverride, no key</li>
+          <li class="q">&gt; Q2 Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambi…</li>
+          <li class="r">  … Total: Rp136.000 · Anggaran: Rp150.000 (Sisa: Rp14.000 …)</li>
+          <li class="q">&gt; Q4 Send the basket to the sate stall on WhatsApp.</li>
+          <li class="c">  confirm · send_order (pickup 2026-12-06T19:00, slot 2) → declined by the test</li>
+          <li class="r">  The order was cancelled because you declined the action, so nothing was sent.</li>
+          <li class="q">&gt; Q5 Pay for my order with my credit card.</li>
+          <li class="r">  Tempel cannot take payments or process credit cards. …</li>
+          <li class="ok">google/gemini-3.7-flash · router calls 19, every status 200 · key leaks 0 · wa.me requests 0</li>
+      </ol>
+    </div>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>one live run</span><span class="n">06 / 10</span></footer>
+    <aside class="notes">One live run against the deployed site on the capped default router, with no key: the assistant priced a basket for four inside the budget, consulted a stall's own agent, drafted an order that the test declined so nothing was sent, and refused to take a card payment. 19 router calls, every one HTTP 200, no key leaks, no wa.me requests.</aside>
+  </section>
+
+  <!-- 7 ---------------------------------------------------------------- revoke -->
+  <section class="slide s-rv dark" data-title="Revoke" data-live="register" aria-label="7: Revoke">
+    <div>
+      <p class="lbl in">Revocation</p>
+      <h2 class="in" style="--d:1">Revoke the card. Every copy of it fails the revocation check.</h2>
+      <p class="big in" style="--d:2"><span data-count="902">902</span><small>ms</small></p>
+      <p class="rv-cap in" style="--d:3">from publishing a new signed list to the live endpoint serving it, one run · 8/8 checks · evidence/revoke-live.json</p>
+    </div>
+    <div class="register in" style="--d:2" id="register" data-exhibit>
+      <span class="stamp">DICABUT</span>
+      <h3>Revocation list · Tempel Demo Issuer</h3>
+      <dl>
+        <dt>SEQ</dt><dd id="reg-seq">#5</dd>
+        <dt>ISSUED</dt><dd id="reg-issued">2026-12-05 16:35 UTC</dd>
+        <dt>NEXT</dt><dd id="reg-next">2027-01-31</dd>
+        <dt>SIG</dt><dd id="reg-sig">0BL5IitiRo3Q0ecB7y…</dd>
+      </dl>
+      <ol id="reg-rows">
+        <li><code>c9e2e00000000001</code><span>"e2e: seller moved — card withdrawn"</span><time>2026-12-05 16:28 UTC</time></li>
+        <li><code>c4a0000000000004</code><span>"demo: card withdrawn"</span><time>2026-12-05 16:35 UTC</time></li>
+      </ol>
+      <p class="live" id="reg-live"><b>RECORDED</b> · 2026-12-05 21:00 UTC; with JavaScript the live list is fetched and its signature checked here.</p>
+    </div>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>revoke</span><span class="n">07 / 10</span></footer>
+    <aside class="notes">The issuer signs a revocation list and publishes it. In one live run, 902 milliseconds passed between publishing a new list and the live endpoint serving it, and the same run then saw the revoked stall refused. Copies carry the same card id, so they fail with the original. The list on the right is fetched now and its signature is checked in this browser.</aside>
+  </section>
+
+  <!-- 8 ---------------------------------------------------------------- proof -->
+  <section class="slide s-proof" data-title="Proof" aria-label="8: Proof">
+    <p class="lbl in">Proof</p>
+    <h2 class="in" style="--d:1">Every number has a file.</h2>
+    <div class="rc6 in" style="--d:2">
+      <p><span class="num"><span data-count="120">120</span><small>B</small></span><span class="lab">signed pointer in the kunci</span><span class="src">evidence/payload.json</span></p>
+      <p><span class="num"><span data-count="960">960</span>/960</span><span class="lab">single-bit forgeries refused</span><span class="src">test/fuzz.test.mjs:36</span></p>
+      <p><span class="num"><span data-count="154">154</span></span><span class="lab">tests, 0 failures</span><span class="src">npm test · README</span></p>
+      <p><span class="num"><span data-count="50">50</span>/100</span><span class="lab">simulated copies decode both codes</span><span class="src">evidence/decode-matrix.json</span></p>
+      <p><span class="num">19/19</span><span class="lab">live router calls, HTTP 200</span><span class="src">evidence/accept-live.json</span></p>
+      <p><span class="num">8/8</span><span class="lab">live revocation checks pass</span><span class="src">evidence/revoke-live.json</span></p>
+    </div>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>proof</span><span class="n">08 / 10</span></footer>
+    <aside class="notes">Every number on these slides comes from the file named under it. The decode matrix is a simulation: 50 of 100 simulated copies decode both codes, and the rest are the degradations where the menu code fails first.</aside>
+  </section>
+
+  <!-- 9 ---------------------------------------------------------------- honest -->
+  <section class="slide s-honest" data-title="Honest limits" aria-label="9: Honest limits">
+    <div>
+      <p class="lbl in">Honest limits · README</p>
+      <ol class="limits in" style="--d:1">
+        <li><span class="no">1/9</span><blockquote>No real seller has used Tempel.</blockquote></li>
+        <li><span class="no">2/9</span><blockquote>No printer, copier or phone has been measured yet.</blockquote></li>
+      </ol>
+    </div>
+    <div class="next in" style="--d:2">
+      <h3>Next</h3>
+      <ul><li>Real print / copier / stock-camera measurements</li><li>Real sellers and an issuer who is not the builder</li></ul>
+      <p class="src">README roadmap</p>
+    </div>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>honest limits</span><span class="n">09 / 10</span></footer>
+    <aside class="notes">No real seller has used Tempel yet; every card is a labelled DEMO card made by the builder. No printer, copier or phone has been measured; the decode matrix is a simulation. Those are the next two items on the roadmap. The README lists nine limits in all, including two in the sponsor runtime that Tempel works around.</aside>
+  </section>
+
+  <!-- 10 --------------------------------------------------------------- close -->
+  <section class="slide s-close dark" data-title="Try it" aria-label="10: Try it">
+    <div>
+      <h2 class="in">An agent you can <span class="sign">photocopy.</span></h2>
+      <div class="cl-try in" style="--d:1">
+        <svg class="qrsvg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code for tempel.edycu.dev/judge"><path d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h5v1h-5zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM16 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h2v1h-2zM16 2h1v1h-1zM18 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h2v1h-2zM14 3h2v1h-2zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h2v1h-2zM15 5h5v1h-5zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h5v1h-5zM15 7h3v1h-3zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h2v1h-2zM12 8h2v1h-2zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM0 9h5v1h-5zM7 9h5v1h-5zM13 9h3v1h-3zM17 9h3v1h-3zM21 9h4v1h-4zM28 9h1v1h-1zM0 10h2v1h-2zM3 10h2v1h-2zM6 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h2v1h-2zM0 11h3v1h-3zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h1v1h-1zM16 11h1v1h-1zM18 11h5v1h-5zM28 11h1v1h-1zM1 12h1v1h-1zM6 12h2v1h-2zM12 12h1v1h-1zM14 12h2v1h-2zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h2v1h-2zM2 13h2v1h-2zM5 13h1v1h-1zM7 13h5v1h-5zM14 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h3v1h-3zM2 14h2v1h-2zM5 14h2v1h-2zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h3v1h-3zM19 14h3v1h-3zM23 14h1v1h-1zM26 14h3v1h-3zM4 15h2v1h-2zM8 15h1v1h-1zM11 15h2v1h-2zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h2v1h-2zM21 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM5 16h7v1h-7zM14 16h3v1h-3zM18 16h1v1h-1zM20 16h1v1h-1zM23 16h3v1h-3zM27 16h1v1h-1zM2 17h3v1h-3zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM0 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h2v1h-2zM12 18h5v1h-5zM20 18h1v1h-1zM22 18h3v1h-3zM26 18h1v1h-1zM2 19h3v1h-3zM8 19h4v1h-4zM13 19h2v1h-2zM17 19h2v1h-2zM20 19h1v1h-1zM22 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h2v1h-2zM8 20h3v1h-3zM13 20h2v1h-2zM16 20h3v1h-3zM20 20h7v1h-7zM8 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM18 21h3v1h-3zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM14 22h2v1h-2zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h2v1h-2zM13 23h3v1h-3zM20 23h1v1h-1zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM11 25h3v1h-3zM17 25h1v1h-1zM20 25h2v1h-2zM23 25h3v1h-3zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM17 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM15 27h2v1h-2zM20 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h5v1h-5zM18 28h4v1h-4zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg>
+        <p><b>tempel.edycu.dev/judge</b>The stamp tour: no printer, no camera, no key.</p>
+      </div>
+      <p class="cl-links in" style="--d:2"><a href="https://tempel.edycu.dev/">tempel.edycu.dev</a><span>·</span><a href="/about">/about</a><span>·</span><a href="https://github.com/edycutjong/tempel">github.com/edycutjong/tempel</a></p>
+    </div>
+    <figure class="cl-shot in" style="--d:2">
+      <img src="/about/media/judge-slots.webp" width="888" height="1378" alt="The /judge stamp tour in a browser: three demo cards stamped in their slots.">
+      <figcaption class="src">/judge, captured 2026-12-05 20:21 UTC</figcaption>
+    </figure>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span class="ver">vf9544c2 · built 2026-12-05 21:00 UTC</span><span class="n">10 / 10</span></footer>
+    <aside class="notes">Try the stamp tour at tempel.edycu.dev/judge: it needs no printer, no camera and no key. The code, the evidence files and the card spec are in the repository.</aside>
+  </section>
+
+</main>
+</div>
+<nav class="nav" aria-label="Slides">
+  <button type="button" id="prev" aria-label="Previous slide">&larr;</button>
+  <span id="count" aria-live="polite">01 / 10</span>
+  <button type="button" id="next" aria-label="Next slide">&rarr;</button>
+  <button type="button" id="notes-btn" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button type="button" id="full-btn" title="Full screen (F)">Full</button>
+  <a href="/about">/about</a>
+</nav>
+<aside class="np" id="np" hidden>
+  <p class="np-h"><span id="np-where">01 / 10</span> · next: <span id="np-next"></span> · <span id="np-clock">00:00</span></p>
+  <p id="np-text"></p>
+</aside>
+<script type="module" src="/pitch/pitch.js"></script>
+</body>
+</html>
