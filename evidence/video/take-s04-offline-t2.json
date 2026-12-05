@@ -1,0 +1,38 @@
+{
+  "ran_at": "2026-12-05T22:47:09.822Z",
+  "scene": "S04 offline scan of the SIMULATED photocopy (camera = Chromium fake device fed with a file)",
+  "base": "https://tempel.edycu.dev",
+  "take": "2",
+  "page_online": false,
+  "offline_banner": true,
+  "network_requests_aborted": 69,
+  "v1": {
+    "state": "verified",
+    "bytesSource": "paper",
+    "revocation": {
+      "source": "last list seen on this device (#5); live list unreachable",
+      "status": "stale",
+      "seq": 5
+    },
+    "reason": null
+  },
+  "verdict_sheet_text": "SESUAI DENGAN ASLINYA · KID 5a42fa3a · SHA 1dd855a1 · LIST #5 ·\nSESUAI\nASLINYA\n\nDiperiksa di tempel.edycu.dev · checked at tempel.edycu.dev\n\nNasi Uduk Bu Sari (DEMO)\n\nSESUAI ASLINYA — matches the original\n\nPenerbit · issuer\n✓ Tempel Demo Issuer (operated by the builder) (pinned trust list)\n(pass)\nTanda tangan · signature\n✓ valid — ECDSA P-256 over the card bytes, kid 5a42fa3a\n(pass)\nMasa berlaku · not expired\n✓ valid until 2027-06-03\n(pass)\nTidak dicabut · not revoked\n✓ not on the list · list #5 · as of 2026-12-05 23:35 WIB · source: issuer list (offline copy)\n(pass)\nIsi cocok · digest\n✓ SHA-256 of the bytes equals the signed digest\n(pass)\nSumber isi · source of bytes\n✓ paper — the isi QR (no host involved)\n(pass)\nHost tercetak · printed host\n✓ tempel.edycu.dev (this verifier)\n(pass)\nKemampuan · capabilities\n✓ offer, hours, order_wa, location, preorder\n(pass)\nRemove from hand\nClose",
+  "slots": [
+    {
+      "slot": 1,
+      "state": "verified",
+      "seller": "Nasi Uduk Bu Sari (DEMO)",
+      "card_id": "c1a0000000000002",
+      "reason": null
+    },
+    {
+      "slot": 2,
+      "state": "empty"
+    },
+    {
+      "slot": 3,
+      "state": "empty"
+    }
+  ],
+  "log": []
+}

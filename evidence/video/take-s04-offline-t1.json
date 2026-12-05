@@ -1,0 +1,37 @@
+{
+  "ran_at": "2026-12-05T22:44:01.001Z",
+  "scene": "S04 offline scan of the SIMULATED photocopy (camera = Chromium fake device fed with a file)",
+  "base": "https://tempel.edycu.dev",
+  "take": "1",
+  "page_online": false,
+  "offline_banner": true,
+  "network_requests_aborted": 99,
+  "v1": {
+    "state": "verified",
+    "bytesSource": "paper",
+    "revocation": {
+      "source": "last list seen on this device (#5); live list unreachable",
+      "status": "stale",
+      "seq": 5
+    },
+    "reason": null
+  },
+  "slots": [
+    {
+      "slot": 1,
+      "state": "verified",
+      "seller": "Nasi Uduk Bu Sari (DEMO)",
+      "card_id": "c1a0000000000002",
+      "reason": null
+    },
+    {
+      "slot": 2,
+      "state": "empty"
+    },
+    {
+      "slot": 3,
+      "state": "empty"
+    }
+  ],
+  "log": []
+}

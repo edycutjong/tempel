@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-05T22:38:56.320Z",
+  "card_id": "c1a0000000000002",
+  "kid": "5a42fa3a",
+  "seller": "Nasi Uduk Bu Sari (DEMO)",
+  "issuer": "Tempel Demo Issuer (operated by the builder)",
+  "size_px": [
+    1748,
+    2480
+  ],
+  "isi_bytes": 330,
+  "kunci_qr_version": 8,
+  "isi_qr_version": 14,
+  "copy_model": "SIMULATION — bench/decode-matrix.mjs copyGen applied twice (photocopy gen 2) to the 300 dpi render; no printer or copier",
+  "decode_jsqr_only": {
+    "V1.png (laser 300 dpi render)": {
+      "kunci": true,
+      "isi": true,
+      "engine": "jsQR"
+    },
+    "V1COPY.png (simulated photocopy gen 2)": {
+      "kunci": true,
+      "isi": true,
+      "engine": "jsQR"
+    }
+  }
+}
