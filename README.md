@@ -65,7 +65,7 @@ flowchart LR
   end
   subgraph Browser["Buyer's browser (tempel.edycu.dev)"]
     S[Scanner<br/>BarcodeDetector + jsQR]
-    V[paper-peer verify<br/>signature · digest · expiry · revocation]
+    V[paper-peer verify<br/>format · signature · validity · revocation · digest]
     SW[Service Worker pin<br/>serves expanded network from verified bytes]
     RT[Sponsor runtime<br/>pasar + kasir agents · consent · confirm]
   end
@@ -238,7 +238,7 @@ evidence/              raw outputs behind every number above
 ## 📽️ Demo Materials
 
 Live site: https://tempel.edycu.dev · Stamp tour (no key): https://tempel.edycu.dev/judge · Card spec: [`docs/SPEC.md`](docs/SPEC.md).
-Demo video and pitch deck are not linked yet.
+Landing page: https://tempel.edycu.dev/about · Pitch deck: https://tempel.edycu.dev/pitch (slide 4 verifies six sheets live in the browser). The demo video is not linked yet.
 
 ## 📄 License
 

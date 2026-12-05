@@ -67,10 +67,10 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;letter-spacing
 h2{font-size:80px;line-height:1.02;margin:22px 0 0}
 .sign{display:inline-block;background:var(--ink);color:var(--paper);padding:.04em .2em .12em;transform:rotate(-1.2deg);box-shadow:8px 10px 0 rgba(28,28,26,.16);white-space:nowrap}
 .dark .sign{background:var(--paper);color:var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.35)}
-.src{font:400 19px/1.4 var(--font-data);color:var(--muted)}
+.src{font:400 21px/1.4 var(--font-data);color:var(--muted)}
 .dark .src{color:#A9AAA2}
 code{font-family:var(--font-data);font-weight:700}
-.foot{position:absolute;left:112px;right:112px;bottom:40px;display:flex;align-items:center;gap:24px;font:700 17px/1 var(--font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.foot{position:absolute;left:112px;right:112px;bottom:40px;display:flex;align-items:center;gap:24px;font:700 18px/1 var(--font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .foot .wm{display:flex;align-items:center;gap:12px;font:400 26px/1 var(--font-display);letter-spacing:0;text-transform:none;color:var(--ink)}
 .foot .wm img{width:34px;height:34px}
 .foot .n{margin-left:auto}
@@ -152,9 +152,9 @@ code{font-family:var(--font-data);font-weight:700}
 .fields{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 26px}
 .fields li{display:grid;grid-template-columns:26px auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:9px 0;border-bottom:1.5px solid var(--rule)}
 .fields i{grid-row:span 2;width:26px;height:26px;background:var(--f);border:1.5px solid var(--ink)}
-.fields b{font:700 18px/1.2 var(--font-data);letter-spacing:.08em}
+.fields b{font:700 19px/1.2 var(--font-data);letter-spacing:.08em}
 .fields small{font:400 17px/1.2 var(--font-data);color:var(--muted);justify-self:end}
-.fields span{grid-column:2/-1;font:400 19px/1.3 var(--font-data);color:#3b3c38;overflow-wrap:anywhere}
+.fields span{grid-column:2/-1;font:400 20px/1.3 var(--font-data);color:#3b3c38;overflow-wrap:anywhere}
 /* ---------- 4 verify: the desk, live */
 .s-desk{display:grid;grid-template-columns:560px minmax(0,1fr);column-gap:96px;align-items:start}
 .dk-sheet{position:relative;margin-top:22px}
@@ -184,7 +184,7 @@ code{font-family:var(--font-data);font-weight:700}
 .checks li[data-status="skip"] .st,.checks li[data-status="skip"] .dt,.checks li[data-status="wait"] .st{color:var(--before)}
 .verdict{font:700 22px/1.35 var(--font-data);margin:14px 0 2px;min-height:1.35em}
 .verdict[data-tone="revoked"]{color:var(--revoked)}
-.live{font:400 18px/1.45 var(--font-data);color:#B9BAB3;margin:24px 0 0;min-height:2.9em}
+.live{font:400 21px/1.45 var(--font-data);color:#B9BAB3;margin:24px 0 0;min-height:2.9em}
 .live b{color:#fff;letter-spacing:.06em}
 .dk-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
 .dk-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px 10px;background:rgba(251,251,248,.06);border:1.5px solid #50514b;color:#E9EAE4;transition:transform .15s ease,border-color .15s ease,background .15s ease}
@@ -192,9 +192,9 @@ code{font-family:var(--font-data);font-weight:700}
 .dk-tabs button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .dk-tabs button[aria-pressed="true"]{border-color:#fff;background:rgba(251,251,248,.14);box-shadow:inset 0 -5px 0 #fff}
 .dk-tabs img{width:52px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
-.dk-tabs b{display:block;font:700 15px/1.2 var(--font-data);letter-spacing:.05em}
-.dk-tabs i{display:block;font:400 15px/1.25 var(--font-body);font-style:normal;color:#B9BAB3}
-.dk-tabs em{display:block;margin-top:4px;font:700 14px/1.2 var(--font-data);font-style:normal;letter-spacing:.04em;min-height:1.2em;color:#fff}
+.dk-tabs b{display:block;font:700 17px/1.2 var(--font-data);letter-spacing:.05em}
+.dk-tabs i{display:block;font:400 17px/1.25 var(--font-body);font-style:normal;color:#B9BAB3}
+.dk-tabs em{display:block;margin-top:4px;font:700 16px/1.2 var(--font-data);font-style:normal;letter-spacing:.04em;min-height:1.2em;color:#fff}
 .dk-tabs em[data-tone="revoked"]{color:#FF9E94}
 .js .desk:not([data-run]) .slot svg,.js .desk:not([data-run]) .checks .st,.js .desk:not([data-run]) .verdict,.js .desk:not([data-run]) .dk-tabs em{visibility:hidden}
 /* ---------- 5 the runtime */
@@ -229,7 +229,7 @@ code{font-family:var(--font-data);font-weight:700}
 .term li{white-space:pre-wrap;overflow-wrap:anywhere}
 .term li.h{color:#A9AAA2}
 .term li.q{color:#fff;font-weight:700;margin-top:14px}
-.term li.c{color:#C9C9F0}
+.term li.c{color:#D8D9D2}
 .term li.ok{color:#fff;margin-top:14px;border-top:1.5px dashed #5a5b54;padding-top:14px}
 .term.replay li{visibility:hidden}
 .term.replay li.on{visibility:visible}
@@ -302,6 +302,8 @@ code{font-family:var(--font-data);font-weight:700}
 .np-h{margin:0 0 8px;font:700 12.5px/1.3 var(--font-data);letter-spacing:.08em;text-transform:uppercase;color:#A9AAA2}
 .np p{margin:0}
 html:not(.js) .nav,html:not(.js) .np{display:none}
+.rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.js .rot{display:block;position:fixed;left:12px;right:12px;top:14px;z-index:6;margin:0;background:rgba(18,19,17,.92);color:#E9EAE4;border:1px solid #3b3c37;border-radius:10px;padding:10px 14px;font:600 14px/1.4 var(--font-body);text-align:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
   @page{size:1920px 1080px;margin:0}
@@ -309,7 +311,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
   .viewport{position:static;overflow:visible}
   .stage{position:static;transform:none;width:1920px;height:auto;visibility:visible!important}
   .slide,.js .slide:not(.on){position:relative;visibility:visible;opacity:1;height:1080px;break-after:page;page-break-after:always}
-  .nav,.np{display:none!important}
+  .nav,.np,.rot{display:none!important}
   .term.replay li{visibility:visible}
   .js .desk:not([data-run]) .slot svg,.js .desk:not([data-run]) .checks .st,.js .desk:not([data-run]) .verdict,.js .desk:not([data-run]) .dk-tabs em{visibility:visible!important}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -324,7 +326,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
   <section class="slide s-cover on" data-title="The stall has no website" aria-label="1: Cover">
     <div>
       <p class="lbl in">Open Agentic Web Challenge</p>
-      <h1 class="in" style="--d:1">The stall has no website. Its photocopy <span class="sign">speaks for it.</span></h1>
+      <h1 class="in" style="--d:1">The stall has no website.<br>Its photocopy <span class="sign">speaks for it.</span></h1>
       <p class="cv-sub in" style="--d:2">A signed A5 sheet: a <b>120-byte</b> pointer and the menu, in two QR codes. <b>The seller runs no server.</b></p>
       <div class="cv-qr in" style="--d:3">
         <svg class="qrsvg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code for tempel.edycu.dev/judge"><path d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h5v1h-5zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM16 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h2v1h-2zM16 2h1v1h-1zM18 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h2v1h-2zM14 3h2v1h-2zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h2v1h-2zM15 5h5v1h-5zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h5v1h-5zM15 7h3v1h-3zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h2v1h-2zM12 8h2v1h-2zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM0 9h5v1h-5zM7 9h5v1h-5zM13 9h3v1h-3zM17 9h3v1h-3zM21 9h4v1h-4zM28 9h1v1h-1zM0 10h2v1h-2zM3 10h2v1h-2zM6 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h2v1h-2zM0 11h3v1h-3zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h1v1h-1zM16 11h1v1h-1zM18 11h5v1h-5zM28 11h1v1h-1zM1 12h1v1h-1zM6 12h2v1h-2zM12 12h1v1h-1zM14 12h2v1h-2zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h2v1h-2zM2 13h2v1h-2zM5 13h1v1h-1zM7 13h5v1h-5zM14 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h3v1h-3zM2 14h2v1h-2zM5 14h2v1h-2zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h3v1h-3zM19 14h3v1h-3zM23 14h1v1h-1zM26 14h3v1h-3zM4 15h2v1h-2zM8 15h1v1h-1zM11 15h2v1h-2zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h2v1h-2zM21 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM5 16h7v1h-7zM14 16h3v1h-3zM18 16h1v1h-1zM20 16h1v1h-1zM23 16h3v1h-3zM27 16h1v1h-1zM2 17h3v1h-3zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM0 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h2v1h-2zM12 18h5v1h-5zM20 18h1v1h-1zM22 18h3v1h-3zM26 18h1v1h-1zM2 19h3v1h-3zM8 19h4v1h-4zM13 19h2v1h-2zM17 19h2v1h-2zM20 19h1v1h-1zM22 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h2v1h-2zM8 20h3v1h-3zM13 20h2v1h-2zM16 20h3v1h-3zM20 20h7v1h-7zM8 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM18 21h3v1h-3zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM14 22h2v1h-2zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h2v1h-2zM13 23h3v1h-3zM20 23h1v1h-1zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM11 25h3v1h-3zM17 25h1v1h-1zM20 25h2v1h-2zM23 25h3v1h-3zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM17 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM15 27h2v1h-2zM20 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h5v1h-5zM18 28h4v1h-4zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg>
@@ -334,7 +336,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
     <figure class="cv-glass in" style="--d:2" data-exhibit>
       <span class="ptag">Fotokopi · C1COPY</span>
       <div class="sheet"><img src="/about/media/s-C1COPY.webp" width="900" height="1277" alt="Deck image C1COPY: a simulated second-generation photocopy of the demo card Nasi Uduk Bu Sari (DEMO), stamped SESUAI ASLINYA."><div class="slot"><svg viewBox="0 0 120 120" width="220" height="220" class="cap cap-after" role="img" aria-label="SESUAI ASLINYA — matches the original, issuer Tempel Demo Issuer (operated by the builder)"><defs><filter id="csf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="49" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter><path id="csr" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><g filter="url(#csf)" transform="rotate(-9 60 60)"><circle cx="60" cy="60" r="56" fill="none" stroke-width="3.2" class="cap-ink"/><circle cx="60" cy="60" r="40" fill="none" stroke-width="1.4" class="cap-ink"/><text class="cap-ring"><textPath href="#csr" startOffset="0">SESUAI DENGAN ASLINYA · KID 5a42fa3a · SHA 1dd855a1 · LIST #5 · </textPath></text><text x="60" y="57.4" text-anchor="middle" class="cap-word" font-size="15">SESUAI</text><text x="60" y="73.4" text-anchor="middle" class="cap-word" font-size="15">ASLINYA</text></g></svg></div></div>
-      <figcaption>Simulated copy, gen 2 · DEMO card · stamp as recorded 2026-12-05 21:27 UTC</figcaption>
+      <figcaption>Recorded 2026-12-05 21:37 UTC · simulated copy, gen 2 · DEMO card</figcaption>
     </figure>
     <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>an agent you can photocopy</span><span class="n">01 / 10</span></footer>
     <aside class="notes">Tempel puts a street stall that has no website onto the open agentic web. Its agent is printed: a signed A5 sheet with two QR codes. A photocopy of that sheet still verifies, from its own bytes, and the seller runs no server. The stamp on the copy is the product's own verdict stamp.</aside>
@@ -355,7 +357,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
       <figcaption class="src gap-cap">C1 · a DEMO card Tempel printed</figcaption>
     </figure>
     <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>the gap</span><span class="n">02 / 10</span></footer>
-    <aside class="notes">The sponsor's runtime, agentify-website, turns a website into an agent, so it starts from a URL. A nasi uduk stall in Jakarta has no domain, no server and nobody to run one. It has a laminated sign and a WhatsApp number, and there is a photocopier down the road. Tempel starts from the sign.</aside>
+    <aside class="notes">The sponsor's runtime, agentify-website, turns a website into an agent, so it starts from a URL. Picture a nasi uduk stall in Jakarta, an illustration since no seller has used Tempel yet: no domain, no server, nobody to run one; a laminated sign, a WhatsApp number, a photocopier down the road. Tempel starts from the sign.</aside>
   </section>
 
   <!-- 3 ---------------------------------------------------------------- the card -->
@@ -372,15 +374,15 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
       <p class="copy-line">A photocopy carries both.</p>
     </div>
     <div class="anat in" style="--d:3" data-exhibit>
-      <h3>Kunci, byte by byte · the real C1 card</h3>
+      <h3>Kunci, byte by byte · demo card C1, its real bytes</h3>
       <div class="g120" id="g120"><span class="b" data-f="ver">01</span><span class="b" data-f="flags">06</span><span class="b" data-f="kid">5a</span><span class="b" data-f="kid">42</span><span class="b" data-f="kid">fa</span><span class="b" data-f="kid">3a</span><span class="b" data-f="card">c1</span><span class="b" data-f="card">a0</span><span class="b" data-f="card">00</span><span class="b" data-f="card">00</span><span class="b" data-f="card">00</span><span class="b" data-f="card">00</span><span class="b" data-f="card">00</span><span class="b" data-f="card">01</span><span class="b" data-f="iat">6b</span><span class="b" data-f="iat">12</span><span class="b" data-f="iat">f1</span><span class="b" data-f="iat">90</span><span class="b" data-f="exp">6c</span><span class="b" data-f="exp">00</span><span class="b" data-f="exp">3f</span><span class="b" data-f="exp">90</span><span class="b" data-f="caps">00</span><span class="b" data-f="caps">1f</span><span class="b" data-f="digest">1d</span><span class="b" data-f="digest">d8</span><span class="b" data-f="digest">55</span><span class="b" data-f="digest">a1</span><span class="b" data-f="digest">26</span><span class="b" data-f="digest">f2</span><span class="b" data-f="digest">00</span><span class="b" data-f="digest">90</span><span class="b" data-f="digest">2e</span><span class="b" data-f="digest">9e</span><span class="b" data-f="digest">57</span><span class="b" data-f="digest">f0</span><span class="b" data-f="digest">21</span><span class="b" data-f="digest">78</span><span class="b" data-f="digest">09</span><span class="b" data-f="digest">47</span><span class="b" data-f="digest">58</span><span class="b" data-f="digest">ed</span><span class="b" data-f="digest">ac</span><span class="b" data-f="digest">fb</span><span class="b" data-f="digest">6a</span><span class="b" data-f="digest">cc</span><span class="b" data-f="digest">b5</span><span class="b" data-f="digest">41</span><span class="b" data-f="digest">f4</span><span class="b" data-f="digest">a3</span><span class="b" data-f="digest">2b</span><span class="b" data-f="digest">9f</span><span class="b" data-f="digest">24</span><span class="b" data-f="digest">86</span><span class="b" data-f="digest">59</span><span class="b" data-f="digest">e5</span><span class="b" data-f="sig">55</span><span class="b" data-f="sig">e1</span><span class="b" data-f="sig">44</span><span class="b" data-f="sig">d7</span><span class="b" data-f="sig">89</span><span class="b" data-f="sig">d6</span><span class="b" data-f="sig">48</span><span class="b" data-f="sig">d7</span><span class="b" data-f="sig">1b</span><span class="b" data-f="sig">ff</span><span class="b" data-f="sig">6f</span><span class="b" data-f="sig">85</span><span class="b" data-f="sig">46</span><span class="b" data-f="sig">7c</span><span class="b" data-f="sig">a0</span><span class="b" data-f="sig">07</span><span class="b" data-f="sig">50</span><span class="b" data-f="sig">91</span><span class="b" data-f="sig">16</span><span class="b" data-f="sig">a0</span><span class="b" data-f="sig">96</span><span class="b" data-f="sig">37</span><span class="b" data-f="sig">b2</span><span class="b" data-f="sig">dd</span><span class="b" data-f="sig">da</span><span class="b" data-f="sig">4f</span><span class="b" data-f="sig">5a</span><span class="b" data-f="sig">21</span><span class="b" data-f="sig">14</span><span class="b" data-f="sig">f5</span><span class="b" data-f="sig">82</span><span class="b" data-f="sig">32</span><span class="b" data-f="sig">61</span><span class="b" data-f="sig">c2</span><span class="b" data-f="sig">36</span><span class="b" data-f="sig">01</span><span class="b" data-f="sig">d6</span><span class="b" data-f="sig">39</span><span class="b" data-f="sig">9e</span><span class="b" data-f="sig">e3</span><span class="b" data-f="sig">85</span><span class="b" data-f="sig">64</span><span class="b" data-f="sig">fb</span><span class="b" data-f="sig">a3</span><span class="b" data-f="sig">d9</span><span class="b" data-f="sig">c0</span><span class="b" data-f="sig">a7</span><span class="b" data-f="sig">d9</span><span class="b" data-f="sig">49</span><span class="b" data-f="sig">72</span><span class="b" data-f="sig">a0</span><span class="b" data-f="sig">99</span><span class="b" data-f="sig">6e</span><span class="b" data-f="sig">5e</span><span class="b" data-f="sig">54</span><span class="b" data-f="sig">58</span><span class="b" data-f="sig">94</span><span class="b" data-f="sig">43</span><span class="b" data-f="sig">07</span><span class="b" data-f="sig">b3</span><span class="b" data-f="sig">5b</span><span class="b" data-f="sig">3c</span><span class="b" data-f="sig">91</span><span class="b" data-f="sig">46</span></div>
       <ul class="fields">
           <li data-f="ver"><i aria-hidden="true"></i><b>VERSION</b><small>1 B</small><span>1</span></li>
           <li data-f="flags"><i aria-hidden="true"></i><b>FLAGS</b><small>1 B</small><span>0x06</span></li>
           <li data-f="kid"><i aria-hidden="true"></i><b>KEY ID</b><small>4 B</small><span>5a42fa3a</span></li>
           <li data-f="card"><i aria-hidden="true"></i><b>CARD ID</b><small>8 B</small><span>c1a0000000000001</span></li>
-          <li data-f="iat"><i aria-hidden="true"></i><b>ISSUED</b><small>4 B</small><span>2026-12-05</span></li>
-          <li data-f="exp"><i aria-hidden="true"></i><b>EXPIRES</b><small>4 B</small><span>2027-06-03</span></li>
+          <li data-f="iat"><i aria-hidden="true"></i><b>ISSUED</b><small>4 B</small><span>2026-12-05 WIB</span></li>
+          <li data-f="exp"><i aria-hidden="true"></i><b>EXPIRES</b><small>4 B</small><span>2027-06-03 WIB</span></li>
           <li data-f="caps"><i aria-hidden="true"></i><b>CAPABILITIES</b><small>2 B</small><span>31</span></li>
           <li data-f="digest"><i aria-hidden="true"></i><b>DIGEST</b><small>32 B</small><span>1dd855a1…</span></li>
           <li data-f="sig"><i aria-hidden="true"></i><b>SIGNATURE</b><small>64 B</small><span>64 bytes</span></li>
@@ -398,19 +400,19 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
     </div>
     <div>
       <p class="lbl in">Verify · in this browser, now</p>
-      <h2 class="in" style="--d:1">Six sheets. Five checks each. Only two pass.</h2>
+      <h2 class="in" style="--d:1">Six sheets. Five checks, in order. Two pass.</h2>
       <div class="slip in" style="--d:2" data-exhibit>
         <p class="slip-h">Pemeriksaan · the verifier's five checks, in order</p>
         <ol class="checks" id="d-checks">
               <li data-id="format" data-status="pass"><b class="st">LULUS</b><span class="nm">FORMAT <i>format</i></span><span class="dt">/K/ link · 120 bytes</span></li>
               <li data-id="signature" data-status="pass"><b class="st">LULUS</b><span class="nm">TANDA TANGAN <i>signature</i></span><span class="dt">pinned issuer · kid 5a42fa3a</span></li>
-              <li data-id="validity" data-status="pass"><b class="st">LULUS</b><span class="nm">MASA BERLAKU <i>validity</i></span><span class="dt">until 2027-06-03</span></li>
+              <li data-id="validity" data-status="pass"><b class="st">LULUS</b><span class="nm">MASA BERLAKU <i>validity</i></span><span class="dt">until 2027-06-03 WIB</span></li>
               <li data-id="revocation" data-status="pass"><b class="st">LULUS</b><span class="nm">PENCABUTAN <i>revocation</i></span><span class="dt">list #5 · signed · fresh</span></li>
               <li data-id="digest" data-status="pass"><b class="st">LULUS</b><span class="nm">ISI <i>contents digest</i></span><span class="dt">sha256 1dd855a1… = signed</span></li>
         </ol>
         <p class="verdict" id="d-verdict" data-tone="after">SESUAI ASLINYA · matches the original · Tempel Demo Issuer (operated by the builder)</p>
       </div>
-      <p class="live in" style="--d:3" id="d-live" data-exhibit><b>RECORDED</b> · 2026-12-05 21:27 UTC through the same verifier · list #5. With JavaScript, all six sheets are re-checked here.</p>
+      <p class="live in" style="--d:3" id="d-live" data-exhibit><b>RECORDED</b> · 2026-12-05 21:37 UTC through the same verifier · list #5. With JavaScript, all six sheets are re-checked here.</p>
       <div class="dk-tabs in" style="--d:3" id="d-tabs" data-exhibit>
         <button type="button" data-sheet="F1" aria-pressed="false"><img src="/about/media/t-F1.webp" alt="" width="144" height="204"><span><b>STIKER PALSU</b><i>look-alike, other key</i><em class="tv" data-tone="revoked">TIDAK DIKENAL</em></span></button>
         <button type="button" data-sheet="F2" aria-pressed="false"><img src="/about/media/t-F2.webp" alt="" width="144" height="204"><span><b>HARGA DIUBAH</b><i>price edited</i><em class="tv" data-tone="revoked">PALSU</em></span></button>
@@ -421,7 +423,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
       </div>
     </div>
     <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>verify</span><span class="n">04 / 10</span></footer>
-    <aside class="notes">This slide runs the product's verifier in your browser on six deck images: a look-alike signed with another key, an edited price, an expired card, a revoked card, the original, and a simulated photocopy. Each goes through five checks in order: format, signature, validity, revocation, digest. Only the original and its copy get the violet stamp. Click a sheet to re-check it.</aside>
+    <aside class="notes">This slide runs the product's verifier in your browser on six deck images: a look-alike signed with another key, an edited price, an expired card, a revoked card, the original, and a simulated photocopy. Each runs the five checks in order (format, signature, validity, revocation, digest) and stops at the first failure. Only the original and its copy get the violet stamp. Click a sheet to re-check it.</aside>
   </section>
 
   <!-- 5 ---------------------------------------------------------------- the runtime -->
@@ -433,16 +435,16 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
         <li><div><b>VERIFY</b><span>five checks on the kunci</span></div></li>
         <li><div><b>MATERIALISE</b><span>the isi becomes the stall's agent</span></div></li>
         <li><div><b>COMPOSE</b><span>your assistant asks it</span></div></li>
-        <li><div><b>CONSENT</b><span>no yes, nothing sent</span></div></li>
+        <li><div><b>CONFIRM</b><span>no yes, no order sent</span></div></li>
       </ol>
     </div>
     <figure class="screen in" style="--d:3" data-exhibit>
       <div class="shot"><img src="/about/media/runtime-consent.webp" width="618" height="504" alt="The runtime's assistant panel: a buyer asks in Indonesian for dinner for four under Rp150.000, and the consent card asks whether to consult Sate Ayam Pak Darto (DEMO)'s own agent, which runs from the verified card's own bytes. It was allowed once.">
       <span class="ring" aria-hidden="true"></span></div>
-      <figcaption class="src">The runtime's consent card · scripted-model end-to-end run · evidence/p1b/meja-basket.png</figcaption>
+      <figcaption class="src">RECORDED · the runtime's consent card · scripted-model end-to-end run · evidence/p1b/meja-basket.png</figcaption>
     </figure>
     <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>the runtime</span><span class="n">05 / 10</span></footer>
-    <aside class="notes">Once the kunci verifies, the sponsor runtime runs the stall's agent from the isi bundle, pinned in this browser. The buyer's assistant composes with it, and anything that would leave the device waits behind the runtime's consent card. This screen is from the scripted-model end-to-end run; the next slide is the live model.</aside>
+    <aside class="notes">Once the kunci verifies, the sponsor runtime runs the stall's agent from the isi bundle, pinned in this browser. The buyer's assistant composes with it, peer-agent calls wait behind the runtime's consent card, and an order waits behind a separate confirm. This screen is from the scripted-model end-to-end run; the next slide is the live model.</aside>
   </section>
 
   <!-- 6 ---------------------------------------------------------------- one live run -->
@@ -459,7 +461,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
       <ul class="mini in" style="--d:3">
         <li><b>19/19</b>router calls answered 200</li>
         <li><b>0</b>key leaks</li>
-        <li><b>0</b>wa.me requests</li>
+        <li><b>0</b>orders sent: confirm declined</li>
       </ul>
     </div>
     <div class="term in" style="--d:2" id="term" data-exhibit>
@@ -477,16 +479,16 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
       </ol>
     </div>
     <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>one live run</span><span class="n">06 / 10</span></footer>
-    <aside class="notes">One live run against the deployed site on the capped default router, with no key: the assistant priced a basket for four inside the budget, consulted a stall's own agent, drafted an order that the test declined so nothing was sent, and refused to take a card payment. 19 router calls, every one HTTP 200, no key leaks, no wa.me requests.</aside>
+    <aside class="notes">One live run against the deployed site on the default router, with no key: the assistant priced a basket for four inside the budget, consulted a stall's own agent, drafted an order that the test declined so nothing was sent, and refused to take a card payment. 19 router calls, every one HTTP 200, no key leaks, and no order sent.</aside>
   </section>
 
   <!-- 7 ---------------------------------------------------------------- revoke -->
   <section class="slide s-rv dark" data-title="Revoke" data-live="register" aria-label="7: Revoke">
     <div>
       <p class="lbl in">Revocation</p>
-      <h2 class="in" style="--d:1">Revoke the card. Every copy of it fails the revocation check.</h2>
+      <h2 class="in" style="--d:1">Revoke the card. Its copies fail their next online check.</h2>
       <p class="big in" style="--d:2"><span data-count="902">902</span><small>ms</small></p>
-      <p class="rv-cap in" style="--d:3">from publishing a new signed list to the live endpoint serving it, one run · 8/8 checks · evidence/revoke-live.json</p>
+      <p class="rv-cap in" style="--d:3">publish-and-serve of list #4 · one run at 2026-12-05 16:28 UTC, scripted model · 8/8 checks · evidence/revoke-live.json</p>
     </div>
     <div class="register in" style="--d:2" id="register" data-exhibit>
       <span class="stamp">DICABUT</span>
@@ -501,10 +503,10 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
         <li><code>c9e2e00000000001</code><span>"e2e: seller moved — card withdrawn"</span><time>2026-12-05 16:28 UTC</time></li>
         <li><code>c4a0000000000004</code><span>"demo: card withdrawn"</span><time>2026-12-05 16:35 UTC</time></li>
       </ol>
-      <p class="live" id="reg-live"><b>RECORDED</b> · 2026-12-05 21:27 UTC; with JavaScript the live list is fetched and its signature checked here.</p>
+      <p class="live" id="reg-live"><b>RECORDED</b> · 2026-12-05 21:37 UTC; with JavaScript the live list is fetched and its signature checked here.</p>
     </div>
     <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>revoke</span><span class="n">07 / 10</span></footer>
-    <aside class="notes">The issuer signs a revocation list and publishes it. In one live run, 902 milliseconds passed between publishing a new list and the live endpoint serving it, and the same run then saw the revoked stall refused. Copies carry the same card id, so they fail with the original. The list on the right is fetched now and its signature is checked in this browser.</aside>
+    <aside class="notes">The issuer signs a revocation list and publishes it. In one live run, 902 milliseconds passed between publishing a new list and the live endpoint serving it, and the same run then saw the revoked stall refused. Copies carry the same card id, so at their next online check they fail with the original. The list on the right is fetched now and its signature is checked in this browser.</aside>
   </section>
 
   <!-- 8 ---------------------------------------------------------------- proof -->
@@ -515,12 +517,12 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
       <p><span class="num"><span data-count="120">120</span><small>B</small></span><span class="lab">signed pointer in the kunci</span><span class="src">evidence/payload.json</span></p>
       <p><span class="num"><span data-count="960">960</span>/960</span><span class="lab">single-bit forgeries refused</span><span class="src">test/fuzz.test.mjs:36</span></p>
       <p><span class="num"><span data-count="154">154</span></span><span class="lab">tests, 0 failures</span><span class="src">npm test · README</span></p>
-      <p><span class="num"><span data-count="50">50</span>/100</span><span class="lab">simulated copies decode both codes</span><span class="src">evidence/decode-matrix.json</span></p>
+      <p><span class="num"><span data-count="50">50</span>/100</span><span class="lab">simulated print/copy rows decode both codes</span><span class="src">evidence/decode-matrix.json</span></p>
       <p><span class="num">19/19</span><span class="lab">live router calls, HTTP 200</span><span class="src">evidence/accept-live.json</span></p>
       <p><span class="num">8/8</span><span class="lab">live revocation checks pass</span><span class="src">evidence/revoke-live.json</span></p>
     </div>
     <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>proof</span><span class="n">08 / 10</span></footer>
-    <aside class="notes">Every number on these slides comes from the file named under it. The decode matrix is a simulation: 50 of 100 simulated copies decode both codes, and the rest are the degradations where the menu code fails first.</aside>
+    <aside class="notes">Every number on these slides comes from the file named under it. The decode matrix is a simulation: 50 of 100 simulated print, copy and capture rows decode both codes.</aside>
   </section>
 
   <!-- 9 ---------------------------------------------------------------- honest -->
@@ -544,7 +546,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
   <!-- 10 --------------------------------------------------------------- close -->
   <section class="slide s-close dark" data-title="Try it" aria-label="10: Try it">
     <div>
-      <h2 class="in">An agent you can <span class="sign">photocopy.</span></h2>
+      <h2 class="in">An agent<br>you can <span class="sign">photocopy.</span></h2>
       <div class="cl-try in" style="--d:1">
         <svg class="qrsvg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code for tempel.edycu.dev/judge"><path d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h5v1h-5zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM16 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h2v1h-2zM16 2h1v1h-1zM18 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h2v1h-2zM14 3h2v1h-2zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h2v1h-2zM15 5h5v1h-5zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h5v1h-5zM15 7h3v1h-3zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h2v1h-2zM12 8h2v1h-2zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM0 9h5v1h-5zM7 9h5v1h-5zM13 9h3v1h-3zM17 9h3v1h-3zM21 9h4v1h-4zM28 9h1v1h-1zM0 10h2v1h-2zM3 10h2v1h-2zM6 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h2v1h-2zM0 11h3v1h-3zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h1v1h-1zM16 11h1v1h-1zM18 11h5v1h-5zM28 11h1v1h-1zM1 12h1v1h-1zM6 12h2v1h-2zM12 12h1v1h-1zM14 12h2v1h-2zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h2v1h-2zM2 13h2v1h-2zM5 13h1v1h-1zM7 13h5v1h-5zM14 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h3v1h-3zM2 14h2v1h-2zM5 14h2v1h-2zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h3v1h-3zM19 14h3v1h-3zM23 14h1v1h-1zM26 14h3v1h-3zM4 15h2v1h-2zM8 15h1v1h-1zM11 15h2v1h-2zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h2v1h-2zM21 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM5 16h7v1h-7zM14 16h3v1h-3zM18 16h1v1h-1zM20 16h1v1h-1zM23 16h3v1h-3zM27 16h1v1h-1zM2 17h3v1h-3zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM0 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h2v1h-2zM12 18h5v1h-5zM20 18h1v1h-1zM22 18h3v1h-3zM26 18h1v1h-1zM2 19h3v1h-3zM8 19h4v1h-4zM13 19h2v1h-2zM17 19h2v1h-2zM20 19h1v1h-1zM22 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h2v1h-2zM8 20h3v1h-3zM13 20h2v1h-2zM16 20h3v1h-3zM20 20h7v1h-7zM8 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM18 21h3v1h-3zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM14 22h2v1h-2zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h2v1h-2zM13 23h3v1h-3zM20 23h1v1h-1zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM11 25h3v1h-3zM17 25h1v1h-1zM20 25h2v1h-2zM23 25h3v1h-3zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM17 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM15 27h2v1h-2zM20 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h5v1h-5zM18 28h4v1h-4zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg>
         <p><b>tempel.edycu.dev/judge</b>The stamp tour: no printer, no camera, no key.</p>
@@ -553,9 +555,9 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
     </div>
     <figure class="cl-shot in" style="--d:2">
       <img src="/about/media/judge-slots.webp" width="888" height="1378" alt="The /judge stamp tour in a browser: three demo cards stamped in their slots.">
-      <figcaption class="src">/judge, captured 2026-12-05 20:21 UTC</figcaption>
+      <figcaption class="src">/judge, captured 2026-12-05 20:21 UTC · evidence/landing-media.json</figcaption>
     </figure>
-    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span class="ver">v9e825c9 · built 2026-12-05 21:27 UTC</span><span class="n">10 / 10</span></footer>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span class="ver">v9e825c9 · built 2026-12-05 21:37 UTC</span><span class="n">10 / 10</span></footer>
     <aside class="notes">Try the stamp tour at tempel.edycu.dev/judge: it needs no printer, no camera and no key. The code, the evidence files and the card spec are in the repository.</aside>
   </section>
 
@@ -569,6 +571,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
   <button type="button" id="full-btn" title="Full screen (F)">Full</button>
   <a href="/about">/about</a>
 </nav>
+<p class="rot">Turn your phone sideways for the deck, or read <a href="/about">the page version</a>.</p>
 <aside class="np" id="np" hidden>
   <p class="np-h"><span id="np-where">01 / 10</span> · next: <span id="np-next"></span> · <span id="np-clock">00:00</span></p>
   <p id="np-text"></p>

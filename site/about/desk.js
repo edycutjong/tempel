@@ -68,7 +68,7 @@ export function rowsFor(v, pointerBytes) {
     if (r.ok) {
       if (c.id === "format") detail = `${v.form === "K" ? "/K/ link" : "T1 text"} · ${pointerBytes ?? "?"} bytes`;
       if (c.id === "signature") detail = `${v.issuer?.class === "pinned" ? "pinned" : v.issuer?.class || "?"} issuer · kid ${v.kid}`;
-      if (c.id === "validity") detail = v.exp ? `until ${wibDate(v.exp)}` : "in date";
+      if (c.id === "validity") detail = v.exp ? `until ${wibDate(v.exp)} WIB` : "in date";
       if (c.id === "revocation") detail = `list #${v.revocation?.seq ?? "?"} · signed · ${r.detail || "fresh"}`;
       if (c.id === "digest") detail = v.pointer?.digest ? `sha256 ${hex(v.pointer.digest, 4)}… = signed` : "matches";
     } else if (c.id === "revocation" && v.state === "revoked") {

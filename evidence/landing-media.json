@@ -1,0 +1,33 @@
+{
+ "about": "Where the images on /about and /pitch come from.",
+ "site/about/media/judge-slots.webp": {
+  "source": "https://tempel.edycu.dev/judge",
+  "captured_utc": "2026-12-05T20:21:10Z",
+  "viewport": "1280x900 @2x",
+  "action": "3 stamp-tour cards in order",
+  "model": "none (the tour sends no chat)"
+ },
+ "site/about/media/consent-card.webp": {
+  "source": "evidence/p1b/meja-basket.png",
+  "crop_px": [
+   808,
+   556,
+   1322,
+   742
+  ],
+  "run": "scripted-model end-to-end run (header: LLM active, requested: scripted/model)"
+ },
+ "site/about/media/runtime-consent.webp": {
+  "source": "evidence/p1b/meja-basket.png",
+  "crop_px": [
+   800,
+   236,
+   1418,
+   740
+  ],
+  "run": "scripted-model end-to-end run (header: LLM active, requested: scripted/model)"
+ },
+ "site/about/media/s-*.webp, t-*.webp": {
+  "source": "site/judge/cards/*.png, resized for display; the pages decode the PNGs themselves"
+ }
+}

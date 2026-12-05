@@ -74,7 +74,7 @@ code,.mono{font-family:var(--font-data);font-weight:700}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(200,201,194,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(200,201,194,.55) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 60%,transparent 100%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,60px);align-items:start}
 .copy{padding-top:clamp(4px,2vw,30px)}
-h1{font-size:clamp(34px,4.75vw,68px);line-height:.98;margin:20px 0 24px}
+h1{font-size:clamp(34px,4.45vw,64px);line-height:.98;margin:20px 0 24px;text-wrap:balance}
 h1 .sign{display:inline-block;background:var(--ink);color:var(--paper);padding:.04em .2em .12em;margin-top:.1em;transform:rotate(-1.2deg);box-shadow:5px 6px 0 rgba(28,28,26,.16);white-space:nowrap}
 .sub{max-width:35em;color:#2c2d2a;margin:0}
 .sub b{font-weight:800;color:var(--ink)}
@@ -121,12 +121,12 @@ h1 .sign{display:inline-block;background:var(--ink);color:var(--paper);padding:.
 .checks .st{grid-row:span 2;align-self:start;font:700 12px/1 var(--font-data);letter-spacing:.05em;border:1.5px solid currentColor;padding:4px 0;text-align:center}
 .checks .nm{font:800 13px/1.25 var(--font-body);letter-spacing:.02em}
 .checks .nm i{font-style:normal;font-weight:400;color:var(--muted)}
-.checks .dt{font:400 12.5px/1.35 var(--font-data);color:#3b3c38;overflow-wrap:anywhere;min-height:1.35em}
+.checks .dt{font:400 13.5px/1.35 var(--font-data);color:#3b3c38;overflow-wrap:anywhere;min-height:1.35em}
 .checks li[data-status="fail"] .st,.checks li[data-status="fail"] .dt{color:var(--revoked)}
 .checks li[data-status="skip"] .st,.checks li[data-status="skip"] .dt,.checks li[data-status="wait"] .st{color:var(--before)}
 .verdict{font:700 13.5px/1.35 var(--font-data);margin:9px 0 0;min-height:1.35em}
 .verdict[data-tone="revoked"]{color:var(--revoked)}
-.live{font:400 11.5px/1.45 var(--font-data);color:var(--muted);margin:6px 0 0}
+.live{font:400 12.5px/1.45 var(--font-data);color:var(--muted);margin:6px 0 0}
 .live b{color:var(--ink);letter-spacing:.06em}
 .js .desk:not([data-run]) .slot svg,.js .desk:not([data-run]) .checks .st,.js .desk:not([data-run]) .verdict{visibility:hidden}
 .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
@@ -210,7 +210,9 @@ h1 .sign{display:inline-block;background:var(--ink);color:var(--paper);padding:.
 .term li{white-space:pre-wrap;overflow-wrap:anywhere}
 .term li.h{color:#A9AAA2}
 .term li.q{color:#fff;font-weight:700;margin-top:10px}
-.term li.c{color:#C9C9F0}
+.term li.c{color:#D8D9D2}
+.vis.shot{position:relative}
+.shot .rec{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--paper);font:700 10.5px/1 var(--font-data);letter-spacing:.08em;padding:5px 7px}
 .term li.ok{color:#fff;margin-top:10px;border-top:1px dashed #5a5b54;padding-top:10px}
 .term.replay li{visibility:hidden}
 .term.replay li.on{visibility:visible}
@@ -329,7 +331,7 @@ footer a{color:#E9EAE4}
     <div class="copy">
       <p class="lbl">Open Agentic Web Challenge · an agent you can photocopy</p>
       <h1 id="h1">The stall has no website. Its photocopy <span class="sign">speaks for it.</span></h1>
-      <p class="sub">A food stall in Jakarta has a laminated sign, not a domain. Tempel prints its agent onto a signed A5 sheet: a <b>120-byte</b> pointer and the menu, in two QR codes. Any legible copy verifies from its own bytes, <b>five checks</b> in code, and the sponsor runtime runs the seller's agent. <b>The seller runs no server.</b></p>
+      <p class="sub">A food stall in Jakarta has a laminated sign, not a domain. Tempel puts its agent on a signed A5 sheet: a <b>120-byte</b> pointer and the menu, in two QR codes. A legible copy carries the same signed bytes, run through <b>five checks</b> in code, and the sponsor runtime runs the seller's agent. <b>The seller runs no server.</b></p>
       <div class="cta">
         <a class="btn k" href="https://github.com/edycutjong/tempel">View on GitHub</a>
         <a class="btn" href="/pitch">Pitch deck</a>
@@ -353,12 +355,12 @@ footer a{color:#E9EAE4}
             <ol class="checks" id="checks">
               <li data-id="format" data-status="pass"><b class="st">LULUS</b><span class="nm">FORMAT <i>format</i></span><span class="dt">/K/ link · 120 bytes</span></li>
               <li data-id="signature" data-status="pass"><b class="st">LULUS</b><span class="nm">TANDA TANGAN <i>signature</i></span><span class="dt">pinned issuer · kid 5a42fa3a</span></li>
-              <li data-id="validity" data-status="pass"><b class="st">LULUS</b><span class="nm">MASA BERLAKU <i>validity</i></span><span class="dt">until 2027-06-03</span></li>
+              <li data-id="validity" data-status="pass"><b class="st">LULUS</b><span class="nm">MASA BERLAKU <i>validity</i></span><span class="dt">until 2027-06-03 WIB</span></li>
               <li data-id="revocation" data-status="pass"><b class="st">LULUS</b><span class="nm">PENCABUTAN <i>revocation</i></span><span class="dt">list #5 · signed · fresh</span></li>
               <li data-id="digest" data-status="pass"><b class="st">LULUS</b><span class="nm">ISI <i>contents digest</i></span><span class="dt">sha256 1dd855a1… = signed</span></li>
             </ol>
             <p class="verdict" id="verdict" data-tone="after">SESUAI ASLINYA · matches the original · Tempel Demo Issuer (operated by the builder)</p>
-            <p class="live" id="live"><b>RECORDED</b> · 2026-12-05 21:22 UTC by the page generator (Node, paper-peer, live list #5). With JavaScript on, this page checks the sheet again in your browser.</p>
+            <p class="live" id="live"><b>RECORDED</b> · 2026-12-05 21:37 UTC by the page generator (Node, paper-peer, live list #5). With JavaScript on, this page checks the sheet again in your browser.</p>
           </div>
         </div>
       </div>
@@ -379,7 +381,7 @@ footer a{color:#E9EAE4}
   <div class="wrap">
     <p class="rc"><span class="num"><span data-count="120">120</span> <small>B</small></span><span class="lab">signed pointer in the kunci QR</span><span class="src">evidence/payload.json</span></p>
     <p class="rc"><span class="num"><span data-count="960">960</span>/960</span><span class="lab">single-bit forgeries refused</span><span class="src">test/fuzz.test.mjs:36</span></p>
-    <p class="rc"><span class="num"><span data-count="902">902</span> <small>ms</small></span><span class="lab">new revocation list served live, one run</span><span class="src">evidence/revoke-live.json</span></p>
+    <p class="rc"><span class="num"><span data-count="902">902</span> <small>ms</small></span><span class="lab">publish-and-serve of revocation list #4, one run</span><span class="src">evidence/revoke-live.json</span></p>
     <p class="rc"><span class="num"><span data-count="154">154</span></span><span class="lab">tests, 0 failures</span><span class="src">npm test · README</span></p>
   </div>
 </section>
@@ -404,14 +406,14 @@ footer a{color:#E9EAE4}
         <li><button type="button" data-f="flags" data-name="FLAGS" data-v="0x06" data-m="mirror index 1, bundle printed on the paper" aria-pressed="false">FLAGS <small>1</small></button></li>
         <li><button type="button" data-f="kid" data-name="KEY ID" data-v="5a42fa3a" data-m="Tempel Demo Issuer (operated by the builder), pinned in /trust/issuers.json" aria-pressed="false">KEY ID <small>4</small></button></li>
         <li><button type="button" data-f="card" data-name="CARD ID" data-v="c1a0000000000001" data-m="this card; a revocation names it" aria-pressed="false">CARD ID <small>8</small></button></li>
-        <li><button type="button" data-f="iat" data-name="ISSUED" data-v="2026-12-05" data-m="unix 1796403600" aria-pressed="false">ISSUED <small>4</small></button></li>
-        <li><button type="button" data-f="exp" data-name="EXPIRES" data-v="2027-06-03" data-m="unix 1811955600; at most 400 days after issue" aria-pressed="false">EXPIRES <small>4</small></button></li>
+        <li><button type="button" data-f="iat" data-name="ISSUED" data-v="2026-12-05 WIB" data-m="unix 1796403600" aria-pressed="false">ISSUED <small>4</small></button></li>
+        <li><button type="button" data-f="exp" data-name="EXPIRES" data-v="2027-06-03 WIB" data-m="unix 1811955600; at most 400 days after issue" aria-pressed="false">EXPIRES <small>4</small></button></li>
         <li><button type="button" data-f="caps" data-name="CAPABILITIES" data-v="31" data-m="offer · hours · order_wa · location · preorder" aria-pressed="false">CAPABILITIES <small>2</small></button></li>
         <li><button type="button" data-f="digest" data-name="DIGEST" data-v="1dd855a1…" data-m="SHA-256 of the 330-byte isi bundle (menu, hours, WhatsApp number)" aria-pressed="false">DIGEST <small>32</small></button></li>
         <li><button type="button" data-f="sig" data-name="SIGNATURE" data-v="64 bytes" data-m="ECDSA P-256 by the issuer over the 56 bytes before it" aria-pressed="false">SIGNATURE <small>64</small></button></li>
       </ul>
       <p class="readout" id="field-readout" aria-live="polite"><b>FIELD</b> · point at a field</p>
-      <p class="livenote" id="bytes-live"><b>RECORDED</b> · table written by the page generator from C1's kunci (2026-12-05 21:22 UTC).</p>
+      <p class="livenote" id="bytes-live"><b>RECORDED</b> · table written by the page generator from C1's kunci (2026-12-05 21:37 UTC).</p>
     </div>
   </div>
 </section>
@@ -444,7 +446,7 @@ footer a{color:#E9EAE4}
       </article>
       <article class="sh">
         <span class="step">04 · Lapak · run</span>
-        <div class="vis shot"><img src="/about/media/consent-card.webp" alt="The runtime's consent card: Ask Sate Ayam Pak Darto (DEMO)'s own agent? Card c2a0000000000002, issuer Tempel Demo Issuer, runs from the verified card's own bytes, pinned in this browser. Allowed once." width="514" height="186" loading="lazy"></div>
+        <div class="vis shot"><img src="/about/media/consent-card.webp" alt="The runtime's consent card: Ask Sate Ayam Pak Darto (DEMO)'s own agent? Card c2a0000000000002, issuer Tempel Demo Issuer, runs from the verified card's own bytes, pinned in this browser. Allowed once." width="514" height="186" loading="lazy"><span class="rec">RECORDED · SCRIPTED-MODEL RUN</span></div>
         <h3>The seller's agent, from paper</h3>
         <p>The sponsor runtime materialises the stall's agent from the verified bytes, behind a consent card. A Service Worker pins those bytes: the seller runs no server.</p>
         <span class="chip">agentify-website runtime · unmodified</span>
@@ -457,9 +459,9 @@ footer a{color:#E9EAE4}
           <div><span>4× es teh manis</span><span>Rp16.000</span></div>
           <div class="t"><span>TOTAL · budget Rp150.000</span><span>Rp136.000</span></div>
         </div></div>
-        <h3>Three stalls, one basket</h3>
+        <h3>Three cards, one basket</h3>
         <p>pasar asks up to three stalls, kasir totals in code, and an order goes only to the number on the signed card, after the runtime's confirm.</p>
-        <span class="chip">google/gemini-3.7-flash · capped router</span>
+        <span class="chip">google/gemini-3.7-flash · default router, best-effort cap</span>
       </article>
       <article class="sh">
         <span class="step">06 · Dicabut · revoke</span>
@@ -477,7 +479,7 @@ footer a{color:#E9EAE4}
     <h2 id="run-h">One live run, no key <span class="tag">two recordings, two times</span></h2>
     <figure class="shot">
       <img src="/about/media/judge-slots.webp" alt="The stamp tour on tempel.edycu.dev/judge: three cards in hand. Nasi Uduk Bu Sari (DEMO) stamped SESUAI ASLINYA; an unknown card stamped TIDAK DIKENAL, issuer not in the trust list; Bakso Pak Min (DEMO) struck through and stamped DICABUT, demo: card withdrawn." width="888" height="1378" loading="lazy">
-      <figcaption>The stamp tour at /judge, captured 2026-12-05 20:21 UTC from the live site: three sheets, three verdicts. No model is involved.</figcaption>
+      <figcaption>The stamp tour at /judge, captured 2026-12-05 20:21 UTC from the live site (evidence/landing-media.json): three sheets, three verdicts. No model is involved.</figcaption>
     </figure>
     <div>
       <div class="term">
@@ -498,7 +500,7 @@ footer a{color:#E9EAE4}
           <li class="ok">google/gemini-3.7-flash · router calls 19, every status 200 · key leaks 0 · wa.me requests 0</li>
         </ol>
       </div>
-      <p class="termcap">Excerpt of one real run through the site's own capped router: lines selected and shortened (…), none reordered; Q1 omitted. The run's last turn was a refusal, as it should be.</p>
+      <p class="termcap">Excerpt of one real run through the site's own default router (best-effort cap): lines selected and shortened (…), none reordered; Q1 omitted. The run's last turn was a refusal, as it should be.</p>
     </div>
   </div>
 </section>
@@ -508,8 +510,8 @@ footer a{color:#E9EAE4}
     <div>
       <p class="lbl">Daftar pencabutan · revocation</p>
       <h2 id="revoke-h">One withdrawal. Every copy refused.</h2>
-      <p class="lede">Copies cannot be recalled, so the issuer withdraws the card instead: a new list, signed with the same key as its cards. Tempel fetches it, checks the signature, and refuses that card everywhere, copies included.</p>
-      <div class="bigms"><b>902 ms</b><span>from publishing a new list to the live endpoint serving it, in one run; the same run then saw the bound stall refused (8 / 8 checks, evidence/revoke-live.json).</span></div>
+      <p class="lede">Copies cannot be recalled, so the issuer withdraws the card instead: a new list, signed with the same key as its cards. Tempel fetches it, checks the signature, and refuses that card, and every copy of it, at its next online check.</p>
+      <div class="bigms"><b>902 ms</b><span>publish-and-serve of list #4 in one run at 2026-12-05 16:28 UTC (scripted model); the same run then saw the bound stall refused (8 / 8 checks, evidence/revoke-live.json).</span></div>
     </div>
     <div class="register" id="register">
       <span class="stamp" aria-hidden="true">DICABUT</span>
@@ -525,7 +527,7 @@ footer a{color:#E9EAE4}
         <li><code>c9e2e00000000001</code><span>"e2e: seller moved — card withdrawn"</span><time>2026-12-05 16:28 UTC</time></li>
         <li><code>c4a0000000000004</code><span>"demo: card withdrawn"</span><time>2026-12-05 16:35 UTC</time></li>
       </ol>
-      <p class="livenote" id="reg-live"><b>RECORDED</b> · fetched by the page generator at 2026-12-05 21:22 UTC; with JavaScript on, this page fetches the list again and checks its signature.</p>
+      <p class="livenote" id="reg-live"><b>RECORDED</b> · fetched by the page generator at 2026-12-05 21:37 UTC; with JavaScript on, this page fetches the list again and checks its signature.</p>
     </div>
   </div>
 </section>
@@ -550,7 +552,7 @@ footer a{color:#E9EAE4}
       <h2 id="faq-h">Questions a judge would ask</h2>
     </div>
     <div class="qa">
-      <details><summary>Do I need a key, a camera or a printer to try it?</summary><p>No. The stamp tour at /judge runs on deck images that go through the same decoder as a phone camera, and it calls no model. Chat uses the site's capped default router, or your own key.</p></details>
+      <details><summary>Do I need a key, a camera or a printer to try it?</summary><p>No. The stamp tour at /judge runs on deck images that go through the same decoding function as the camera path (no phone has been measured yet), and it calls no model. Chat uses the site's capped default router, or your own key.</p></details>
       <details><summary>What is simulated or scripted?</summary><p>The print and copy matrix is a canvas simulation (50 of 100 rows decode both codes). The end-to-end suites use a scripted model. The default-router run above is real: one run each on Chromium and WebKit. No real seller has used Tempel yet.</p></details>
       <details><summary>Does it work offline?</summary><p>Verifying needs only the paper's bytes and the pinned issuer keys, which the Service Worker keeps. Offline, the last saved revocation list is read but never final, so ordering is refused. Tested in desktop Chromium; WebKit's offline reload fails.</p></details>
       <details><summary>What stops a forged card, or a photocopy of one?</summary><p>A copy of a genuine card is genuine; a forgery needs the issuer's private key. A look-alike signed with another key is TIDAK DIKENAL, an edited price breaks the digest, and all 960 single-bit flips of the pointer are refused. Try them on the desk above.</p></details>
