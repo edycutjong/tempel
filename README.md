@@ -34,7 +34,7 @@ Screenshots from the end-to-end runs are in [`evidence/p1b/`](evidence/p1b) (for
 
 ### The Problem
 
-The open agentic web finds a peer by an HTTPS URL, so the directories in this event crawl domains. A food cart with a
+The open agentic web finds a peer by an HTTPS URL, so the directories we read (Gatehouse, Pinned) work from URLs that are already published. A food cart with a
 laminated sign and a QR sticker has no domain and is invisible to every agent. The sticker itself has no integrity either:
 swapping it silently redirects buyers. The sponsor spec leaves the binding open on purpose ("does not prescribe how a
 runtime obtains a missing binding", §3.3), and the reference runtime has no network-hash check (`site/runtime/engine.js:224` applies integrity only to coded tools).
@@ -81,7 +81,7 @@ flowchart LR
   K -.->|mirror miss → scan isi| M
   V --> SW --> RT
   RT --> L
-  RT -->|confirm, then wa.me| WA[Seller's verified WhatsApp number]
+  RT -->|confirm, then wa.me| WA[Seller's signed WhatsApp number]
 ```
 
 | Layer | What | Where |
