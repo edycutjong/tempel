@@ -1,0 +1,11 @@
+{
+  "what": "Live probe of the default router's per-device cap (limit 60/day), one cookie jar, sequential curl POSTs of {\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"max_tokens\":1} to https://tempel.edycu.dev/api/llm/chat/completions",
+  "ran_at": "2026-12-05T17:52Z",
+  "sequential_calls_sent": 62,
+  "http_200_returned": 62,
+  "call_63_status": 429,
+  "call_63_body_starts": "You've used today's free assistant requests on this device.",
+  "quota_endpoint_after": { "left": 0, "perDevice": 60 },
+  "reading": "The cap bit, but 2 calls beyond the limit were admitted: the Runtime Cache counter is get-then-set and eventually consistent, so it is a best-effort fence. api/_caps.js and test/router-caps.test.mjs (parallel-burst test) say so. The only hard spend ceiling is the Otari key's own limit in the Otari dashboard.",
+  "recorded_by": "hand-copied from the terminal output of that run; the run itself is not scripted"
+}

@@ -258,7 +258,7 @@ try {
 }
 
 // ---- S4: be the issuer; compose 3 card peers; per-card consent; revoke mid-session; send -----
-if (ENGINE !== "chromium") skipped.push({ id: "S4", reason: "scripted-model section did not run under " + ENGINE + " in this harness (0 router calls reached the Playwright route; a cross-origin fetch to the Otari origin errors in the page; not diagnosed further). The model path in this engine is covered by the live default-router run, evidence/accept-live-" + ENGINE + ".json" });
+if (ENGINE !== "chromium") skipped.push({ id: "S4", reason: "scripted-model section did not run under " + ENGINE + " in this harness (0 router calls reached the Playwright route; a cross-origin fetch to the Otari origin errors in the page; not diagnosed further). Not covered under " + ENGINE + ": mid-session revoke and the confirmed send. Chat, consent and a declined send are covered only by the live default-router run, evidence/accept-live-" + ENGINE + ".json when that file exists" });
 else try {
   const s = await session({ scripted: true });
   const page = await s.ctx.newPage();
@@ -436,7 +436,7 @@ try {
 }
 
 // ---- S6: real demo deck on "/" — A8 tampered mirror: the runtime runs the pinned verified bytes ---
-if (ENGINE !== "chromium") skipped.push({ id: "S6", reason: "scripted-model section did not run under " + ENGINE + " in this harness (0 router calls reached the Playwright route; a cross-origin fetch to the Otari origin errors in the page; not diagnosed further). The model path in this engine is covered by the live default-router run, evidence/accept-live-" + ENGINE + ".json" });
+if (ENGINE !== "chromium") skipped.push({ id: "S6", reason: "scripted-model section did not run under " + ENGINE + " in this harness (0 router calls reached the Playwright route; a cross-origin fetch to the Otari origin errors in the page; not diagnosed further). Not covered under " + ENGINE + ": mid-session revoke and the confirmed send. Chat, consent and a declined send are covered only by the live default-router run, evidence/accept-live-" + ENGINE + ".json when that file exists" });
 else try {
   const s = await session({ scripted: true });
   let tamperedHits = 0;

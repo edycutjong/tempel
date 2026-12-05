@@ -79,3 +79,27 @@ test("ip helpers: hash is keyed, forwarded header precedence", () => {
   assert.equal(clientIp({ "x-forwarded-for": "9.9.9.9, 1.1.1.1" }), "9.9.9.9");
   assert.equal(clientIp({ "x-vercel-forwarded-for": "5.5.5.5", "x-forwarded-for": "9.9.9.9" }), "5.5.5.5");
 });
+
+test("checkBody: unknown or missing roles are refused", () => {
+  assert.equal(checkBody(JSON.stringify({ messages: [{ role: "root", content: "x" }] })).status, 400);
+  assert.equal(checkBody(JSON.stringify({ messages: [{ content: "x" }] })).status, 400);
+  assert.equal(checkBody(JSON.stringify({ messages: [null] })).status, 400);
+  assert.ok(checkBody(JSON.stringify({ messages: [{ role: "system", content: "s" }, { role: "user", content: "u" }, { role: "assistant", content: "a" }, { role: "tool", content: "t" }] })).ok);
+});
+
+test("parallel burst inside one instance is serialised: exactly the cap is admitted", async () => {
+  const m = new Map();
+  const slow = { get: async (k) => { await new Promise((r) => setTimeout(r, 5)); return m.get(k) ?? null; }, set: async (k, n) => { await new Promise((r) => setTimeout(r, 5)); m.set(k, n); } };
+  const lim = { ...LIMITS, session: 5 };
+  const rs = await Promise.all(Array.from({ length: 20 }, () => admit(slow, { sessionId: "p", ipHash: "q", now: T, limits: lim })));
+  assert.equal(rs.filter((r) => r.ok).length, 5);
+  assert.equal(rs.filter((r) => !r.ok && r.reason === "session").length, 15);
+});
+
+test("parallel burst ACROSS instances (separate local reservations, shared slow store) overshoots: the documented limit", async () => {
+  const m = new Map();
+  const mk = () => ({ get: async (k) => { await new Promise((r) => setTimeout(r, 5)); return m.get(k) ?? null; }, set: async (k, n) => { await new Promise((r) => setTimeout(r, 5)); m.set(k, n); } });
+  const lim = { ...LIMITS, session: 5 };
+  const rs = await Promise.all(Array.from({ length: 20 }, () => admit(mk(), { sessionId: "p", ipHash: "q", now: T, limits: lim })));
+  assert.ok(rs.filter((r) => r.ok).length > 5, "separate instances do not see each other until the store converges");
+});

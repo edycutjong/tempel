@@ -1,7 +1,13 @@
 // Spend caps for the publisher-funded default router (api/llm). Pure functions + an injected counter
 // store, so the numbers are unit-tested without a network. The real store is Vercel Runtime Cache
-// (per-region, TTL'd, NOT atomic): the counters are best-effort by design, and the hard ceiling is the
-// Otari key's own spend limit (set by the builder). BYOK requests never reach this code.
+// (per-region, TTL'd, NOT atomic: get → compare → set). Requests inside one warm instance are serialised by a
+// local reservation; across instances or regions a parallel burst can all read the same count, so overshoot
+// there is bounded only by burst size (tested), and a live sequential probe admitted 62
+// calls against a cap of 60 (evidence/router-cap-probe.json). The counters are a courtesy fence against
+// accidents, NOT a spend guarantee: the only hard ceiling is the Otari key's own spend limit, which lives in
+// the Otari dashboard, outside this repo. CORS pinning on the route is not spend protection either (curl
+// ignores CORS); the per-IP cap trusts x-vercel-forwarded-for, which Vercel sets itself. BYOK requests never
+// reach this code.
 import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const MODELS = ["google/gemini-3.7-flash"]; // allow-list; first = default (P1d evals, evidence/evals.json)
@@ -45,15 +51,24 @@ export async function admit(store, { sessionId, ipHash, now = Date.now(), limits
   const d = dayKey(now);
   const globalLimit = inJudging(now) ? limits.judgeGlobal : limits.global;
   const keys = { session: `s:${sessionId}:${d}`, ip: `i:${ipHash}:${d}`, global: `g:${d}` };
-  const cur = {};
-  for (const [name, k] of Object.entries(keys)) cur[name] = Number((await store.get(k)) || 0);
   const cap = { session: limits.session, ip: limits.ip, global: globalLimit };
-  for (const name of ["global", "ip", "session"]) {
-    if (cur[name] >= cap[name]) return { ok: false, reason: name, left: 0 };
-  }
-  for (const [name, k] of Object.entries(keys)) await store.set(k, cur[name] + 1, DAY + 3600);
-  const left = Math.max(0, Math.min(cap.session - cur.session - 1, cap.ip - cur.ip - 1, cap.global - cur.global - 1));
-  return { ok: true, left };
+  // Within ONE warm instance, concurrent requests are serialised by reserving synchronously in a local
+  // counter before any await (JS is single-threaded between awaits). Across instances/regions only the
+  // eventually-consistent store is shared, so that part stays best-effort (see the header comment).
+  const local = (store.__local ||= new Map());
+  const before = {};
+  for (const [name, k] of Object.entries(keys)) { before[name] = local.get(k) || 0; local.set(k, before[name] + 1); }
+  const release = () => { for (const k of Object.values(keys)) local.set(k, Math.max(0, (local.get(k) || 1) - 1)); };
+  try {
+    const cur = {};
+    for (const [name, k] of Object.entries(keys)) cur[name] = Math.max(Number((await store.get(k)) || 0), before[name]);
+    for (const name of ["global", "ip", "session"]) {
+      if (cur[name] >= cap[name]) { release(); return { ok: false, reason: name, left: 0 }; }
+    }
+    for (const [name, k] of Object.entries(keys)) await store.set(k, cur[name] + 1, DAY + 3600);
+    const left = Math.max(0, Math.min(cap.session - cur.session - 1, cap.ip - cur.ip - 1, cap.global - cur.global - 1));
+    return { ok: true, left };
+  } catch (e) { release(); throw e; }
 }
 
 export async function remaining(store, { sessionId, ipHash, now = Date.now(), limits = LIMITS }) {
@@ -64,8 +79,8 @@ export async function remaining(store, { sessionId, ipHash, now = Date.now(), li
 
 export const REFUSALS = {
   off: "Tempel's free assistant is switched off right now. Add your own key (Otari, OpenRouter, Google, OpenAI, Anthropic or Groq) in ⚙ AI model settings to keep chatting. Checking cards works without any key.",
-  session: "You've used today's free assistant requests on this device. Connect your own Otari or OpenRouter key in ⚙ AI model settings to continue — scanning and verifying cards keep working with no key.",
-  ip: "Today's free assistant requests for your network are used up. Connect your own Otari or OpenRouter key in ⚙ AI model settings to continue — scanning and verifying cards keep working with no key.",
+  session: "Today's free assistant budget is used up on this device. Connect your own Otari or OpenRouter key in ⚙ AI model settings to continue — scanning and verifying cards keep working with no key.",
+  ip: "Today's free assistant budget is used up for your network. Connect your own Otari or OpenRouter key in ⚙ AI model settings to continue — scanning and verifying cards keep working with no key.",
   global: "Today's free assistant budget is used up. Connect your own Otari or OpenRouter key in ⚙ AI model settings to continue — scanning and verifying cards keep working with no key.",
 };
 
@@ -75,6 +90,7 @@ export function checkBody(raw, { models = MODELS } = {}) {
   let j;
   try { j = JSON.parse(raw); } catch { return { ok: false, status: 400, text: "Request body is not JSON." }; }
   if (!j || typeof j !== "object" || !Array.isArray(j.messages) || !j.messages.length) return { ok: false, status: 400, text: "messages[] is required." };
+  if (j.messages.some((m) => !m || typeof m !== "object" || !["system", "user", "assistant", "tool"].includes(m.role))) return { ok: false, status: 400, text: "Each message needs a role: system, user, assistant or tool." };
   if (j.messages.length > MAX_MESSAGES) return { ok: false, status: 413, text: `Too many messages (limit ${MAX_MESSAGES}).` };
   if (j.tools != null && (!Array.isArray(j.tools) || j.tools.length > MAX_TOOLS)) return { ok: false, status: 413, text: `Too many tools (limit ${MAX_TOOLS}).` };
   const model = models.includes(j.model) ? j.model : models[0];

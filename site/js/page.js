@@ -476,20 +476,35 @@ async function directSend(label) {
 // ---------------------------------------------------------------- boot
 
 // "Free requests left" for the site-paid default router (api/llm). Own-key chats do not use it.
+// Refreshed on a timer and right after each chat call (the router answers with X-Tempel-Free-Left).
+let quotaBusy = false;
 async function refreshQuota() {
   const p = $("#free-left");
-  if (!p || !navigator.onLine || document.hidden) return;
+  if (!p || quotaBusy || !navigator.onLine || document.hidden) return;
+  quotaBusy = true;
   try {
     const r = await fetch("/api/llm/quota", { cache: "no-store" });
     if (!r.ok) return;
     const q = await r.json();
     if (typeof q.left !== "number") return;
     p.hidden = false;
-    p.textContent = q.left > 0
-      ? `Free assistant: ${q.left} of ${q.perDevice} requests left today on this device (your own key in ⚙ does not use them).`
-      : "Free assistant used up for today — connect your own Otari or OpenRouter key in ⚙. Scanning and verifying still work.";
-  } catch { /* the quota line is a courtesy; the router itself is the gate */ }
+    p.replaceChildren();
+    if (q.left > 0) {
+      p.append(`Free assistant: ${q.left} requests left today (your own key in ⚙ does not use them).`);
+    } else {
+      p.append("Today's free assistant budget is used up — ");
+      const b = el("button", "connect your own Otari or OpenRouter key", "btn btn-small btn-ghost", { type: "button" });
+      b.addEventListener("click", () => document.querySelector("[data-ns-slot='settings']")?.scrollIntoView({ behavior: "smooth" }));
+      p.append(b, " Scanning and verifying still work.");
+    }
+  } catch { /* the quota line is a courtesy; the router itself is the gate */ } finally { quotaBusy = false; }
 }
+try {
+  let t = null;
+  new PerformanceObserver((list) => {
+    if (list.getEntries().some((e) => /\/api\/llm\/chat\//.test(e.name))) { clearTimeout(t); t = setTimeout(refreshQuota, 400); }
+  }).observe({ type: "resource", buffered: false });
+} catch { /* older engines: the 10 s timer still updates the line */ }
 
 async function main() {
   market = await App.ready;

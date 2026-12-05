@@ -7,9 +7,13 @@
 import { getCache } from "@vercel/functions";
 import { MODELS, LIMITS, REFUSALS, admit, remaining, checkBody, readSession, signSession, newSessionId, hashIp, clientIp } from "../_caps.js";
 
+// One wrapper per warm instance, so the in-instance reservation map in admit() persists across requests.
+let shared = null;
 const store = () => {
+  if (shared) return shared;
   const c = getCache({ namespace: "tempel-llm" });
-  return { get: (k) => c.get(k), set: (k, n, ttl) => c.set(k, n, { ttl, name: "" }) };
+  shared = { get: (k) => c.get(k), set: (k, n, ttl) => c.set(k, n, { ttl, name: "" }) };
+  return shared;
 };
 
 function text(res, status, body, extra = {}) {
@@ -28,6 +32,8 @@ async function readRaw(req) {
 }
 
 export default async function handler(req, res) {
+  // Browsers only: other origins cannot read the reply. This is NOT spend protection (curl ignores CORS);
+  // the caps in api/_caps.js and the Otari key's own limit are.
   res.setHeader("Access-Control-Allow-Origin", "https://tempel.edycu.dev");
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Expose-Headers", "X-Tempel-Free-Left");

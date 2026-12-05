@@ -36,7 +36,7 @@ body { margin: 0; font: 18px/1.5 var(--font-body); color: var(--ink); background
 
 /* Top bar */
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 14px 24px; border-bottom: 1px solid var(--rule); background: var(--paper); }
-.wordmark { font: 400 34px/1 var(--font-display); color: var(--ink); text-decoration: none; letter-spacing: .01em; }
+.wordmark { display: inline-block; font: 400 34px/1 var(--font-display); color: var(--ink); text-decoration: none; letter-spacing: .01em; }
 .bar-tag { margin: 0; flex: 1 1 260px; color: var(--muted); font-size: 15px; }
 .bar-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .bar-nav a { color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
@@ -238,8 +238,8 @@ body #agent-app {
 
 /* ---- Interaction feedback (P1d interaction-qa): every pointer target answers the hover, on the shared
    timing, never colour alone. Outline focus ring is the global :focus-visible above. */
-.wordmark, .bar-nav a, .skip { transition: color .12s ease-out, text-decoration-color .12s ease-out, letter-spacing .12s ease-out; }
-.wordmark:hover { letter-spacing: .04em; }
+.wordmark, .bar-nav a, .skip { transition: color .12s ease-out, text-decoration-color .12s ease-out, transform .12s ease-out; }
+.wordmark:hover { transform: translateY(-1px); }
 .bar-nav a { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; }
 .bar-nav a:hover { text-decoration-color: var(--ink); }
 summary { cursor: pointer; transition: background-color .12s ease-out, box-shadow .12s ease-out; }
@@ -254,5 +254,5 @@ input[type="checkbox"]:hover, input[type="radio"]:hover { outline: 2px solid var
 #agent-app button:not(:disabled):active { transform: translate(1px, 1px); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   .wordmark, .bar-nav a, summary, input, textarea, select, #agent-app button { transition: none; }
-  .wordmark:hover, #agent-app button:not(:disabled):hover, #agent-app button:not(:disabled):active { transform: none; letter-spacing: .01em; }
+  .wordmark:hover, #agent-app button:not(:disabled):hover, #agent-app button:not(:disabled):active { transform: none; }
 }
