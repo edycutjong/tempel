@@ -239,7 +239,7 @@ body #agent-app {
 /* ---- Interaction feedback (P1d interaction-qa): every pointer target answers the hover, on the shared
    timing, never colour alone. Outline focus ring is the global :focus-visible above. */
 .wordmark, .bar-nav a, .skip { transition: color .12s ease-out, text-decoration-color .12s ease-out, transform .12s ease-out; }
-.wordmark:hover { transform: translateY(-1px); }
+.wordmark:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .bar-nav a { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; }
 .bar-nav a:hover { text-decoration-color: var(--ink); }
 summary { cursor: pointer; transition: background-color .12s ease-out, box-shadow .12s ease-out; }
@@ -254,5 +254,5 @@ input[type="checkbox"]:hover, input[type="radio"]:hover { outline: 2px solid var
 #agent-app button:not(:disabled):active { transform: translate(1px, 1px); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   .wordmark, .bar-nav a, summary, input, textarea, select, #agent-app button { transition: none; }
-  .wordmark:hover, #agent-app button:not(:disabled):hover, #agent-app button:not(:disabled):active { transform: none; }
+  #agent-app button:not(:disabled):hover, #agent-app button:not(:disabled):active { transform: none; }
 }

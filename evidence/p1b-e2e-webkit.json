@@ -3,16 +3,16 @@
   "skipped": [
     {
       "id": "S4",
-      "reason": "scripted-model section did not run under webkit in this harness (0 router calls reached the Playwright route; a cross-origin fetch to the Otari origin errors in the page; not diagnosed further). The model path in this engine is covered by the live default-router run, evidence/accept-live-webkit.json"
+      "reason": "scripted-model section did not run under webkit in this harness (0 router calls reached the Playwright route; a cross-origin fetch to the Otari origin errors in the page; not diagnosed further). Not covered under webkit: mid-session revoke and the confirmed send. Chat, consent and a declined send are covered only by the live default-router run, evidence/accept-live-webkit.json when that file exists"
     },
     {
       "id": "S6",
-      "reason": "scripted-model section did not run under webkit in this harness (0 router calls reached the Playwright route; a cross-origin fetch to the Otari origin errors in the page; not diagnosed further). The model path in this engine is covered by the live default-router run, evidence/accept-live-webkit.json"
+      "reason": "scripted-model section did not run under webkit in this harness (0 router calls reached the Playwright route; a cross-origin fetch to the Otari origin errors in the page; not diagnosed further). Not covered under webkit: mid-session revoke and the confirmed send. Chat, consent and a declined send are covered only by the live default-router run, evidence/accept-live-webkit.json when that file exists"
     }
   ],
   "webkit_screenshot_style_noise": 8,
   "base": "http://localhost:8194",
-  "run_at": "2026-12-05T18:15:41.824Z",
+  "run_at": "2026-12-05T18:45:37.273Z",
   "model": "SCRIPTED (Playwright fulfils the Otari endpoint; no model was called)",
   "pickup": "2026-12-06T19:00",
   "passed": 11,
@@ -30,7 +30,7 @@
     {
       "id": "S1 every deck image decodes BOTH codes with jsQR only and lands in its documented state",
       "ok": true,
-      "detail": "C1:verified:267ms C2:verified:174ms C3:verified:171ms C2V:verified:174ms C1NM:verified:260ms C1COPY:verified:582ms F1:unknown_issuer:188ms F2:forged:237ms F3:expired:173ms F4:verified:162ms C4:revoked:183ms"
+      "detail": "C1:verified:214ms C2:verified:184ms C3:verified:186ms C2V:verified:189ms C1NM:verified:264ms C1COPY:verified:574ms F1:unknown_issuer:186ms F2:forged:229ms F3:expired:180ms F4:verified:157ms C4:revoked:170ms"
     },
     {
       "id": "S1 no CSP / Trusted Types violation",
@@ -75,70 +75,70 @@
       "C1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 267,
+        "ms": 214,
         "state": "verified"
       },
       "C2": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 174,
+        "ms": 184,
         "state": "verified"
       },
       "C3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 171,
+        "ms": 186,
         "state": "verified"
       },
       "C2V": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 174,
+        "ms": 189,
         "state": "verified"
       },
       "C1NM": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 260,
+        "ms": 264,
         "state": "verified"
       },
       "C1COPY": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 582,
+        "ms": 574,
         "state": "verified"
       },
       "F1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 188,
+        "ms": 186,
         "state": "unknown_issuer"
       },
       "F2": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 237,
+        "ms": 229,
         "state": "forged"
       },
       "F3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 173,
+        "ms": 180,
         "state": "expired"
       },
       "F4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 162,
+        "ms": 157,
         "state": "verified"
       },
       "C4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 183,
+        "ms": 170,
         "state": "revoked"
       }
     },
-    "tourMs": 1424
+    "tourMs": 1446
   }
 }

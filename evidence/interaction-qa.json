@@ -1,6 +1,6 @@
 {
   "origin": "https://tempel.edycu.dev",
-  "ran_at": "2026-12-05T18:34:16.706Z",
+  "ran_at": "2026-12-05T18:41:52.698Z",
   "links": [
     {
       "page": "/",
@@ -27,52 +27,52 @@
       "kind": "link"
     },
     {
-      "page": "/",
+      "page": "/judge",
+      "href": "#desk",
+      "ok": true,
+      "kind": "anchor"
+    },
+    {
+      "page": "/judge",
       "href": "https://ai.google.dev/gemini-api/docs/api-key",
       "status": 200,
       "kind": "link"
     },
     {
-      "page": "/",
+      "page": "/judge",
       "href": "https://aistudio.google.com/apikey",
       "status": 200,
       "kind": "link"
     },
     {
-      "page": "/",
+      "page": "/judge",
       "href": "https://console.groq.com/keys",
       "status": 200,
       "kind": "link"
     },
     {
-      "page": "/",
+      "page": "/judge",
       "href": "https://platform.openai.com/api-keys",
       "status": 200,
       "kind": "link"
     },
     {
-      "page": "/",
+      "page": "/judge",
       "href": "https://console.anthropic.com/settings/keys",
       "status": 200,
       "kind": "link"
     },
     {
-      "page": "/",
+      "page": "/judge",
       "href": "https://openrouter.ai/settings/keys",
       "status": 200,
       "kind": "link"
     },
     {
-      "page": "/",
+      "page": "/judge",
       "href": "https://otari.ai/dashboard#/keys",
       "status": 200,
       "kind": "link"
-    },
-    {
-      "page": "/judge",
-      "href": "#desk",
-      "ok": true,
-      "kind": "anchor"
     }
   ],
   "classes": [
