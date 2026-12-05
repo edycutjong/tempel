@@ -141,8 +141,8 @@ async function runSheet(label, my) {
   desk.dataset.state = "scanning";
   for (const b of $$("#d-tabs button")) b.setAttribute("aria-pressed", String(b.dataset.sheet === label));
   const img = $("#d-img");
-  if (!img.getAttribute("src").endsWith(`/judge/cards/${label}.png`)) {
-    img.src = `/judge/cards/${label}.png`;
+  if (!img.getAttribute("src").endsWith(`/about/media/s-${label}.webp`)) {
+    img.src = `/about/media/s-${label}.webp`; // a WebP of the deck image for display; check() decodes the deck PNG itself
     img.alt = ALT[label] || `Deck image ${label}`;
   }
   $("#d-tag").textContent = `${sheet.word} · ${label} · ${sheet.gloss}`;
@@ -230,7 +230,7 @@ if (desk) {
   }
   // Warm the six images once the deck is idle, so the tour starts at once.
   (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => {
-    for (const s of SHEETS) { const i = new Image(); i.src = `/judge/cards/${s.label}.png`; }
+    for (const s of SHEETS) for (const u of [`/about/media/s-${s.label}.webp`, `/judge/cards/${s.label}.png`]) { const i = new Image(); i.src = u; }
   });
 }
 

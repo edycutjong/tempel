@@ -40,8 +40,8 @@ async function run(label) {
   desk.dataset.state = "scanning";
   for (const b of $$(".tabs button", desk)) b.setAttribute("aria-pressed", String(b.dataset.sheet === label));
   const img = $("#sheet-img");
-  if (!img.getAttribute("src").endsWith(`/judge/cards/${label}.png`)) {
-    img.src = `/judge/cards/${label}.png`;
+  if (!img.getAttribute("src").endsWith(`/about/media/s-${label}.webp`)) {
+    img.src = `/about/media/s-${label}.webp`; // a WebP of the deck image for display; check() decodes the deck PNG itself
     img.alt = ALT[label] || `Deck image ${label}`;
   }
   $("#sheet-tag").textContent = `${sheet.word} · ${label} · ${sheet.gloss}`;
@@ -106,7 +106,7 @@ if (desk) {
   io.observe($(".sheet", desk));
   // Warm the other sheets once the page is idle, so a tab press checks at once.
   (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => {
-    for (const s of SHEETS.slice(1)) { const i = new Image(); i.src = `/judge/cards/${s.label}.png`; }
+    for (const s of SHEETS.slice(1)) for (const u of [`/about/media/s-${s.label}.webp`, `/judge/cards/${s.label}.png`]) { const i = new Image(); i.src = u; }
   });
 }
 
