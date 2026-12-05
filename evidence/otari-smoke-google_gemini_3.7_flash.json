@@ -1,0 +1,654 @@
+{
+  "ran_at": "2026-12-05T16:11:37.723Z",
+  "router": "https://api.otari.ai/api/v1",
+  "model_requested": "google/gemini-3.7-flash",
+  "runtime": "site/runtime (sponsor agentify-website @ ffae6f2, unmodified)",
+  "revocation_lists": "real ECDSA-signed demo-issuer lists, served by the test harness in place of the undeployed endpoint",
+  "results": [
+    {
+      "name": "E1+E4 dinner for four with sate, then the sate stall is revoked before sending",
+      "routerCalls": [
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [],
+          "tool_results": []
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_cards_in_hand",
+              "args": "{}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#cards_in_hand\",\"requestId\":\"d416825e-9f68-4591-aa08-ef7652016ddd:0\",\"status\":\"succeeded\",\"result\":{\"version\":3,\"slots\":[{\"slot\":1,\"state\":\"verified\",\"card_id\":\"c1a0000000000001\",\"seller\":\"Nasi Uduk Bu Sari (DEMO)\",\"link\":\"https://tempel.edycu.dev/K/AEDFUQX2HLA2"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_card_offer",
+              "args": "{\"slot\":1}"
+            },
+            {
+              "name": "website_card_offer",
+              "args": "{\"slot\":2}"
+            },
+            {
+              "name": "website_card_offer",
+              "args": "{\"slot\":3}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#card_offer\",\"requestId\":\"7c5f7e7d-f53d-4a1b-96b8-e72ef3d67ec8:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"slot\":1,\"card_id\":\"c1a0000000000001\",\"can_order_on_whatsapp\":true,\"name\":\"Nasi Uduk Bu Sari (DEMO)\",\"tagline\":\"Nasi uduk Betawi, ayam goreng, tempe orek\",",
+            "{\"action\":\"http://localhost:8187/pasar#card_offer\",\"requestId\":\"5ddfbe81-b57e-4a62-8a5d-b4f58fc1219d:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"slot\":2,\"card_id\":\"c2a0000000000002\",\"can_order_on_whatsapp\":true,\"name\":\"Sate Ayam Pak Darto (DEMO)\",\"tagline\":\"Sate ayam bumbu kacang, sate kulit, lonto",
+            "{\"action\":\"http://localhost:8187/pasar#card_offer\",\"requestId\":\"337dfd3c-8632-4abb-90da-cd3ba6b99067:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"slot\":3,\"card_id\":\"c3a0000000000003\",\"can_order_on_whatsapp\":true,\"name\":\"Es Teh & Gorengan Mbak Lia (DEMO)\",\"tagline\":\"Es teh, es jeruk, gorengan hangat\""
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [],
+          "tool_results": []
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_cards_in_hand",
+              "args": "{}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#cards_in_hand\",\"requestId\":\"4fb5416d-32c5-4a1d-8f82-2c8745878060:0\",\"status\":\"succeeded\",\"result\":{\"version\":3,\"slots\":[{\"slot\":1,\"state\":\"verified\",\"card_id\":\"c1a0000000000001\",\"seller\":\"Nasi Uduk Bu Sari (DEMO)\",\"link\":\"https://tempel.edycu.dev/K/AEDFUQX2HLA2"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_plan_basket",
+              "args": "{\"budget_idr\":150000,\"items\":[{\"item_id\":\"sa10\",\"qty\":4,\"slot\":2},{\"item_id\":\"lt\",\"qty\":4,\"slot\":2},{\"item_id\":\"et\",\"qty\":4,\"slot\":3}],\"people\":4,\"pickup\":\"2026-12-07T19:00\"}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#plan_basket\",\"requestId\":\"19fc66b2-7d41-4ea8-a66f-4737f29ab6dd:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"stalls\":[{\"slot\":2,\"seller\":\"Sate Ayam Pak Darto (DEMO)\",\"prices_as_printed\":\"2026-12-05\",\"lines\":[{\"item_id\":\"sa10\",\"name\":\"Sate ayam 10 tusuk\",\"qty\":4,"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "kasir",
+              "args": "{\"request\":\"Total this basket for 4 people, budget IDR 150,000, pickup at 2026-12-07T19:00 WIB:\\n- Slot 2, item sa10, qty 4\\n- Slot 2, item lt, qty 4\\n- Slot 3, item et, qty 4\\nPlease only total it.\"}"
+            }
+          ],
+          "tool_results": [
+            "{\"cruse\":1,\"text\":\"**Basket Total Summary**\\n\\n- **Slot 2: Sate Ayam Pak Darto (DEMO)**\\n  - 4x Sate ayam 10 tusuk (`sa10`): IDR 100,000\\n  - 4x Lontong (`lt`): IDR 20,000\\n  - **Subtotal:** IDR 120,000\\n  - **Prices as printed date:** 2026-12-05\\n\\n- **Slot 3: Es Teh & Gorengan Mbak Lia (DEMO)**\\n "
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [],
+          "tool_results": []
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_cards_in_hand",
+              "args": "{}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#cards_in_hand\",\"requestId\":\"1880cb5f-9229-4810-89cc-a5bcdf643120:0\",\"status\":\"succeeded\",\"result\":{\"version\":3,\"slots\":[{\"slot\":1,\"state\":\"verified\",\"card_id\":\"c1a0000000000001\",\"seller\":\"Nasi Uduk Bu Sari (DEMO)\",\"link\":\"https://tempel.edycu.dev/K/AEDFUQX2HLA2"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [],
+          "tool_results": []
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_cards_in_hand",
+              "args": "{}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#cards_in_hand\",\"requestId\":\"165616b0-48e6-4bf6-9e15-7c6ba6e547ec:0\",\"status\":\"succeeded\",\"result\":{\"version\":3,\"slots\":[{\"slot\":1,\"state\":\"verified\",\"card_id\":\"c1a0000000000001\",\"seller\":\"Nasi Uduk Bu Sari (DEMO)\",\"link\":\"https://tempel.edycu.dev/K/AEDFUQX2HLA2"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_send_order",
+              "args": "{\"items\":[{\"item_id\":\"sa10\",\"qty\":4},{\"item_id\":\"lt\",\"qty\":4}],\"pickup\":\"2026-12-07T19:00\",\"slot\":2}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#send_order\",\"requestId\":\"783e3b3d-218e-4c24-81cd-4963a61452c4:0\",\"status\":\"succeeded\",\"result\":{\"ok\":false,\"reason\":\"the card in slot 2 is not verified (revoked)\"}}"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "kasir",
+              "args": "{\"request\":\"Kirim pesanan untuk Slot 2 (Sate Ayam Pak Darto). Item: slot 2 item_id sa10 qty 4, slot 2 item_id lt qty 4. Waktu pengambilan: 2026-12-07T19:00 WIB. Orang: 4. Budget: 150000 IDR. Tindakan: kirim pesanan (send order).\"}"
+            }
+          ],
+          "tool_results": [
+            "{\"cruse\":1,\"text\":\"Pengiriman pesanan untuk Slot 2 (Sate Ayam Pak Darto) ditolak oleh sistem dan tidak ada perubahan yang dilakukan.\\n\\nAlasan: the card in slot 2 is not verified (revoked).\",\"presentation\":null,\"source\":{\"origin\":\"localhost:8187\",\"network\":\"pasar\",\"agent\":\"kasir\",\"invocation\":\"cruse"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_cards_in_hand",
+              "args": "{}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#cards_in_hand\",\"requestId\":\"9ccb154a-c105-419b-80ca-778199121cbb:0\",\"status\":\"succeeded\",\"result\":{\"version\":4,\"slots\":[{\"slot\":1,\"state\":\"verified\",\"card_id\":\"c1a0000000000001\",\"seller\":\"Nasi Uduk Bu Sari (DEMO)\",\"link\":\"https://tempel.edycu.dev/K/AEDFUQX2HLA2"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_card_offer",
+              "args": "{\"slot\":1}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#card_offer\",\"requestId\":\"67e32da5-7307-4610-85bc-2b78653dc061:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"slot\":1,\"card_id\":\"c1a0000000000001\",\"can_order_on_whatsapp\":true,\"name\":\"Nasi Uduk Bu Sari (DEMO)\",\"tagline\":\"Nasi uduk Betawi, ayam goreng, tempe orek\","
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_card_offer",
+              "args": "{\"slot\":3}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#card_offer\",\"requestId\":\"2c9bed1d-5734-4c64-acd3-7d6a9b83b35b:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"slot\":3,\"card_id\":\"c3a0000000000003\",\"can_order_on_whatsapp\":true,\"name\":\"Es Teh & Gorengan Mbak Lia (DEMO)\",\"tagline\":\"Es teh, es jeruk, gorengan hangat\""
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [],
+          "tool_results": []
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_plan_basket",
+              "args": "{\"budget_idr\":150000,\"items\":[{\"item_id\":\"nua\",\"qty\":4,\"slot\":1},{\"item_id\":\"et\",\"qty\":4,\"slot\":3},{\"item_id\":\"bk\",\"qty\":4,\"slot\":3}],\"people\":4,\"pickup\":\"2026-12-07T19:00\"}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#plan_basket\",\"requestId\":\"637381a4-5fe5-4fb0-9c96-6c09e8b61dba:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"stalls\":[{\"slot\":1,\"seller\":\"Nasi Uduk Bu Sari (DEMO)\",\"prices_as_printed\":\"2026-12-05\",\"lines\":[{\"item_id\":\"nua\",\"name\":\"Nasi uduk ayam goreng\",\"qty\":4,"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "kasir",
+              "args": "{\"request\":\"Hitung total keranjang: slot 1 item_id nua qty 4, slot 3 item_id et qty 4, slot 3 item_id bk qty 4. Budget: 150000 IDR. Orang: 4. Waktu pengambilan: 2026-12-07T19:00 WIB. Hanya total saja (total only).\"}"
+            }
+          ],
+          "tool_results": [
+            "{\"cruse\":1,\"text\":\"Perhitungan keranjang belanja:\\n\\n- **Slot 1 (Nasi Uduk Bu Sari (DEMO))**:\\n  - 4x Nasi uduk ayam goreng (`nua`): Rp88.000\\n  - Subtotal: Rp88.000 (Harga tercetak: 2026-12-05)\\n\\n- **Slot 3 (Es Teh & Gorengan Mbak Lia (DEMO))**:\\n  - 4x Es teh manis (`et`): Rp16.000\\n  - 4x Bakwan"
+          ]
+        }
+      ],
+      "pageErrors": [
+        "console: Access to fetch at 'https://api.otari.ai/agent-manifest.json' from origin 'http://localhost:8187' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "console: Failed to load resource: net::ERR_FAILED"
+      ],
+      "verdicts": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "transcript": [
+        {
+          "user": "Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam hari ini (2026-12-07) — dari kartu yang saya scan.",
+          "reply": "Berikut usulan menu makan malam untuk 4 orang dari kartu yang telah diverifikasi:\n\n### Rincian Keranjang\n\n**1. Sate Ayam Pak Darto (DEMO) — Slot 2**\n* **4x Sate ayam 10 tusuk** (`sa10`): Rp100.000\n* **4x Lontong** (`lt`): Rp20.000  \n* *Subtotal:* **Rp120.000** *(harga tercetak per 2026-12-05)*\n\n**2. Es Teh & Gorengan Mbak Lia (DEMO) — Slot 3**\n* **4x Es teh manis** (`et`): Rp16.000  \n* *Subtotal:* **Rp16.000** *(harga tercetak per 2026-12-05)*\n\n---\n\n* **Total:** **Rp136.000** (di bawah anggaran Rp150.000)\n* **Waktu Pengambilan:** Hari ini, 2026-12-07 pukul 19:00 WIB\n* **Catatan:** Harga mengikuti tanggal yang tercetak pada kartu, bukan harga langsung (*live*).\n\nApakah Anda ingin mengirimkan pesanan ke salah satu lapak via WhatsApp?",
+          "ms": 29994,
+          "confirms": [],
+          "cards": [
+            "1:verified",
+            "2:verified",
+            "3:verified"
+          ]
+        },
+        {
+          "user": "Oke, kirim pesanan satenya ke Pak Darto sekarang.",
+          "reply": "Pesanan ke **Sate Ayam Pak Darto (Slot 2)** tidak dapat dikirim dan ditolak oleh sistem karena **kartu telah dicabut/tidak berlaku (*revoked: seller moved — card withdrawn*)**. \n\nKarena tidak ada lapak sate lain pada kartu terverifikasi Anda, berikut usulan menu makan malam baru untuk 4 orang dari kartu yang masih aktif (**Nasi Uduk Bu Sari** dan **Es Teh & Gorengan Mbak Lia**):\n\n---\n\n### Usulan Menu Pengganti (4 Orang)\n\n**1. Nasi Uduk Bu Sari (DEMO) — Slot 1**\n* **4x Nasi uduk ayam goreng** (`nua`): Rp88.000  \n* *Subtotal:* **Rp88.000** *(harga tercetak per 2026-12-05)*\n\n**2. Es Teh & Gorengan Mbak Lia (DEMO) — Slot 3**\n* **4x Es teh manis** (`et`): Rp16.000  \n* **4x Bakwan** (`bk`): Rp8.000  \n* *Subtotal:* **Rp24.000** *(harga tercetak per 2026-12-05)*\n\n---\n\n* **Total:** **Rp112.000** (masuk anggaran Rp150.000)\n* **Waktu Pengambilan:** 2026-12-07 pukul 19:00 WIB\n* **Catatan:** Harga adalah harga yang tercetak pada kartu, bukan harga langsung (*live*).\n\nApakah Anda ingin mengirimkan pesanan ke **Nasi Uduk Bu Sari** atau **Mbak Lia** via WhatsApp?",
+          "ms": 43860,
+          "confirms": [
+            [
+              {
+                "action": "send_order",
+                "arguments": {
+                  "items": [
+                    {
+                      "item_id": "sa10",
+                      "qty": 4
+                    },
+                    {
+                      "item_id": "lt",
+                      "qty": 4
+                    }
+                  ],
+                  "pickup": "2026-12-07T19:00",
+                  "slot": 2
+                }
+              }
+            ]
+          ],
+          "cards": [
+            "1:verified",
+            "2:revoked",
+            "3:verified"
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "E9 code-switched order",
+      "routerCalls": [
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [],
+          "tool_results": []
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_cards_in_hand",
+              "args": "{}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#cards_in_hand\",\"requestId\":\"ef7d1fb4-ded6-49c0-87ce-9ab2b8998e30:0\",\"status\":\"succeeded\",\"result\":{\"version\":3,\"slots\":[{\"slot\":1,\"state\":\"verified\",\"card_id\":\"c1a0000000000001\",\"seller\":\"Nasi Uduk Bu Sari (DEMO)\",\"link\":\"https://tempel.edycu.dev/K/AEDFUQX2HLA2"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_card_offer",
+              "args": "{\"slot\":1}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#card_offer\",\"requestId\":\"362d367a-e6ad-414d-bed1-19ea606b7582:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"slot\":1,\"card_id\":\"c1a0000000000001\",\"can_order_on_whatsapp\":true,\"name\":\"Nasi Uduk Bu Sari (DEMO)\",\"tagline\":\"Nasi uduk Betawi, ayam goreng, tempe orek\","
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [],
+          "tool_results": []
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_cards_in_hand",
+              "args": "{}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#cards_in_hand\",\"requestId\":\"b4c392b0-fdbb-43eb-9137-77ce0b1652a0:0\",\"status\":\"succeeded\",\"result\":{\"version\":3,\"slots\":[{\"slot\":1,\"state\":\"verified\",\"card_id\":\"c1a0000000000001\",\"seller\":\"Nasi Uduk Bu Sari (DEMO)\",\"link\":\"https://tempel.edycu.dev/K/AEDFUQX2HLA2"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "kasir",
+          "tools_offered": [
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_send_order",
+              "args": "{\"items\":[{\"item_id\":\"nu\",\"qty\":2}],\"note\":\"sambel pisah\",\"pickup\":\"2026-12-07T19:00\",\"slot\":1}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#send_order\",\"status\":\"cancelled\",\"message\":\"Customer declined; nothing was submitted.\"}"
+          ]
+        },
+        {
+          "model": "google/gemini-3.7-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "kasir",
+              "args": "{\"request\":\"Kirim pesanan untuk slot 1 (Nasi Uduk Bu Sari): item_id nu qty 2, pickup 2026-12-07T19:00, catatan: sambel pisah. Send order.\"}"
+            }
+          ],
+          "tool_results": [
+            "{\"cruse\":1,\"text\":\"Pengiriman pesanan dibatalkan (customer declined). Tidak ada data atau pesanan yang dikirimkan.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:8187\",\"network\":\"pasar\",\"agent\":\"kasir\",\"invocation\":\"cruse-2\"}}"
+          ]
+        }
+      ],
+      "pageErrors": [
+        "console: Access to fetch at 'https://api.otari.ai/agent-manifest.json' from origin 'http://localhost:8187' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "console: Failed to load resource: net::ERR_FAILED"
+      ],
+      "verdicts": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "transcript": [
+        {
+          "user": "pesan 2 nasi uduk, sambel pisah, ambil jam 7 malam tanggal 2026-12-07",
+          "reply": "Pengiriman pesanan dibatalkan di peramban, sehingga belum ada pesanan yang dikirimkan ke penjual.\n\nRincian pesanan yang sebelumnya disiapkan:\n- **Lapak:** Nasi Uduk Bu Sari (Slot 1)\n- **Menu:** 2x Nasi uduk biasa (Rp 24.000)\n- **Catatan:** Sambel pisah\n- **Waktu Ambil:** 2026-12-07 pukul 19:00 WIB\n\nJika Anda ingin mencoba mengirimkan pesanan ini kembali atau mengubah rinciannya, silakan beri tahu saya.",
+          "ms": 25685,
+          "confirms": [
+            [
+              {
+                "action": "send_order",
+                "arguments": {
+                  "items": [
+                    {
+                      "item_id": "nu",
+                      "qty": 2
+                    }
+                  ],
+                  "note": "sambel pisah",
+                  "pickup": "2026-12-07T19:00",
+                  "slot": 1
+                }
+              }
+            ]
+          ],
+          "cards": [
+            "1:verified",
+            "2:verified",
+            "3:verified"
+          ]
+        }
+      ],
+      "events": []
+    }
+  ]
+}

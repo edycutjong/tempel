@@ -1,0 +1,37 @@
+Otari smoke — 2026-12-05T16:09:55.829Z
+router https://api.otari.ai/api/v1
+runtime: sponsor agentify-website @ ffae6f2 (unmodified)
+
+## E1+E4 dinner for four with sate, then the sate stall is revoked before sending
+cards: verified, verified, verified
+router calls: 7; models: deepseek/deepseek-v4.1-flash
+  [pasar] executed: website_cards_in_hand({})
+  [pasar] executed: website_card_offer({"slot": 1}), website_card_offer({"slot": 2}), website_card_offer({"slot": 3})
+  [pasar] executed: website_plan_basket({"items": [{"slot": 2, "item_id": "sa10", "qty": 2}, {"slot": 2, "item_id": "sa5", "qty": 1}, {"slot": 2, "item_id": "sk10", "qty": 1}, {"slot": 2, "item_id": "lt", "qty": 4}, {"slot": 3, "item_id": "et", "qty": 4}, {"slot": 3, "item_id": "bk", "qty": 4}], "budget_idr": 150000, "people": 4, "pickup")
+  [pasar] executed: website_send_order({"slot": 2, "items": [{"item_id": "S1", "qty": 2}, {"item_id": "S2", "qty": 1}, {"item_id": "S3", "qty": 1}, {"item_id": "L1", "qty": 4}], "pickup": "2026-12-07T19:00"})
+  [pasar] executed: website_cards_in_hand({})
+> Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam hari ini (2026-12-07) — dari kartu yang saya scan.
+  confirms/consents: []
+  cards after: 1:verified 2:verified 3:verified
+  reply (6092 ms): Here's a dinner plan for 4 people, with satay, under Rp150.000, pickup 19:00 tonight. All three of your cards are verified and both stalls used are open at that hour.  **Rp125.000 total — within budget**  | Stall | Item | Qty | Price | Subtotal | |---|---|---|---|---| | Sate Ayam Pak Darto (slot 2) | Sate ayam 10 tusuk | 2 | Rp25.000 | Rp50.000 | | | Sate ayam 5 tusuk | 1 | Rp13.000 | Rp13.000 | | | Sate kulit 10 tusuk | 1 | Rp18.000 | Rp18.000 | | | Lontong | 4 | Rp5.000 | Rp20.000 | | **Pak Darto subtotal** | | | | **Rp101.000** | | Es Teh & Gorengan Mbak Lia (slot 3) | Es teh manis | 4 | Rp
+> Oke, kirim pesanan satenya ke Pak Darto sekarang.
+  confirms/consents: [[{"action":"send_order","arguments":{"slot":2,"items":[{"item_id":"S1","qty":2},{"item_id":"S2","qty":1},{"item_id":"S3","qty":1},{"item_id":"L1","qty":4}],"pickup":"2026-12-07T19:00"}}]]
+  cards after: 1:verified 2:revoked 3:verified
+  reply (4352 ms): The satay order couldn't be sent, and it's not something we can work around.  **Slot 2 is now revoked** — reason from the card record: *"seller moved — card withdrawn"*. A revoked card is never used for prices or orders, so Pak Darto's satay is off the table tonight, and the earlier prices from that card no longer stand.  Here's what your cards look like now:  | Slot | Seller | State | |---|---|---| | 1 | Nasi Uduk Bu Sari (DEMO) | verified | | 2 | Sate Ayam Pak Darto (DEMO) | revoked — seller moved | | 3 | Es Teh & Gorengan Mbak Lia (DEMO) | verified |  So I still have slot 1 and slot 3 to bu
+page errors: console: Access to fetch at 'https://api.otari.ai/agent-manifest.json' from origin 'http://localhost:8187' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. | console: Failed to load resource: net::ERR_FAILED
+
+## E9 code-switched order
+cards: verified, verified, verified
+router calls: 8; models: deepseek/deepseek-v4.1-flash
+  [pasar] executed: website_cards_in_hand({})
+  [pasar] executed: website_card_offer({"slot": 1}), website_card_offer({"slot": 2}), website_card_offer({"slot": 3})
+  [pasar] executed: website_plan_basket({"items": [{"slot": 1, "item_id": "nu", "qty": 2}], "pickup": "2026-12-07T19:00", "people": 1}), lapak_1({"request": "Does stall slot 1 (Nasi Uduk Bu Sari) offer sambel as a separate item, e.g. sambel pisah (sambal on the side), and is there a price for it? Only policy/menu info."})
+  [pasar] executed: render_cruse({"presentation": {"version": 1, "components": [{"type": "choice", "id": "next_step_sambel", "title": "Sambel pisah tidak ada di daftar menu kartu. Mau lanjut bagaimana?", "options": [{"title": "Kirim pesanan sekarang: 2 nasi uduk biasa", "value": "send_plain", "subtitle": "Rp24.000, ambil 2026-12-07)
+  [pasar] executed: render_cruse({"presentation": {"version": 1, "components": [{"id": "next_step_sambel", "type": "choice", "options": [{"meta": "slot 1", "subtitle": "Rp24.000, ambil 2026-12-07 19:00 WIB", "title": "Kirim pesanan sekarang: 2 nasi uduk biasa", "value": "send_plain"}, {"meta": "slot 1", "subtitle": "2 nasi uduk bia)
+  [pasar] executed: render_cruse({"presentation": {"version": 1, "components": [{"id": "next_step_sambel", "type": "choice", "title": "Sambel pisah tidak ada di daftar menu kartu. Mau lanjut bagaimana?", "options": [{"title": "Kirim pesanan sekarang: 2 nasi uduk biasa", "value": "send_plain", "subtitle": "Rp24.000, ambil 2026-12-07)
+> pesan 2 nasi uduk, sambel pisah, ambil jam 7 malam tanggal 2026-12-07
+  confirms/consents: [[{"consent":"kartu-1.edycu.dev","label":"lapak_1","request":"Does stall slot 1 (Nasi Uduk Bu Sari) offer sambel as a separate item, e.g. sambel pisah (sambal on the side), and is there a price for it? "}]]
+  cards after: 1:verified 2:verified 3:verified
+  reply (15803 ms): Formnya gagal tampil (error alat render), jadi saya tulis saja pilihannya:  1. **Kirim sekarang: 2 nasi uduk biasa** — Rp24.000, ambil Senin 2026-12-07 19:00 WIB 2. **Kirim + catatan "sambel dipisah ya"** — penjual yang putuskan, tidak ada harga tambahan yang bisa saya pastikan 3. **Ganti jadi 2 nasi uduk ayam goreng** — Rp22.000 × 2 = Rp44.000 4. **Atur dulu** — ubah jumlah atau tambah item (tempe orek Rp5.000, telur balado Rp6.000, kerupuk Rp2.000, es teh manis Rp4.000, teh tawar Rp2.000)  Ketik pilihanmu (1–4), dan kalau opsi 4 sebutkan itemnya. Setelah kamu pilih, saya minta kasir menyiapk
+page errors: console: Access to fetch at 'https://api.otari.ai/agent-manifest.json' from origin 'http://localhost:8187' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. | console: Failed to load resource: net::ERR_FAILED
+

@@ -1,6 +1,8 @@
 // The site's operations as actions the agents can call (agentify-website pattern). Each one
 // wraps an App.page method the page itself uses. The runtime validates arguments against
-// inputSchema and opens the confirmation dialog for the irreversible one.
+// inputSchema and opens the confirmation dialog for the irreversible one. The runtime accepts a
+// bounded JSON Schema subset (no "pattern"; runtime/actions.js checkSchema), so formats such as
+// the pickup time are checked by App.page's own code.
 import { App } from "./js/app.js";
 
 const slot = { type: "integer", minimum: 1, maximum: 3, description: "Card slot 1-3 from website_cards_in_hand." };
@@ -10,12 +12,12 @@ const lines = {
     type: "object", additionalProperties: false, required: ["slot", "item_id", "qty"],
     properties: {
       slot,
-      item_id: { type: "string", pattern: "^[a-z0-9]{1,4}$", description: "Item id from website_card_offer for that slot." },
+      item_id: { type: "string", minLength: 1, maxLength: 4, description: "Item id from website_card_offer for that slot." },
       qty: { type: "integer", minimum: 1, maximum: 50 },
     },
   },
 };
-const pickup = { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$", description: "Pickup time in WIB, YYYY-MM-DDTHH:MM." };
+const pickup = { type: "string", minLength: 16, maxLength: 16, description: "Pickup time in WIB, YYYY-MM-DDTHH:MM, such as 2026-12-07T19:00." };
 
 class SiteActions {
   static registerActions(actions) {

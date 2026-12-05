@@ -69,7 +69,7 @@ test("hours words come from the structured window o", () => {
   assert.equal(hoursInWords([360, 1260, 0]), "open 06:00–21:00 WIB, every day");
   assert.equal(hoursInWords([1020, 120, 0b1000001]), "open 17:00–02:00 WIB (past midnight), closed Mon, Sun");
   assert.equal(hoursInWords([360, 1260, 0], "id"), "buka 06:00–21:00 WIB, setiap hari");
-  assert.equal(wibDate(DEMO_IAT), "2026-12-06");
+  assert.equal(wibDate(DEMO_IAT), "2026-12-05");
 });
 
 // ---------- pointer ----------

@@ -12,7 +12,7 @@ import { CAPS } from "./card.js";
 import { hoursInWords, wibDate } from "./bundle.js";
 
 export const TEMPLATE_ID = "tempel-template-v1";
-export const LAPAK_MODEL = "alibaba/qwen3.8-flash";
+export const LAPAK_MODEL = "google/gemini-3.7-flash"; // peers run on the caller's router + model; this is the fallback the validator needs
 export const PROTOCOL = "nsdeploy";
 
 const rupiah = (n) => `Rp${n.toLocaleString("id-ID")}`;

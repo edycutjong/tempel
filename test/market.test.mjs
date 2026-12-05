@@ -45,7 +45,7 @@ test("the devastating query has a valid basket with sate under Rp150.000 at 19:0
   assert.equal(plan.ok, true);
   assert.equal(plan.grand_total_idr, 4 * 12000 + 2 * 25000 + 4 * 4000);
   assert.equal(plan.within_budget, true);
-  assert.equal(plan.stalls[0].prices_as_printed, "2026-12-06");
+  assert.equal(plan.stalls[0].prices_as_printed, "2026-12-05");
 });
 
 test("card_offer is structured, caps-filtered and never hands the WhatsApp number to a model", async () => {
@@ -70,7 +70,7 @@ test("send_order: card's own number, code-built text, refusals for closed hours 
   assert.equal(ok.ok, true);
   assert.equal(ok.sent_to, "+628000000002");
   assert.match(opened[0], /^https:\/\/wa\.me\/628000000002\?text=/);
-  assert.match(ok.message, /prices as printed 2026-12-06/);
+  assert.match(ok.message, /prices as printed 2026-12-05/);
   assert.doesNotMatch(ok.status, /confirm/i);
 });
 

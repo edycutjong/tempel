@@ -23,7 +23,8 @@ export const App = {
 };
 
 App.ready = (async () => {
-  const trust = await fetchJson(new URL("trust/issuers.json", SITE), { cache: "no-cache" });
+  // No trust list ⇒ no pinned issuers ⇒ every card shows TIDAK DIKENAL (fail closed).
+  const trust = await fetchJson(new URL("trust/issuers.json", SITE), { cache: "no-cache" }).catch(() => null);
   App.page.issuers = issuersFromTrustList(trust);
   return App.page;
 })();

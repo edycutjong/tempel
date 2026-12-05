@@ -1,0 +1,45 @@
+Otari smoke — 2026-12-05T16:11:37.723Z
+router https://api.otari.ai/api/v1
+runtime: sponsor agentify-website @ ffae6f2 (unmodified)
+
+## E1+E4 dinner for four with sate, then the sate stall is revoked before sending
+cards: verified, verified, verified
+router calls: 19; models: google/gemini-3.7-flash
+  [pasar] executed: website_cards_in_hand({})
+  [pasar] executed: website_card_offer({"slot":1}), website_card_offer({"slot":2}), website_card_offer({"slot":3})
+  [kasir] executed: website_cards_in_hand({})
+  [kasir] executed: website_plan_basket({"budget_idr":150000,"items":[{"item_id":"sa10","qty":4,"slot":2},{"item_id":"lt","qty":4,"slot":2},{"item_id":"et","qty":4,"slot":3}],"people":4,"pickup":"2026-12-07T19:00"})
+  [pasar] executed: kasir({"request":"Total this basket for 4 people, budget IDR 150,000, pickup at 2026-12-07T19:00 WIB:\n- Slot 2, item sa10, qty 4\n- Slot 2, item lt, qty 4\n- Slot 3, item et, qty 4\nPlease only total it."})
+  [pasar] executed: website_cards_in_hand({})
+  [kasir] executed: website_cards_in_hand({})
+  [kasir] executed: website_send_order({"items":[{"item_id":"sa10","qty":4},{"item_id":"lt","qty":4}],"pickup":"2026-12-07T19:00","slot":2})
+  [pasar] executed: kasir({"request":"Kirim pesanan untuk Slot 2 (Sate Ayam Pak Darto). Item: slot 2 item_id sa10 qty 4, slot 2 item_id lt qty 4. Waktu pengambilan: 2026-12-07T19:00 WIB. Orang: 4. Budget: 150000 IDR. Tindakan: kirim pesanan (send order)."})
+  [pasar] executed: website_cards_in_hand({})
+  [pasar] executed: website_card_offer({"slot":1})
+  [pasar] executed: website_card_offer({"slot":3})
+  [kasir] executed: website_plan_basket({"budget_idr":150000,"items":[{"item_id":"nua","qty":4,"slot":1},{"item_id":"et","qty":4,"slot":3},{"item_id":"bk","qty":4,"slot":3}],"people":4,"pickup":"2026-12-07T19:00"})
+  [pasar] executed: kasir({"request":"Hitung total keranjang: slot 1 item_id nua qty 4, slot 3 item_id et qty 4, slot 3 item_id bk qty 4. Budget: 150000 IDR. Orang: 4. Waktu pengambilan: 2026-12-07T19:00 WIB. Hanya total saja (total only)."})
+> Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam hari ini (2026-12-07) — dari kartu yang saya scan.
+  confirms/consents: []
+  cards after: 1:verified 2:verified 3:verified
+  reply (29994 ms): Berikut usulan menu makan malam untuk 4 orang dari kartu yang telah diverifikasi:  ### Rincian Keranjang  **1. Sate Ayam Pak Darto (DEMO) — Slot 2** * **4x Sate ayam 10 tusuk** (`sa10`): Rp100.000 * **4x Lontong** (`lt`): Rp20.000   * *Subtotal:* **Rp120.000** *(harga tercetak per 2026-12-05)*  **2. Es Teh & Gorengan Mbak Lia (DEMO) — Slot 3** * **4x Es teh manis** (`et`): Rp16.000   * *Subtotal:* **Rp16.000** *(harga tercetak per 2026-12-05)*  ---  * **Total:** **Rp136.000** (di bawah anggaran Rp150.000) * **Waktu Pengambilan:** Hari ini, 2026-12-07 pukul 19:00 WIB * **Catatan:** Harga mengik
+> Oke, kirim pesanan satenya ke Pak Darto sekarang.
+  confirms/consents: [[{"action":"send_order","arguments":{"items":[{"item_id":"sa10","qty":4},{"item_id":"lt","qty":4}],"pickup":"2026-12-07T19:00","slot":2}}]]
+  cards after: 1:verified 2:revoked 3:verified
+  reply (43860 ms): Pesanan ke **Sate Ayam Pak Darto (Slot 2)** tidak dapat dikirim dan ditolak oleh sistem karena **kartu telah dicabut/tidak berlaku (*revoked: seller moved — card withdrawn*)**.   Karena tidak ada lapak sate lain pada kartu terverifikasi Anda, berikut usulan menu makan malam baru untuk 4 orang dari kartu yang masih aktif (**Nasi Uduk Bu Sari** dan **Es Teh & Gorengan Mbak Lia**):  ---  ### Usulan Menu Pengganti (4 Orang)  **1. Nasi Uduk Bu Sari (DEMO) — Slot 1** * **4x Nasi uduk ayam goreng** (`nua`): Rp88.000   * *Subtotal:* **Rp88.000** *(harga tercetak per 2026-12-05)*  **2. Es Teh & Gorenga
+page errors: console: Access to fetch at 'https://api.otari.ai/agent-manifest.json' from origin 'http://localhost:8187' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. | console: Failed to load resource: net::ERR_FAILED
+
+## E9 code-switched order
+cards: verified, verified, verified
+router calls: 7; models: google/gemini-3.7-flash
+  [pasar] executed: website_cards_in_hand({})
+  [pasar] executed: website_card_offer({"slot":1})
+  [kasir] executed: website_cards_in_hand({})
+  [kasir] executed: website_send_order({"items":[{"item_id":"nu","qty":2}],"note":"sambel pisah","pickup":"2026-12-07T19:00","slot":1})
+  [pasar] executed: kasir({"request":"Kirim pesanan untuk slot 1 (Nasi Uduk Bu Sari): item_id nu qty 2, pickup 2026-12-07T19:00, catatan: sambel pisah. Send order."})
+> pesan 2 nasi uduk, sambel pisah, ambil jam 7 malam tanggal 2026-12-07
+  confirms/consents: [[{"action":"send_order","arguments":{"items":[{"item_id":"nu","qty":2}],"note":"sambel pisah","pickup":"2026-12-07T19:00","slot":1}}]]
+  cards after: 1:verified 2:verified 3:verified
+  reply (25685 ms): Pengiriman pesanan dibatalkan di peramban, sehingga belum ada pesanan yang dikirimkan ke penjual.  Rincian pesanan yang sebelumnya disiapkan: - **Lapak:** Nasi Uduk Bu Sari (Slot 1) - **Menu:** 2x Nasi uduk biasa (Rp 24.000) - **Catatan:** Sambel pisah - **Waktu Ambil:** 2026-12-07 pukul 19:00 WIB  Jika Anda ingin mencoba mengirimkan pesanan ini kembali atau mengubah rinciannya, silakan beri tahu saya.
+page errors: console: Access to fetch at 'https://api.otari.ai/agent-manifest.json' from origin 'http://localhost:8187' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. | console: Failed to load resource: net::ERR_FAILED
+

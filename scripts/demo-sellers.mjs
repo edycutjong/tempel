@@ -2,7 +2,7 @@
 // screen. Prices are plausible demo values, never market data. The WhatsApp numbers are in the
 // Indonesian toll-free 0800 range (no WhatsApp account can sit there), so a demo order can never
 // reach a real person by accident.
-export const DEMO_IAT = Date.UTC(2026, 11, 5, 17, 0, 0) / 1000; // 2026-12-06 00:00 WIB
+export const DEMO_IAT = Date.UTC(2026, 11, 4, 17, 0, 0) / 1000; // 2026-12-05 00:00 WIB
 export const DEMO_EXP = DEMO_IAT + 180 * 86400;
 
 export const DEMO_SELLERS = {

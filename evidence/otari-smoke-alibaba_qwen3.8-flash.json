@@ -1,0 +1,178 @@
+{
+  "ran_at": "2026-12-05T16:09:00.098Z",
+  "router": "https://api.otari.ai/api/v1",
+  "model_requested": "(network default: alibaba/qwen3.8-flash)",
+  "runtime": "site/runtime (sponsor agentify-website @ ffae6f2, unmodified)",
+  "revocation_lists": "real ECDSA-signed demo-issuer lists, served by the test harness in place of the undeployed endpoint",
+  "results": [
+    {
+      "name": "E1+E4 dinner for four with sate, then the sate stall is revoked before sending",
+      "routerCalls": [
+        {
+          "model": "alibaba/qwen3.8-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [],
+          "tool_results": []
+        },
+        {
+          "model": "alibaba/qwen3.8-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "pageErrors": [
+        "console: Access to fetch at 'https://api.otari.ai/agent-manifest.json' from origin 'http://localhost:8187' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "console: Failed to load resource: the server responded with a status of 502 ()",
+        "console: Failed to load resource: the server responded with a status of 502 ()"
+      ],
+      "verdicts": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "transcript": [
+        {
+          "user": "Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam hari ini (2026-12-07) — dari kartu yang saya scan.",
+          "reply": "ERROR: LLM HTTP 502: {\"detail\":\"All upstream providers failed\"}",
+          "ms": 862,
+          "confirms": [],
+          "cards": [
+            "1:verified",
+            "2:verified",
+            "3:verified"
+          ]
+        },
+        {
+          "user": "Oke, kirim pesanan satenya ke Pak Darto sekarang.",
+          "reply": "ERROR: LLM HTTP 502: {\"detail\":\"All upstream providers failed\"}",
+          "ms": 844,
+          "confirms": [],
+          "cards": [
+            "1:verified",
+            "2:verified",
+            "3:verified"
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "name": "E9 code-switched order",
+      "routerCalls": [
+        {
+          "model": "alibaba/qwen3.8-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [],
+          "tool_results": []
+        },
+        {
+          "model": "alibaba/qwen3.8-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_cards_in_hand",
+              "args": "{}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#cards_in_hand\",\"requestId\":\"f77ca73e-e31a-432e-951a-51801a437462:0\",\"status\":\"succeeded\",\"result\":{\"version\":3,\"slots\":[{\"slot\":1,\"state\":\"verified\",\"card_id\":\"c1a0000000000001\",\"seller\":\"Nasi Uduk Bu Sari (DEMO)\",\"link\":\"https://tempel.edycu.dev/K/AEDFUQX2HLA2"
+          ]
+        },
+        {
+          "model": "alibaba/qwen3.8-flash",
+          "agent": "pasar",
+          "tools_offered": [
+            "kasir",
+            "lapak_1",
+            "lapak_2",
+            "lapak_3",
+            "website_cards_in_hand",
+            "website_card_offer",
+            "website_plan_basket",
+            "website_send_order",
+            "render_cruse"
+          ],
+          "executed_tool_calls": [
+            {
+              "name": "website_card_offer",
+              "args": "{\"slot\": 1}"
+            }
+          ],
+          "tool_results": [
+            "{\"action\":\"http://localhost:8187/pasar#card_offer\",\"requestId\":\"231bb587-5176-4da4-93cf-630b66f70263:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"slot\":1,\"card_id\":\"c1a0000000000001\",\"can_order_on_whatsapp\":true,\"name\":\"Nasi Uduk Bu Sari (DEMO)\",\"tagline\":\"Nasi uduk Betawi, ayam goreng, tempe orek\","
+          ]
+        }
+      ],
+      "pageErrors": [
+        "console: Access to fetch at 'https://api.otari.ai/agent-manifest.json' from origin 'http://localhost:8187' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "console: Failed to load resource: the server responded with a status of 502 ()"
+      ],
+      "verdicts": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "transcript": [
+        {
+          "user": "pesan 2 nasi uduk, sambel pisah, ambil jam 7 malam tanggal 2026-12-07",
+          "reply": "ERROR: LLM HTTP 502: {\"detail\":\"All upstream providers failed\"}",
+          "ms": 6347,
+          "confirms": [],
+          "cards": [
+            "1:verified",
+            "2:verified",
+            "3:verified"
+          ]
+        }
+      ],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+Otari smoke — 2026-12-05T16:09:00.098Z
+router https://api.otari.ai/api/v1
+runtime: sponsor agentify-website @ ffae6f2 (unmodified)
+
+## E1+E4 dinner for four with sate, then the sate stall is revoked before sending
+cards: verified, verified, verified
+router calls: 2; models: alibaba/qwen3.8-flash
+> Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam hari ini (2026-12-07) — dari kartu yang saya scan.
+  confirms/consents: []
+  cards after: 1:verified 2:verified 3:verified
+  reply (862 ms): ERROR: LLM HTTP 502: {"detail":"All upstream providers failed"}
+> Oke, kirim pesanan satenya ke Pak Darto sekarang.
+  confirms/consents: []
+  cards after: 1:verified 2:verified 3:verified
+  reply (844 ms): ERROR: LLM HTTP 502: {"detail":"All upstream providers failed"}
+page errors: console: Access to fetch at 'https://api.otari.ai/agent-manifest.json' from origin 'http://localhost:8187' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. | console: Failed to load resource: net::ERR_FAILED | console: Failed to load resource: the server responded with a status of 502 () | console: Failed to load resource: the server re
+
+## E9 code-switched order
+cards: verified, verified, verified
+router calls: 3; models: alibaba/qwen3.8-flash
+  [pasar] executed: website_cards_in_hand({})
+  [pasar] executed: website_card_offer({"slot": 1})
+> pesan 2 nasi uduk, sambel pisah, ambil jam 7 malam tanggal 2026-12-07
+  confirms/consents: []
+  cards after: 1:verified 2:verified 3:verified
+  reply (6347 ms): ERROR: LLM HTTP 502: {"detail":"All upstream providers failed"}
+page errors: console: Access to fetch at 'https://api.otari.ai/agent-manifest.json' from origin 'http://localhost:8187' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. | console: Failed to load resource: net::ERR_FAILED | console: Failed to load resource: the server responded with a status of 502 ()
+
