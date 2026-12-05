@@ -15,8 +15,14 @@ export default async function handler(req, res) {
   const u = new URL(conn);
   const id = u.pathname.replace(/^\//, "");
   const token = u.searchParams.get("token");
-  const r = await fetch(`https://edge-config.vercel.com/${id}/item/rev_${kid}?token=${encodeURIComponent(token)}`);
-  const text = r.ok ? await r.text() : "";
+  let r, text;
+  try {
+    r = await fetch(`https://edge-config.vercel.com/${id}/item/rev_${kid}?token=${encodeURIComponent(token)}`);
+    text = r.ok ? await r.text() : "";
+  } catch {
+    // A thrown fetch would surface as a bare 500 without the CORS header above; say what failed instead.
+    return res.status(502).json({ error: "revocation store unreachable" });
+  }
   if (r.status === 404 || (r.ok && !text.trim())) return res.status(404).json({ error: "no list for this issuer" });
   if (!r.ok) return res.status(502).json({ error: "revocation store unavailable" });
   res.setHeader("Content-Type", "application/json");
