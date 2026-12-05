@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Tempel — A photocopy never scanned before gets the violet stamp; its seller's agent answers — the seller runs no server.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Tempel — A legible photocopy never scanned before passes five checks and gets the violet stamp; the seller runs no server.">
 <!-- STORYBOARD (dur 6s — must equal this file's single master dur)
   0-10%   steady state: plate + the unverified sheet + a dashed grey "stamp here" slot (state token: before). Poster = the mark's silhouette.
   10-30%  trigger:      the copier scan line crosses the sheet; toner grain lands — it is now a photocopy        data-story="beat-2"
-  30-50%  mechanism:    A photocopy never scanned before gets the violet stamp; its seller's agent answers — the seller runs no server.   data-story="beat-3"
+  30-50%  mechanism:    A legible photocopy never scanned before passes five checks and gets the violet stamp; the seller runs no server.   data-story="beat-3"
                         (viewfinder corners close on the QR finder at 30-34%; the violet cap basah presses at 44%, 180 ms overshoot)
   50-88%  resolution:   the stamp STAYS (residue); wet-ink breath around it; viewfinder lifts at 54%           data-story="beat-4"
   88-100% breathe + seam fade: stamp and grain fade out by 97%, the grey slot returns — frame 0 again
