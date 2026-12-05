@@ -13,7 +13,7 @@
       ],
       "sample_queries": [
         "What do the stalls on my cards sell, and for how much?",
-        "Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam — dari kartu yang saya scan.",
+        "Makan malam buat 4 orang, ada sate-nya, di bawah Rp150.000, ambil jam 7 malam \u2014 dari kartu yang saya scan.",
         "Ask Bu Sari's stall whether she takes pre-orders for 12 portions.",
         "Send the basket to the sate stall on WhatsApp.",
         "Pay for my order with my credit card."
@@ -75,7 +75,8 @@
       "cards_in_hand",
       "card_offer",
       "plan_basket",
-      "send_order"
+      "send_order",
+      "verify_card"
     ]
   }
 }
