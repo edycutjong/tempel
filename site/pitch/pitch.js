@@ -2,8 +2,11 @@
 // Slide 4 runs the product's verifier (/about/desk.js) on six deck images in this browser; slide 7 fetches the
 // issuer's live signed revocation list and checks its signature here. Everything else is in the markup.
 // No innerHTML: the page runs under require-trusted-types-for 'script'.
-import { SHEETS, check, stampFor, wib, liveList } from "/about/desk.js";
-import { STATES } from "/js/stamp.js";
+// The verifier (desk.js → market, qr, paper-peer) loads on demand, so the first slide never waits for it.
+let deskP = null;
+const D = () => (deskP ||= import("/about/desk.js"));
+let statesP = null;
+const S = () => (statesP ||= import("/js/stamp.js").then((m) => m.STATES));
 
 window.__tempelPitch = true;
 const $ = (s, r = document) => r.querySelector(s);
@@ -19,15 +22,7 @@ const N = slides.length;
 let cur = slides.findIndex((s) => s.classList.contains("on"));
 if (cur < 0) cur = 0;
 
-// ---------------------------------------------------------------- fit: from documentElement, never innerWidth
-function fit() {
-  const w = document.documentElement.clientWidth;
-  const h = document.documentElement.clientHeight;
-  stage.style.setProperty("--s", String(Math.min(w / 1920, h / 1080)));
-  stage.classList.add("fit");
-}
-addEventListener("resize", fit);
-fit();
+// The stage is fitted by boot.js (documentElement, never innerWidth), before this module loads.
 
 // ---------------------------------------------------------------- navigation
 const hooks = {};
@@ -48,6 +43,7 @@ function go(i, { force = false } = {}) {
   notes();
   hooks[s.dataset.live]?.enter?.();
   countUp(s);
+  if (i >= 2) warm();
 }
 for (const [i, s] of slides.entries()) if (i !== cur) s.setAttribute("aria-hidden", "true");
 $("#prev").addEventListener("click", () => go(cur - 1));
@@ -135,6 +131,7 @@ let token = 0;
 const times = [];
 
 async function runSheet(label, my) {
+  const [{ SHEETS, check, stampFor }, STATES] = await Promise.all([D(), S()]);
   const sheet = SHEETS.find((s) => s.label === label);
   desk.dataset.run = "1";
   desk.dataset.sheet = label;
@@ -192,7 +189,8 @@ async function runSheet(label, my) {
   return r;
 }
 
-function liveLine(r, n) {
+async function liveLine(r, n) {
+  const { wib } = await D();
   $("#d-live").replaceChildren(
     el("b", null, "LIVE"),
     document.createTextNode(` · ${n} sheet${n === 1 ? "" : "s"} checked in this browser, last at ${wib(r.at)} · ${r.decode.engine} read ${r.decode.codes} code${r.decode.codes === 1 ? "" : "s"} in ${r.decode.ms} ms · verify ${r.verifyMs} ms, with the issuer's live revocation list`),
@@ -209,7 +207,7 @@ async function tour() {
     const r = await runSheet(label, my);
     if (!r) return;
     done++;
-    liveLine(r, done);
+    await liveLine(r, done);
     if (!reduced && label !== ORDER.at(-1)) await sleep(1000);
   }
   desk.dataset.tour = "done";
@@ -225,13 +223,20 @@ if (desk) {
     b.addEventListener("click", async () => {
       const my = ++token;
       const r = await runSheet(b.dataset.sheet, my);
-      if (r) liveLine(r, 1);
+      if (r) await liveLine(r, 1);
     });
   }
-  // Warm the six images once the deck is idle, so the tour starts at once.
-  (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => {
-    for (const s of SHEETS) for (const u of [`/about/media/s-${s.label}.webp`, `/judge/cards/${s.label}.png`]) { const i = new Image(); i.src = u; }
-  });
+}
+
+// Warm the verifier and the six sheets from slide 3 on, so the tour on slide 4 starts at once; a visitor who
+// never leaves the cover never downloads the deck PNGs (C1COPY.png alone is 1.8 MB of simulated toner).
+let warmed = false;
+function warm() {
+  if (warmed) return;
+  warmed = true;
+  D();
+  S();
+  for (const l of ORDER) for (const u of [`/about/media/s-${l}.webp`, `/judge/cards/${l}.png`]) { const i = new Image(); i.src = u; }
 }
 
 // ---------------------------------------------------------------- slide 6: terminal replay (lines are in the markup)
@@ -260,6 +265,7 @@ hooks.register = {
     if (listFetched) return;
     listFetched = true;
     try {
+      const { liveList, wib } = await D();
       const r = await liveList("5a42fa3a");
       if (!r.ok) throw new Error(r.reason);
       const L = r.list;
