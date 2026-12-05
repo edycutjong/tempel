@@ -34,7 +34,8 @@ export default async function handler(req, res) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   if (req.method === "OPTIONS") { res.setHeader("Access-Control-Allow-Methods", "GET, POST"); res.setHeader("Access-Control-Allow-Headers", "Content-Type"); return res.status(204).end(); }
 
-  const path = [].concat(req.query.path || []).join("/");
+  // The rewrite in vercel.json maps /api/llm/<x> to /api/llm?path=<x> (nested catch-all filenames did not route).
+  const path = String([].concat(req.query.path || [])[0] || "").replace(/^\/+|\/+$/g, "");
   const secret = process.env.SESSION_SECRET || "";
   const key = process.env.OTARI_API_KEY || "";
   if (process.env.ROUTER_OFF === "1") return text(res, 503, REFUSALS.off);
