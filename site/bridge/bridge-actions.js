@@ -2,7 +2,7 @@
 // (agentify-website "Share reads"). It runs here, in a hidden frame on Tempel's origin, with
 // Tempel's own code. It returns only public data printed on the card itself, so every site may
 // call it ("*"). It cannot see anyone's cards in hand. No write is shared.
-import { Market, issuersFromTrustList, httpRevocationFetcher, localSeqStore } from "../js/market.js";
+import { Market, issuersFromTrustList, httpRevocationFetcher, localSeqStore, localListStore } from "../js/market.js";
 
 class BridgeActions {
   static EVERY_SITE = ["*"];
@@ -34,6 +34,7 @@ class BridgeActions {
       issuers: issuersFromTrustList(trust),
       fetchRevocationList: httpRevocationFetcher(),
       seqStore: localSeqStore(),
+      listStore: localListStore(),
       fetchBundle: async (url) => {
         const r = await fetch(url, { credentials: "omit" });
         return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;

@@ -78,6 +78,18 @@ export function localSeqStore(storage = globalThis.localStorage, key = "tempel-r
   };
 }
 
+/**
+ * The last ACCEPTED signed list per kid, kept in localStorage. A revocation this device has seen must
+ * never be undone by a failing or replayed transport: when the live list is unreachable or rejected,
+ * the stored list still applies (re-verified on every use), reported as "stale" so ordering stays refused.
+ */
+export function localListStore(storage = globalThis.localStorage, key = "tempel-revocation-lists-v1") {
+  return {
+    load: () => { try { return JSON.parse(storage?.getItem(key) || "{}"); } catch { return {}; } },
+    save: (o) => { try { storage?.setItem(key, JSON.stringify(o)); } catch { /* storage blocked: this tab's memory still applies */ } },
+  };
+}
+
 export class Market {
   /**
    * @param {object} deps
@@ -87,7 +99,7 @@ export class Market {
    * @param {()=>number} [deps.now] unix seconds
    * @param {(url)=>any} [deps.openWindow] window.open stand-in
    */
-  constructor({ issuers = [], fetchRevocationList = async () => null, fetchBundle = async () => null, now = () => Math.floor(Date.now() / 1000), openWindow = null, seqStore = null, issuerStore = null } = {}) {
+  constructor({ issuers = [], fetchRevocationList = async () => null, fetchBundle = async () => null, now = () => Math.floor(Date.now() / 1000), openWindow = null, seqStore = null, listStore = null, issuerStore = null } = {}) {
     this.issuers = issuers; // pinned (the trust list)
     // Imported issuers (Settings → Issuers): SPKI + name, keyed by SHA-256(SPKI), with their imported signed list.
     this.issuerStore = issuerStore;
@@ -103,6 +115,9 @@ export class Market {
     // Anti-rollback state (A6/A15) survives reloads: highest seq seen per issuer kid.
     this.seqStore = seqStore;
     this.highestSeq = new Map(Object.entries(seqStore?.load?.() || {}));
+    // Revocation is monotonic on this device: the last accepted list per kid (see localListStore).
+    this.listStore = listStore;
+    this.lastList = new Map(Object.entries((() => { try { return listStore?.load?.() || {}; } catch { return {}; } })()));
     this.listeners = new Set();
     this.version = 0;
   }
@@ -127,14 +142,28 @@ export class Market {
       // The app's fetcher may say the bytes came from the offline cache, not the network.
       if (got && got.__cached) { cached = true; raw = got.list; } else raw = got;
     } catch { raw = null; }
-    if (!raw) return { status: "unknown", source: "unreachable" };
+    if (!raw) return this._lastSeen(kidHex, issuer, "unreachable");
     const r = await acceptRevocationList(raw, {
       spki: issuer.spki, kidHex, highestSeq: this.highestSeq.get(kidHex) ?? -1, minSeq: issuer.min_seq ?? 0, now: this.now() * 1000,
     });
-    if (!r.ok) return { status: "unknown", source: "rejected", detail: r.reason };
+    if (!r.ok) return this._lastSeen(kidHex, issuer, "rejected", r.reason);
     this.highestSeq.set(kidHex, r.list.seq);
     try { this.seqStore?.save?.(Object.fromEntries(this.highestSeq)); } catch {}
+    this.lastList.set(kidHex, r.list);
+    try { this.listStore?.save?.(Object.fromEntries(this.lastList)); } catch {}
     return { status: r.status, list: r.list, source: cached ? "issuer list (offline copy)" : "online", cached, asOf: r.list.issued_at, seq: r.list.seq };
+  }
+
+  /**
+   * The live list failed (unreachable / rejected): fall back to the last list this device accepted, so a
+   * revocation already seen can never be undone by an outage or a replay. Never "fresh" ⇒ never orderable.
+   */
+  async _lastSeen(kidHex, issuer, source, detail = undefined) {
+    const last = this.lastList.get(kidHex);
+    if (!last) return { status: "unknown", source, detail };
+    const r = await acceptRevocationList(last, { spki: issuer.spki, kidHex, highestSeq: -1, minSeq: issuer.min_seq ?? 0, now: this.now() * 1000 });
+    if (!r.ok) return { status: "unknown", source, detail };
+    return { status: "stale", list: r.list, source: `last list seen on this device (#${r.list.seq}); live list ${source}`, cached: true, asOf: r.list.issued_at, seq: r.list.seq, detail };
   }
 
   /** A held list (sandbox / imported): signature + staleness re-checked on every use. */

@@ -1,6 +1,6 @@
 // The page object. Built once; the page's own buttons, site-actions.js (agents) and
 // bridge-actions.js (other agentic websites) all call App.page.
-import { Market, issuersFromTrustList, httpRevocationFetcher, localSeqStore } from "./market.js";
+import { Market, issuersFromTrustList, httpRevocationFetcher, localSeqStore, localListStore } from "./market.js";
 
 const SITE = new URL("../", import.meta.url);
 
@@ -30,6 +30,7 @@ export const App = {
       save: (list) => localStorage.setItem("tempel-issuers-v1", JSON.stringify(list)),
     },
     seqStore: localSeqStore(),
+    listStore: localListStore(),
   }),
   ready: null,
 };

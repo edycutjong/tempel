@@ -13,7 +13,7 @@ const PIN_CACHE = "tempel-pins-v1";
 // Offline: the app shell, the sponsor runtime, the trust list, fonts and the demo deck are
 // precached (list + content hash written by scripts/write-precache.mjs); revocation lists are
 // network-first with a cached copy, marked "offline-copy" so the page refuses orders on it.
-const PRECACHE_VERSION = "8d8cf204616b";
+const PRECACHE_VERSION = "80316f11fd66";
 const SHELL_CACHE = `tempel-shell-${PRECACHE_VERSION}`;
 const LIST_CACHE = "tempel-lists-v1";
 const REVOCATION_PATH = /^\/api\/trust\/revocations\/[0-9a-f]{8}$/;
@@ -69,6 +69,12 @@ async function revocationList(request) {
   try {
     const res = await fetch(request);
     if (res.ok) await cache.put(request.url, res.clone());
+    // A server error is an outage, not an answer: serve the last copy (marked, so ordering is refused)
+    // rather than nothing — a revocation already fetched must not vanish because the store is down.
+    if (res.status >= 500) {
+      const hit = await cache.match(request.url);
+      if (hit) return offlineCopy(hit);
+    }
     return res;
   } catch (e) {
     const hit = await cache.match(request.url);

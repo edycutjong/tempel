@@ -116,3 +116,35 @@ test("A6/A15 across a reload: a replayed older list is refused by a fresh page w
   assert.match(v.revocation.detail, /replay/);
   assert.equal(m2.prepareOrder({ slot: 1, items: [{ item_id: "nu", qty: 1 }] }).ok, false);
 });
+
+test("a2a r03: a revocation seen on this device survives an outage or a replayed list (monotonic, never orderable)", async () => {
+  const w = await world();
+  const store = {};
+  const listStore = { load: () => JSON.parse(JSON.stringify(store)), save: (o) => Object.assign(store, JSON.parse(JSON.stringify(o))) };
+  const seqs = {};
+  const seqStore = { load: () => ({ ...seqs }), save: (o) => Object.assign(seqs, o) };
+  const revokedC1 = await signRevocationList(w.keys.privateKey, { kid: w.kid, seq: 3, issued_at: "2026-12-07T00:00:00Z", next_update: "2027-01-31T00:00:00Z", revoked: [{ card_id: w.cards.C1.cardId, at: "2026-12-07T00:00:00Z", reason: "card withdrawn" }] });
+  let serve = revokedC1;
+  const m1 = new Market({ issuers: w.market.issuers, fetchRevocationList: async () => serve, now: () => NOW, seqStore, listStore });
+  assert.equal((await m1.loadCard({ text: w.cards.C1.t1, bundle: w.cards.C1.b1 })).verdict.state, "revoked");
+  // 1. Same tab, the endpoint fails (5xx → fetcher returns null): the card must NOT flip back to verified.
+  serve = null;
+  assert.deepEqual(await m1.refresh(), []);
+  assert.equal(m1.cardsInHand().slots[0].state, "revoked");
+  // 2. A reloaded page whose transport replays the older seq-2 list (no C1 entry): still revoked.
+  const old = await signRevocationList(w.keys.privateKey, { kid: w.kid, seq: 2, issued_at: "2026-12-06T00:00:00Z", next_update: "2027-01-31T00:00:00Z", revoked: [] });
+  const m2 = new Market({ issuers: w.market.issuers, fetchRevocationList: async () => old, now: () => NOW, seqStore, listStore });
+  const v2 = (await m2.loadCard({ text: w.cards.C1.t1, bundle: w.cards.C1.b1 })).verdict;
+  assert.equal(v2.state, "revoked");
+  assert.match(v2.revocation.source, /last list seen on this device \(#3\)/);
+  // 3. A card NOT revoked, same outage: readable, but the fallback is never "fresh", so no order.
+  const v3 = (await m2.loadCard({ text: w.cards.C2.t1, bundle: w.cards.C2.b1 })).verdict;
+  assert.equal(v3.state, "verified");
+  assert.equal(v3.revocation.status, "stale");
+  assert.equal(m2.prepareOrder({ slot: 2, items: [{ item_id: v3.bundle.m[0][0], qty: 1 }], pickup: "2026-12-07T19:00" }).ok, false);
+  // 4. A tampered stored list is re-verified on use and ignored (falls back to "unknown", never trusted).
+  store[w.kid] = { ...store[w.kid], revoked: [] };
+  const m3 = new Market({ issuers: w.market.issuers, fetchRevocationList: async () => null, now: () => NOW, seqStore, listStore });
+  const v4 = (await m3.loadCard({ text: w.cards.C1.t1, bundle: w.cards.C1.b1 })).verdict;
+  assert.equal(v4.revocation.status, "unknown");
+});
