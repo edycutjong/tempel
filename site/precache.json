@@ -1,5 +1,5 @@
 {
- "version": "2dd5a8e119d6",
+ "version": "7300a8947b4b",
  "files": [
   "/",
   "/kartu",
@@ -15,6 +15,7 @@
   "/fonts/figtree-latin-400-normal.woff2",
   "/fonts/figtree-latin-600-normal.woff2",
   "/fonts/figtree-latin-800-normal.woff2",
+  "/icon.svg",
   "/index.html",
   "/js/app.js",
   "/js/kartu.js",

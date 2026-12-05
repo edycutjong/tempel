@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(ROOT, "site");
-const SKIP = [/^runtime\/langchain-runner\.mjs$/, /^runtime\/generated\/agent-runner\.bundle\.js$/, /^runtime\/README\.md$/, /\.hocon$/, /^precache\.json$/, /^sw\.js$/, /^runtime\.lock$/, /LICENSE/, /^vendor\/libs\/LOCK\.json$/, /^bridge\//, /^judge\/cards\/.*\.json$/];
+const SKIP = [/^runtime\/langchain-runner\.mjs$/, /^runtime\/generated\/agent-runner\.bundle\.js$/, /^runtime\/README\.md$/, /\.hocon$/, /^precache\.json$/, /^sw\.js$/, /^runtime\.lock$/, /LICENSE/, /^vendor\/libs\/LOCK\.json$/, /^bridge\//, /^judge\/cards\/.*\.json$/, /^og-image\.jpg$/];
 const files = [];
 (function walk(dir) {
   for (const f of readdirSync(dir).sort()) {
