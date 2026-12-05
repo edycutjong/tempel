@@ -1,0 +1,1 @@
+cognizant-ai-labs/agentic-web @ ffae6f28aeb936b8ed05708c0b88a411736d1f34 skills/agentify-website (scripts, templates, SKILL.md) — unmodified
