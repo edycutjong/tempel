@@ -38,8 +38,12 @@ export function parsePickup(text) {
   return { date: `${m[1]}-${m[2]}-${m[3]}`, minutes: h * 60 + mi, weekday: (check.getUTCDay() + 6) % 7, unix };
 }
 
-/** Is the stall open at this pickup? Uses ONLY the structured window o = [open, close, closed_wd]. */
-export function openAt(o, pickup) {
+/**
+ * Is the stall open at this pickup? Uses ONLY the structured window o = [open, close, closed_wd].
+ * `share` = the card grants the hours cap. Without it the window still gates the order, but the
+ * refusal never spells the hours out (a field the caps do not grant reaches no model).
+ */
+export function openAt(o, pickup, { share = true } = {}) {
   const [open, close, closed] = o;
   let businessDay = pickup.weekday;
   let inside;
@@ -50,8 +54,9 @@ export function openAt(o, pickup) {
     if (pickup.minutes < close) { inside = true; businessDay = (pickup.weekday + 6) % 7; }
     else inside = pickup.minutes >= open;
   }
-  if (!inside) return { ok: false, reason: `closed at ${hhmm(pickup.minutes)} — ${hoursInWords(o)}` };
-  if (closed & (1 << businessDay)) return { ok: false, reason: `closed on ${WD_ID[businessDay]} — ${hoursInWords(o)}` };
+  const hidden = "not open at that time (this card does not share its hours — ask the seller)";
+  if (!inside) return { ok: false, reason: share ? `closed at ${hhmm(pickup.minutes)} — ${hoursInWords(o)}` : hidden };
+  if (closed & (1 << businessDay)) return { ok: false, reason: share ? `closed on ${WD_ID[businessDay]} — ${hoursInWords(o)}` : hidden };
   return { ok: true };
 }
 
@@ -467,7 +472,7 @@ export class Market {
       if (!stalls.has(line.slot)) {
         const block = { slot: line.slot, seller: v.bundle.n, prices_as_printed: wibDate(v.iat), lines: [], subtotal_idr: 0 };
         if (p) {
-          const open = openAt(v.bundle.o, p);
+          const open = openAt(v.bundle.o, p, { share: Boolean(v.capsBits & CAPS.hours) });
           if (!open.ok) { block.closed = open.reason; refusals.push({ slot: line.slot, reason: `${v.bundle.n}: ${open.reason}` }); }
         }
         stalls.set(line.slot, block);
@@ -513,7 +518,7 @@ export class Market {
     const p = parsePickup(pickup);
     if (!p) return { ok: false, reason: "pickup must be YYYY-MM-DDTHH:MM (WIB)" };
     if (p.unix < this.now() - 300) return { ok: false, reason: "pickup time is in the past" };
-    const open = openAt(v.bundle.o, p);
+    const open = openAt(v.bundle.o, p, { share: Boolean(v.capsBits & CAPS.hours) });
     if (!open.ok) return { ok: false, reason: `${v.bundle.n}: ${open.reason}` };
     const plan = this.planBasket({ items: items.map((i) => ({ ...i, slot })), pickup });
     if (!plan.ok) return { ok: false, reason: plan.refusals.map((x) => x.reason).join("; ") };

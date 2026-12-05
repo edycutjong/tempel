@@ -148,3 +148,27 @@ test("a2a r03: a revocation seen on this device survives an outage or a replayed
   const v4 = (await m3.loadCard({ text: w.cards.C1.t1, bundle: w.cards.C1.b1 })).verdict;
   assert.equal(v4.revocation.status, "unknown");
 });
+
+test("a2a r03: a card without the hours cap never spells its hours out in a refusal (basket or order)", async () => {
+  const w = await world();
+  const s = DEMO_SELLERS.C2;
+  const spki = await exportSpki(w.keys.publicKey);
+  const card = await issueCard({ privateKey: w.keys.privateKey, spki, bundle: s.bundle, caps: 1 | 4, iat: DEMO_IAT, exp: DEMO_EXP, cardId: "c2f0000000000002", mirrorIndex: s.mirrorIndex });
+  const v = (await w.market.loadCard({ text: card.t1, bundle: card.b1 })).verdict;
+  assert.equal(v.state, "verified");
+  assert.deepEqual(s.bundle.o.slice(0, 2), [1020, 1380]); // 17:00-23:00, so 12:00 today is outside it
+  const pickup = "2026-12-07T12:00";
+  const item = s.bundle.m[0][0];
+  const basket = w.market.planBasket({ items: [{ slot: 1, item_id: item, qty: 1 }], pickup });
+  const order = w.market.prepareOrder({ slot: 1, items: [{ item_id: item, qty: 1 }], pickup });
+  assert.equal(order.ok, false, "the hidden window still gates the order");
+  const leak = /\d{2}[:.]\d{2}|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu/;
+  for (const text of [JSON.stringify(basket.refusals), order.reason]) {
+    assert.doesNotMatch(text.replace(pickup, "").replace(/closed at \d{2}:\d{2}/, ""), leak, text);
+    assert.match(text, /does not share its hours/);
+  }
+  // The same seller WITH the hours cap still gets the helpful refusal.
+  const withHours = await issueCard({ privateKey: w.keys.privateKey, spki, bundle: s.bundle, caps: 1 | 2 | 4, iat: DEMO_IAT, exp: DEMO_EXP, cardId: "c2e0000000000002", mirrorIndex: s.mirrorIndex });
+  await w.market.loadCard({ text: withHours.t1, bundle: withHours.b1 });
+  assert.match(w.market.prepareOrder({ slot: 2, items: [{ item_id: item, qty: 1 }], pickup }).reason, /closed (at|on)/);
+});
