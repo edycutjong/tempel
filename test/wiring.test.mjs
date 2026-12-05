@@ -1,4 +1,4 @@
-// a2a r03: Tempel's wiring into the sponsor Engine, driven the way the runtime drives it
+// Tempel's wiring into the sponsor Engine, driven the way the runtime drives it
 // (onLinkRequired once per slot, then onConsent on EVERY later peer call).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -57,7 +57,7 @@ test("refresh() fetches each issuer's list once per pass, however many of its ca
   assert.equal(fetches, 1);
 });
 
-test("fable P1-8: 'Allow this card for this visit' is remembered per CARD (asked once), never per host, and dies with a revocation", async () => {
+test("'Allow this card for this visit' is remembered per CARD (asked once), never per host, and dies with a revocation", async () => {
   const keys = await generateIssuerKey();
   const spki = await exportSpki(keys.publicKey);
   const kid = hex(await kidOf(spki));
@@ -81,4 +81,30 @@ test("fable P1-8: 'Allow this card for this visit' is remembered per CARD (asked
   assert.equal(asked, 2, "card 2 is asked on its own");
   list = await signRevocationList(keys.privateKey, { kid, seq: 3, issued_at: "2026-12-07T02:00:00Z", next_update: "2027-01-31T00:00:00Z", revoked: [{ card_id: DEMO_SELLERS.C1.cardId, at: "2026-12-07T02:00:00Z", reason: "withdrawn" }] });
   await assert.rejects(engine.onConsent({ peerLabel: "lapak_1", peerOrigin: "kartu-1.edycu.dev" }), /DICABUT/);
+});
+
+test("a card removed while the consent dialog is open is declined after the dialog", async () => {
+  const keys = await generateIssuerKey();
+  const spki = await exportSpki(keys.publicKey);
+  const kid = hex(await kidOf(spki));
+  const trust = { issuers: [{ kid, name: "Test Demo Issuer", spki_b64: b64(spki), mirrors: ["https://kartu.edycu.dev", "https://kartu-1.edycu.dev"], revocation_url: "https://x.invalid/r", min_seq: 1 }] };
+  const list = await signRevocationList(keys.privateKey, { kid, seq: 2, issued_at: "2026-12-06T00:00:00Z", next_update: "2027-01-31T00:00:00Z", revoked: [] });
+  const market = new Market({ issuers: issuersFromTrustList(trust), fetchRevocationList: async () => list, now: () => NOW });
+  const x = DEMO_SELLERS.C1;
+  const c = await issueCard({ privateKey: keys.privateKey, spki, bundle: x.bundle, caps: x.caps, iat: DEMO_IAT, exp: DEMO_EXP, cardId: x.cardId, mirrorIndex: x.mirrorIndex });
+  await market.loadCard({ text: c.t1, bundle: c.b1 });
+  const engine = { onConsent: async () => { market.removeCard(1); await new Promise((r) => setTimeout(r, 5)); return "card-visit"; } };
+  wireEngine(engine, market);
+  await engine.onLinkRequired({ reference: "lapak_1" });
+  assert.equal(await engine.onConsent({ peerLabel: "lapak_1", peerOrigin: "kartu-1.edycu.dev" }), "decline");
+});
+
+test("a hung revocation endpoint falls through (bounded fetch), so peer calls do not stall", async () => {
+  const { httpRevocationFetcher } = await import("../site/js/market.js");
+  const hang = (url, { signal }) => new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)));
+  const keepAlive = setTimeout(() => {}, 10_000); // Node unrefs AbortSignal.timeout timers
+  const t0 = Date.now();
+  await assert.rejects(httpRevocationFetcher(hang)({ revocation_url: "https://x.invalid/r" }), /TimeoutError|aborted|timed out/i);
+  clearTimeout(keepAlive);
+  assert.ok(Date.now() - t0 < 6000);
 });

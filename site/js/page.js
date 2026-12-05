@@ -44,10 +44,11 @@ function netStatus() {
   // The WORST list in hand decides what the pill says, with its date: one fresh issuer must not
   // hide another's stale list, and "offline copy"/"stale" are what the order gate actually reads.
   const revs = [...market.slots.values()].map((e) => e.verdict.revocation).filter(Boolean);
-  const oldest = revs.filter((r) => r.asOf).sort((a, b) => Date.parse(a.asOf) - Date.parse(b.asOf))[0];
-  const notFresh = revs.find((r) => r.status !== "fresh" || r.cached);
-  const why = notFresh ? (notFresh.cached ? "offline copy" : notFresh.status) : null;
-  pill.textContent = `${navigator.onLine ? "online" : "offline"}${oldest ? ` · revocation list of ${wibStamp(oldest.asOf)}` : ""}${why ? ` · ${why} — ordering paused` : ""}`;
+  const notFresh = (r) => r.status !== "fresh" || r.cached;
+  // One entry decides both the date and the reason: a non-fresh list first, else the oldest one.
+  const worst = revs.find(notFresh) || revs.filter((r) => r.asOf).sort((a, b) => Date.parse(a.asOf) - Date.parse(b.asOf))[0];
+  const why = worst && notFresh(worst) ? (worst.cached ? "offline copy" : worst.status) : null;
+  pill.textContent = `${navigator.onLine ? "online" : "offline"}${worst?.asOf ? ` · revocation list of ${wibStamp(worst.asOf)}` : ""}${why ? ` · ${why} — ordering paused` : ""}`;
   pill.dataset.online = String(navigator.onLine);
   $("#offline-banner").hidden = navigator.onLine;
 }
@@ -319,7 +320,9 @@ function renderReceipt(r) {
   box.hidden = false;
   const card = el("div", null, "receipt");
   card.append(el("h3", `Pesan untuk ${r.seller}`, "basket-title"));
-  card.append(el("p", "Siap di WhatsApp · WhatsApp has this message for the seller — you press send there; nothing is confirmed until the seller replies.", "receipt-note"));
+  card.append(el("p", r.opened
+    ? "Siap di WhatsApp · WhatsApp has this message for the seller — you press send there; nothing is confirmed until the seller replies."
+    : "Belum terkirim · Tap the link below to open WhatsApp with this message — you press send there; nothing is confirmed until the seller replies.", "receipt-note"));
   card.append(el("p", `To ${r.sent_to} — the number printed on verified card ${r.card_id}`, "basket-date"));
   card.append(el("pre", r.message, "receipt-msg"));
   const a = el("a", `wa.me/${r.sent_to.replace("+", "")} — open WhatsApp`, "btn", { href: r.wa_link, target: "_blank", rel: "noopener noreferrer" });

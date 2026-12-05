@@ -13,7 +13,7 @@ const PIN_CACHE = "tempel-pins-v1";
 // Offline: the app shell, the sponsor runtime, the trust list, fonts and the demo deck are
 // precached (list + content hash written by scripts/write-precache.mjs); revocation lists are
 // network-first with a cached copy, marked "offline-copy" so the page refuses orders on it.
-const PRECACHE_VERSION = "edb67704011e";
+const PRECACHE_VERSION = "e766396246ad";
 const SHELL_CACHE = `tempel-shell-${PRECACHE_VERSION}`;
 const LIST_CACHE = "tempel-lists-v1";
 const REVOCATION_PATH = /^\/api\/trust\/revocations\/[0-9a-f]{8}$/;
@@ -109,8 +109,9 @@ function json(body, status = 200) {
 }
 
 // A pin is a record of a card scanned on this device; the hand itself does not survive a reload,
-// so pins older than a day are dropped (checked whenever a new card is pinned).
-const PIN_MAX_AGE_MS = 24 * 3600e3;
+// so pins older than a week are dropped (checked whenever a new card is pinned). A week, not a day,
+// so a long-lived tab never loses the pin of a card it still has bound.
+const PIN_MAX_AGE_MS = 7 * 24 * 3600e3;
 async function expireOldPins(cache) {
   for (const req of await cache.keys()) {
     if (req.url === REVOKED_KEY) continue;

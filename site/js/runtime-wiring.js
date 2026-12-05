@@ -169,7 +169,13 @@ export function wireEngine(engine, market, hooks = {}) {
     }
     const answer = typeof defaultConsent === "function" ? await defaultConsent(info) : "decline";
     log({ type: "consent", slot, answer });
-    if (answer === "card-visit" && slot) { visitAllowed.add(bound.get(slot)?.cardId); return "allow"; }
+    if (slot && answer !== "decline") {
+      // The dialog awaited the buyer: the card may have been revoked or removed meanwhile.
+      const b2 = bound.get(slot);
+      const e2 = market.slots.get(slot);
+      if (!b2 || !e2 || e2.verdict.state !== "verified" || e2.verdict.card_id !== b2.cardId) { log({ type: "consent_denied", slot, after: "dialog" }); return "decline"; }
+      if (answer === "card-visit") { visitAllowed.add(b2.cardId); return "allow"; }
+    }
     return answer === "always" ? "allow" : answer; // never remember a whole host
   };
 

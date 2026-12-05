@@ -117,7 +117,7 @@ test("A6/A15 across a reload: a replayed older list is refused by a fresh page w
   assert.equal(m2.prepareOrder({ slot: 1, items: [{ item_id: "nu", qty: 1 }] }).ok, false);
 });
 
-test("a2a r03: a revocation seen on this device survives an outage or a replayed list (monotonic, never orderable)", async () => {
+test("a revocation seen on this device survives an outage or a replayed list (monotonic, never orderable)", async () => {
   const w = await world();
   const store = {};
   const listStore = { load: () => JSON.parse(JSON.stringify(store)), save: (o) => Object.assign(store, JSON.parse(JSON.stringify(o))) };
@@ -151,7 +151,7 @@ test("a2a r03: a revocation seen on this device survives an outage or a replayed
   assert.equal(v4.revocation.status, "unknown");
 });
 
-test("a2a r03: a card without the hours cap never spells its hours out in a refusal (basket or order)", async () => {
+test("a card without the hours cap never spells its hours out in a refusal (basket or order)", async () => {
   const w = await world();
   const s = DEMO_SELLERS.C2;
   const spki = await exportSpki(w.keys.publicKey);

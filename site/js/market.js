@@ -41,7 +41,8 @@ export function parsePickup(text) {
 /**
  * Is the stall open at this pickup? Uses ONLY the structured window o = [open, close, closed_wd].
  * `share` = the card grants the hours cap. Without it the window still gates the order, but the
- * refusal never spells the hours out (a field the caps do not grant reaches no model).
+ * refusal never spells the hours out. (Whether one proposed pickup is open still answers yes/no —
+ * the gate needs the window — so the hours are not printed, not unknowable.)
  */
 export function openAt(o, pickup, { share = true } = {}) {
   const [open, close, closed] = o;
@@ -68,7 +69,10 @@ export function openAt(o, pickup, { share = true } = {}) {
 export function httpRevocationFetcher(fetchImpl = (...a) => fetch(...a)) {
   return async (issuer) => {
     if (!issuer.revocation_url) return null;
-    const res = await fetchImpl(issuer.revocation_url, { cache: "no-store", credentials: "omit" });
+    // Bounded: peer calls now wait on this (consent re-gate), so a hung endpoint must fall through
+    // to the last list seen on this device instead of stalling every tool call.
+    const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined;
+    const res = await fetchImpl(issuer.revocation_url, { cache: "no-store", credentials: "omit", signal });
     if (!res.ok) return null;
     const list = await res.json();
     return res.headers.get("x-tempel-cache") === "offline-copy" ? { __cached: true, list } : list;
@@ -194,7 +198,8 @@ export class Market {
 
   /**
    * The live list failed (unreachable / rejected): fall back to the last list this device accepted, so a
-   * revocation already seen can never be undone by an outage or a replay. Never "fresh" ⇒ never orderable.
+   * revocation already seen is not undone by an outage or a replay (on this device, while its storage
+   * persists). Never "fresh" ⇒ never orderable.
    */
   async _lastSeen(kidHex, issuer, source, detail = undefined) {
     const last = this.lastList.get(kidHex);
@@ -406,7 +411,10 @@ export class Market {
       const i = this.pending.isi ?? isi;
       if (k && i && !(await pairs(k, i))) this.pending = null;
     }
-    const kunci = list.find((t) => { try { pointerFromText(t); return true; } catch { return false; } }) || null;
+    const kunciTexts = list.filter((t) => { try { pointerFromText(t); return true; } catch { return false; } });
+    // Two cards in one frame: take the small code that belongs to the big one in view.
+    let kunci = kunciTexts[0] || null;
+    if (isi && kunciTexts.length > 1) for (const k of kunciTexts) if (await pairs(k, isi)) { kunci = k; break; }
     if (kunci && (isi || this.pending?.isi)) {
       const r = await this.loadCard({ text: kunci, bundle: isi || this.pending.isi, slot });
       this.pending = null;
@@ -597,8 +605,8 @@ export class Market {
   }
 
   /** The confirm dialog records exactly what it showed for these args (see sendOrder `shown`). */
-  noteShown(args, order) { this.shown = { key: JSON.stringify(args), card_id: order.card_id, to: order.to, message: order.message }; }
-  takeShown(args) { const s = this.shown; this.shown = null; return s && s.key === JSON.stringify(args) ? s : null; }
+  noteShown(args, order) { (this.shownMap ||= new Map()).set(JSON.stringify(args), { card_id: order.card_id, to: order.to, message: order.message }); }
+  takeShown(args) { const k = JSON.stringify(args); const s = this.shownMap?.get(k) ?? null; this.shownMap?.delete(k); return s; }
 
   /**
    * website_send_order (irreversible). Re-verifies the card online first, then hands off to WhatsApp.

@@ -225,7 +225,7 @@ test("A15 fresh profile + validly signed list below min_seq → replay", async (
   assert.match(r.reason, /replay/);
 });
 
-test("a2a r03: bundle strings refuse separators, bidi controls and lone surrogates; deployers set their own kunci prefix", async () => {
+test("bundle strings refuse separators, bidi controls and lone surrogates; deployers set their own kunci prefix", async () => {
   const { encodeBundle, issueCard, generateIssuerKey, exportSpki, pointerFromText, virtualNetworkUrl } = await import("../src/index.js");
   const base = { ...DEMO_SELLERS.C2.bundle, n: "Warung Uji" };
   for (const bad of ["Warung Uji", "Warung ‮Uji", "Warung \ud800Uji", "Warung \udc00Uji"]) {

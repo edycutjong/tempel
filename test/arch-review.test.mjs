@@ -1,4 +1,4 @@
-// a2a round 03 (architecture review) regressions: each test names the finding it pins.
+// Architecture-review regressions: order binding, basket, note, clock, pairing, isi, reads, stores, pins.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Market, issuersFromTrustList, readBounded, localSeqStore, localListStore } from "../site/js/market.js";
@@ -22,7 +22,7 @@ async function world() {
 }
 const item = (label) => DEMO_SELLERS[label].bundle.m[0][0];
 
-test("qwen P1-1: the send is bound to what the dialog showed — a card swapped into the slot sends nothing", async () => {
+test("the send is bound to what the dialog showed — a card swapped into the slot sends nothing", async () => {
   const w = await world();
   const c1 = await w.issue("C1");
   await w.market.loadCard({ text: c1.t1, bundle: c1.b1 });
@@ -44,7 +44,7 @@ test("qwen P1-1: the send is bound to what the dialog showed — a card swapped 
   assert.equal(w.opened.length, 1);
 });
 
-test("fable P1-4 / grok P1: the confirm check does not replace the buyer's basket", async () => {
+test("the confirm check does not replace the buyer's basket", async () => {
   const w = await world();
   for (const l of ["C1", "C2"]) { const c = await w.issue(l); await w.market.loadCard({ text: c.t1, bundle: c.b1 }); }
   let emitted = 0;
@@ -56,7 +56,7 @@ test("fable P1-4 / grok P1: the confirm check does not replace the buyer's baske
   assert.equal(w.market.last.basket, basket);
 });
 
-test("qwen P2 / grok P1: a note is one plain line without bare domains", async () => {
+test("a note is one plain line without bare domains", async () => {
   const w = await world();
   const c = await w.issue("C1");
   await w.market.loadCard({ text: c.t1, bundle: c.b1 });
@@ -66,7 +66,7 @@ test("qwen P2 / grok P1: a note is one plain line without bare domains", async (
   assert.equal(w.market.prepareOrder({ ...base, note: "sambel pisah, jangan pedas" }).ok, true);
 });
 
-test("fable P0-1 / P1-7: the model gets a clock; without the preorder cap pickup is within 24 h", async () => {
+test("the model gets a clock; without the preorder cap pickup is within 24 h", async () => {
   const w = await world();
   assert.match(w.market.cardsInHand().now_wib, /^2026-12-07 10:00 WIB \(Senin\)$/);
   const c2 = await w.issue("C2"); // caps 15: no preorder
@@ -79,7 +79,7 @@ test("fable P0-1 / P1-7: the model gets a clock; without the preorder cap pickup
   assert.equal(w.market.prepareOrder({ slot: 2, items: [{ item_id: item("C1"), qty: 1 }], pickup: "2026-12-09T19:00" }).ok, true);
 });
 
-test("fable P1-3: a held big code from card A is never glued to card B's small code (no false PALSU)", async () => {
+test("a held big code from card A is never glued to card B's small code (no false PALSU)", async () => {
   const w = await world();
   const a = await w.issue("C1");
   const b = await w.issue("C2");
@@ -92,7 +92,7 @@ test("fable P1-3: a held big code from card A is never glued to card B's small c
   assert.equal((await w.market.scan([a.t1])).verdict.state, "verified");
 });
 
-test("grok P1 / qwen P2: an unreadable isi code is not stamped PALSU; readable bytes with the wrong digest still are", async () => {
+test("an unreadable isi code is not stamped PALSU; readable bytes with the wrong digest still are", async () => {
   const w = await world();
   const a = await w.issue("C1");
   const b = await w.issue("C2");
@@ -102,14 +102,14 @@ test("grok P1 / qwen P2: an unreadable isi code is not stamped PALSU; readable b
   assert.equal((await w.market.verify({ text: a.t1, bundle: b.b1 })).state, "forged", "A3 kept");
 });
 
-test("grok P1 / fable P2: an untrusted body is never buffered past the cap", async () => {
+test("an untrusted body is never buffered past the cap", async () => {
   const big = new Response(new Uint8Array(100_000));
   assert.equal(await readBounded(big, 8192), null);
   const small = await readBounded(new Response(new Uint8Array([1, 2, 3])), 8192);
   assert.deepEqual([...small], [1, 2, 3]);
 });
 
-test("fable P1-1 / P1-6: stores merge (a stale tab cannot lower the floor) and survive blocked storage", () => {
+test("stores merge (a stale tab cannot lower the floor) and survive blocked storage", () => {
   const mem = new Map();
   const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
   const a = localSeqStore(storage);
@@ -125,7 +125,7 @@ test("fable P1-1 / P1-6: stores merge (a stale tab cannot lower the floor) and s
   localSeqStore(blocked).save({ x: 1 }); // must not throw
 });
 
-test("qwen P2 / fable P2: a card whose signed URL names another host is pinned under the slot's virtual path", async () => {
+test("a card whose signed URL names another host is pinned under the slot's virtual path", async () => {
   const w = await world();
   const c = await w.issue("C2", { url: "https://seller.example.org/tempel" });
   const v = (await w.market.loadCard({ text: c.t1, bundle: c.b1 })).verdict;

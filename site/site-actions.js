@@ -23,7 +23,7 @@ class SiteActions {
   static registerActions(actions) {
     actions.register({
       name: "cards_in_hand",
-      description: "Read the up to 3 stall cards the buyer scanned: slot, state (verified, revoked, expired, forged, unknown_issuer, pointer_valid_bundle_unverified or empty), seller, issuer, capabilities, expiry, revocation status and the refusal reason, plus now_wib (the current date and time in WIB). Call it before using any card, in each turn that needs cards: the buyer can scan or remove cards on the page. Re-checks every card with its issuer first.",
+      description: "Read the up to 3 stall cards the buyer scanned: slot, state (verified, revoked, expired, forged, unknown_issuer, pointer_valid_bundle_unverified or empty), seller, issuer, capabilities, expiry, revocation status and the refusal reason, plus now_wib (the current date and time in WIB). Call it before using any card, in each turn that needs cards: the buyer can scan or remove cards on the page. Tries to re-check every card with its issuer first; the revocation fields say whether that succeeded.",
       effect: "read",
       availability: "local-only",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
