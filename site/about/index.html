@@ -74,7 +74,7 @@ code,.mono{font-family:var(--font-data);font-weight:700}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(200,201,194,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(200,201,194,.55) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 60%,transparent 100%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,60px);align-items:start}
 .copy{padding-top:clamp(4px,2vw,30px)}
-h1{font-size:clamp(34px,4.45vw,64px);line-height:.98;margin:20px 0 24px;text-wrap:balance}
+h1{font-size:clamp(34px,4.2vw,60px);line-height:.98;margin:20px 0 24px}
 h1 .sign{display:inline-block;background:var(--ink);color:var(--paper);padding:.04em .2em .12em;margin-top:.1em;transform:rotate(-1.2deg);box-shadow:5px 6px 0 rgba(28,28,26,.16);white-space:nowrap}
 .sub{max-width:35em;color:#2c2d2a;margin:0}
 .sub b{font-weight:800;color:var(--ink)}
@@ -330,7 +330,7 @@ footer a{color:#E9EAE4}
   <div class="wrap">
     <div class="copy">
       <p class="lbl">Open Agentic Web Challenge · an agent you can photocopy</p>
-      <h1 id="h1">The stall has no website. Its photocopy <span class="sign">speaks for it.</span></h1>
+      <h1 id="h1">The stall has no website.<br>Its photocopy <span class="sign">speaks for it.</span></h1>
       <p class="sub">A food stall in Jakarta has a laminated sign, not a domain. Tempel puts its agent on a signed A5 sheet: a <b>120-byte</b> pointer and the menu, in two QR codes. A legible copy carries the same signed bytes, run through <b>five checks</b> in code, and the sponsor runtime runs the seller's agent. <b>The seller runs no server.</b></p>
       <div class="cta">
         <a class="btn k" href="https://github.com/edycutjong/tempel">View on GitHub</a>
@@ -360,7 +360,7 @@ footer a{color:#E9EAE4}
               <li data-id="digest" data-status="pass"><b class="st">LULUS</b><span class="nm">ISI <i>contents digest</i></span><span class="dt">sha256 1dd855a1… = signed</span></li>
             </ol>
             <p class="verdict" id="verdict" data-tone="after">SESUAI ASLINYA · matches the original · Tempel Demo Issuer (operated by the builder)</p>
-            <p class="live" id="live"><b>RECORDED</b> · 2026-12-05 21:37 UTC by the page generator (Node, paper-peer, live list #5). With JavaScript on, this page checks the sheet again in your browser.</p>
+            <p class="live" id="live"><b>RECORDED</b> · 2026-12-05 21:45 UTC by the page generator (Node, paper-peer, live list #5). With JavaScript on, this page checks the sheet again in your browser.</p>
           </div>
         </div>
       </div>
@@ -413,7 +413,7 @@ footer a{color:#E9EAE4}
         <li><button type="button" data-f="sig" data-name="SIGNATURE" data-v="64 bytes" data-m="ECDSA P-256 by the issuer over the 56 bytes before it" aria-pressed="false">SIGNATURE <small>64</small></button></li>
       </ul>
       <p class="readout" id="field-readout" aria-live="polite"><b>FIELD</b> · point at a field</p>
-      <p class="livenote" id="bytes-live"><b>RECORDED</b> · table written by the page generator from C1's kunci (2026-12-05 21:37 UTC).</p>
+      <p class="livenote" id="bytes-live"><b>RECORDED</b> · table written by the page generator from C1's kunci (2026-12-05 21:45 UTC).</p>
     </div>
   </div>
 </section>
@@ -527,7 +527,7 @@ footer a{color:#E9EAE4}
         <li><code>c9e2e00000000001</code><span>"e2e: seller moved — card withdrawn"</span><time>2026-12-05 16:28 UTC</time></li>
         <li><code>c4a0000000000004</code><span>"demo: card withdrawn"</span><time>2026-12-05 16:35 UTC</time></li>
       </ol>
-      <p class="livenote" id="reg-live"><b>RECORDED</b> · fetched by the page generator at 2026-12-05 21:37 UTC; with JavaScript on, this page fetches the list again and checks its signature.</p>
+      <p class="livenote" id="reg-live"><b>RECORDED</b> · fetched by the page generator at 2026-12-05 21:45 UTC; with JavaScript on, this page fetches the list again and checks its signature.</p>
     </div>
   </div>
 </section>
@@ -580,7 +580,7 @@ footer a{color:#E9EAE4}
 <footer>
   <div class="wrap">
     <span>Tempel · MIT · card spec CC-BY-4.0 · Open Agentic Web Challenge</span>
-    <span>DEMO sellers are fictional · page built from evidence @ 9e825c9</span>
+    <span>DEMO sellers are fictional · page built from evidence @ 0c1ada1</span>
     <span><a href="/">Open Tempel</a> · <a href="/judge">Stamp tour</a> · <a href="/kartu">Make a card</a> · <a href="/pitch">Pitch deck</a></span>
   </div>
 </footer>

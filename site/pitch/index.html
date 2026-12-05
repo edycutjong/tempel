@@ -171,8 +171,8 @@ code{font-family:var(--font-data);font-weight:700}
 .desk[data-state="decoded"] .qrbox[data-on="1"]{opacity:1}
 .sheet.thump{animation:thump .24s .09s ease-out}
 @keyframes thump{0%{transform:rotate(-1.6deg) translateY(0)}35%{transform:rotate(-1.6deg) translateY(3px) scale(.997)}100%{transform:rotate(-1.6deg) translateY(0)}}
-.s-desk h2{font-size:68px;color:#F4F4F0}
-.slip{margin-top:34px;background:var(--paper);color:var(--ink);padding:20px 26px 16px;box-shadow:0 18px 34px rgba(0,0,0,.45);transform:rotate(.6deg)}
+.s-desk h2{font-size:62px;color:#F4F4F0}
+.slip{margin-top:26px;background:var(--paper);color:var(--ink);padding:20px 26px 16px;box-shadow:0 18px 34px rgba(0,0,0,.45);transform:rotate(.6deg)}
 .slip-h{font:700 16px/1.3 var(--font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .checks{list-style:none;margin:0;padding:0}
 .checks li{display:grid;grid-template-columns:104px 330px minmax(0,1fr);column-gap:18px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--rule)}
@@ -184,16 +184,16 @@ code{font-family:var(--font-data);font-weight:700}
 .checks li[data-status="skip"] .st,.checks li[data-status="skip"] .dt,.checks li[data-status="wait"] .st{color:var(--before)}
 .verdict{font:700 22px/1.35 var(--font-data);margin:14px 0 2px;min-height:1.35em}
 .verdict[data-tone="revoked"]{color:var(--revoked)}
-.live{font:400 21px/1.45 var(--font-data);color:#B9BAB3;margin:24px 0 0;min-height:2.9em}
+.live{font:400 20px/1.45 var(--font-data);color:#B9BAB3;margin:16px 0 0;min-height:2.9em}
 .live b{color:#fff;letter-spacing:.06em}
-.dk-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
+.dk-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:14px}
 .dk-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px 10px;background:rgba(251,251,248,.06);border:1.5px solid #50514b;color:#E9EAE4;transition:transform .15s ease,border-color .15s ease,background .15s ease}
 .dk-tabs button:hover{border-color:#E9EAE4;transform:translateY(-3px)}
 .dk-tabs button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .dk-tabs button[aria-pressed="true"]{border-color:#fff;background:rgba(251,251,248,.14);box-shadow:inset 0 -5px 0 #fff}
 .dk-tabs img{width:52px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
 .dk-tabs b{display:block;font:700 17px/1.2 var(--font-data);letter-spacing:.05em}
-.dk-tabs i{display:block;font:400 17px/1.25 var(--font-body);font-style:normal;color:#B9BAB3}
+.dk-tabs i{display:block;font:400 15.5px/1.2 var(--font-body);font-style:normal;color:#B9BAB3}
 .dk-tabs em{display:block;margin-top:4px;font:700 16px/1.2 var(--font-data);font-style:normal;letter-spacing:.04em;min-height:1.2em;color:#fff}
 .dk-tabs em[data-tone="revoked"]{color:#FF9E94}
 .js .desk:not([data-run]) .slot svg,.js .desk:not([data-run]) .checks .st,.js .desk:not([data-run]) .verdict,.js .desk:not([data-run]) .dk-tabs em{visibility:hidden}
@@ -336,7 +336,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
     <figure class="cv-glass in" style="--d:2" data-exhibit>
       <span class="ptag">Fotokopi · C1COPY</span>
       <div class="sheet"><img src="/about/media/s-C1COPY.webp" width="900" height="1277" alt="Deck image C1COPY: a simulated second-generation photocopy of the demo card Nasi Uduk Bu Sari (DEMO), stamped SESUAI ASLINYA."><div class="slot"><svg viewBox="0 0 120 120" width="220" height="220" class="cap cap-after" role="img" aria-label="SESUAI ASLINYA — matches the original, issuer Tempel Demo Issuer (operated by the builder)"><defs><filter id="csf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="49" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter><path id="csr" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><g filter="url(#csf)" transform="rotate(-9 60 60)"><circle cx="60" cy="60" r="56" fill="none" stroke-width="3.2" class="cap-ink"/><circle cx="60" cy="60" r="40" fill="none" stroke-width="1.4" class="cap-ink"/><text class="cap-ring"><textPath href="#csr" startOffset="0">SESUAI DENGAN ASLINYA · KID 5a42fa3a · SHA 1dd855a1 · LIST #5 · </textPath></text><text x="60" y="57.4" text-anchor="middle" class="cap-word" font-size="15">SESUAI</text><text x="60" y="73.4" text-anchor="middle" class="cap-word" font-size="15">ASLINYA</text></g></svg></div></div>
-      <figcaption>Recorded 2026-12-05 21:37 UTC · simulated copy, gen 2 · DEMO card</figcaption>
+      <figcaption>Recorded 2026-12-05 21:45 UTC · simulated copy, gen 2 · DEMO card</figcaption>
     </figure>
     <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>an agent you can photocopy</span><span class="n">01 / 10</span></footer>
     <aside class="notes">Tempel puts a street stall that has no website onto the open agentic web. Its agent is printed: a signed A5 sheet with two QR codes. A photocopy of that sheet still verifies, from its own bytes, and the seller runs no server. The stamp on the copy is the product's own verdict stamp.</aside>
@@ -412,7 +412,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
         </ol>
         <p class="verdict" id="d-verdict" data-tone="after">SESUAI ASLINYA · matches the original · Tempel Demo Issuer (operated by the builder)</p>
       </div>
-      <p class="live in" style="--d:3" id="d-live" data-exhibit><b>RECORDED</b> · 2026-12-05 21:37 UTC through the same verifier · list #5. With JavaScript, all six sheets are re-checked here.</p>
+      <p class="live in" style="--d:3" id="d-live" data-exhibit><b>RECORDED</b> · 2026-12-05 21:45 UTC through the same verifier · list #5. With JavaScript, all six sheets are re-checked here.</p>
       <div class="dk-tabs in" style="--d:3" id="d-tabs" data-exhibit>
         <button type="button" data-sheet="F1" aria-pressed="false"><img src="/about/media/t-F1.webp" alt="" width="144" height="204"><span><b>STIKER PALSU</b><i>look-alike, other key</i><em class="tv" data-tone="revoked">TIDAK DIKENAL</em></span></button>
         <button type="button" data-sheet="F2" aria-pressed="false"><img src="/about/media/t-F2.webp" alt="" width="144" height="204"><span><b>HARGA DIUBAH</b><i>price edited</i><em class="tv" data-tone="revoked">PALSU</em></span></button>
@@ -503,7 +503,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
         <li><code>c9e2e00000000001</code><span>"e2e: seller moved — card withdrawn"</span><time>2026-12-05 16:28 UTC</time></li>
         <li><code>c4a0000000000004</code><span>"demo: card withdrawn"</span><time>2026-12-05 16:35 UTC</time></li>
       </ol>
-      <p class="live" id="reg-live"><b>RECORDED</b> · 2026-12-05 21:37 UTC; with JavaScript the live list is fetched and its signature checked here.</p>
+      <p class="live" id="reg-live"><b>RECORDED</b> · 2026-12-05 21:45 UTC; with JavaScript the live list is fetched and its signature checked here.</p>
     </div>
     <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span>revoke</span><span class="n">07 / 10</span></footer>
     <aside class="notes">The issuer signs a revocation list and publishes it. In one live run, 902 milliseconds passed between publishing a new list and the live endpoint serving it, and the same run then saw the revoked stall refused. Copies carry the same card id, so at their next online check they fail with the original. The list on the right is fetched now and its signature is checked in this browser.</aside>
@@ -557,7 +557,7 @@ html:not(.js) .nav,html:not(.js) .np{display:none}
       <img src="/about/media/judge-slots.webp" width="888" height="1378" alt="The /judge stamp tour in a browser: three demo cards stamped in their slots.">
       <figcaption class="src">/judge, captured 2026-12-05 20:21 UTC · evidence/landing-media.json</figcaption>
     </figure>
-    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span class="ver">v9e825c9 · built 2026-12-05 21:37 UTC</span><span class="n">10 / 10</span></footer>
+    <footer class="foot"><span class="wm"><img src="/icon.svg" alt="" width="34" height="34">Tempel</span><span class="ver">v0c1ada1 · built 2026-12-05 21:45 UTC</span><span class="n">10 / 10</span></footer>
     <aside class="notes">Try the stamp tour at tempel.edycu.dev/judge: it needs no printer, no camera and no key. The code, the evidence files and the card spec are in the repository.</aside>
   </section>
 
