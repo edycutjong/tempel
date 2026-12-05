@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:8194",
-  "run_at": "2026-12-05T17:09:21.115Z",
+  "run_at": "2026-12-05T17:10:21.619Z",
   "model": "SCRIPTED (Playwright fulfils the Otari endpoint; no model was called)",
   "pickup": "2026-12-06T19:00",
   "passed": 26,
@@ -18,7 +18,7 @@
     {
       "id": "S1 every deck image decodes BOTH codes with jsQR only and lands in its documented state",
       "ok": true,
-      "detail": "C1:verified:310ms C2:verified:143ms C3:verified:141ms C2V:verified:142ms C1NM:verified:241ms C1COPY:verified:454ms F1:unknown_issuer:145ms F2:forged:235ms F3:expired:140ms F4:verified:122ms C4:revoked:137ms"
+      "detail": "C1:verified:296ms C2:verified:160ms C3:verified:153ms C2V:verified:136ms C1NM:verified:225ms C1COPY:verified:456ms F1:unknown_issuer:132ms F2:forged:235ms F3:expired:124ms F4:verified:123ms C4:revoked:128ms"
     },
     {
       "id": "S1 no CSP / Trusted Types violation",
@@ -70,7 +70,7 @@
     {
       "id": "S4 A9 revoked mid-session: slot dropped from the runtime; the next lapak_2 call is refused with the issuer's reason (not 'did not link')",
       "ok": true,
-      "detail": "PASAR-AGAIN: Error from tool 'lapak_2': Refused by Tempel: card bd437485324a7258 (slot 2) is DICABUT (revoked) by Judge sandbox issuer (this tab only): \"seller moved — card withdrawn\". Do not use this stall; re-plan with"
+      "detail": "PASAR-AGAIN: Error from tool 'lapak_2': Refused by Tempel: card 4dcce026060e01e8 (slot 2) is DICABUT (revoked) by Judge sandbox issuer (this tab only): \"seller moved — card withdrawn\". Do not use this stall; re-plan with"
     },
     {
       "id": "S4 send_order review dialog carries the card's own number, the code-built text and the print date",
@@ -122,43 +122,43 @@
       "C1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 310,
+        "ms": 296,
         "state": "verified"
       },
       "C2": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 143,
+        "ms": 160,
         "state": "verified"
       },
       "C3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 141,
+        "ms": 153,
         "state": "verified"
       },
       "C2V": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 142,
+        "ms": 136,
         "state": "verified"
       },
       "C1NM": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 241,
+        "ms": 225,
         "state": "verified"
       },
       "C1COPY": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 454,
+        "ms": 456,
         "state": "verified"
       },
       "F1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 145,
+        "ms": 132,
         "state": "unknown_issuer"
       },
       "F2": {
@@ -170,23 +170,23 @@
       "F3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 140,
+        "ms": 124,
         "state": "expired"
       },
       "F4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 122,
+        "ms": 123,
         "state": "verified"
       },
       "C4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 137,
+        "ms": 128,
         "state": "revoked"
       }
     },
-    "tourMs": 1021,
+    "tourMs": 1087,
     "offline": {
       "state": "verified",
       "src": "paper",
