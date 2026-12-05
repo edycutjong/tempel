@@ -8,7 +8,7 @@ permissions:
 jobs:
   deploy:
     # Dormant while the repository is private; while private, deploys run from the builder's Mac.
-    if: ${{ !github.event.repository.private }}
+    if: ${{ !github.event.repository.private && (github.event_name == 'push' || !github.event.pull_request.head.repo.fork) }}
     runs-on: ubuntu-latest
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}

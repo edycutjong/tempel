@@ -1,6 +1,6 @@
 title = "tempel gitleaks"
 [extend]
 useDefault = true
-[[allowlists]]
+[allowlist]
 description = "localStorage key NAMES (not secrets) in the revocation-seq stores"
 regexes = ['''(tetangga|tempel)-revocation-seq-v1''']
