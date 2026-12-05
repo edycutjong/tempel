@@ -16,7 +16,9 @@
     "serve": "node vendor/agentify-website/scripts/serve_site.mjs site --port 8080",
     "e2e:pin": "node e2e/pin.e2e.mjs",
     "smoke:otari": "node scripts/otari-smoke.mjs --model google/gemini-3.7-flash",
-    "vercel:config": "node scripts/write-vercel-config.mjs"
+    "vercel:config": "node scripts/write-vercel-config.mjs",
+    "e2e:revoke": "node e2e/revoke.e2e.mjs",
+    "revoke": "node scripts/revoke-demo.mjs"
   },
   "dependencies": {
     "qrcode": "^1.5.4"

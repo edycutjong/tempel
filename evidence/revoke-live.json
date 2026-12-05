@@ -1,0 +1,133 @@
+{
+  "ran_at": "2026-12-05T16:20:24.138Z",
+  "base": "https://tempel.edycu.dev",
+  "issuer_kid": "5a42fa3a",
+  "spike_card": "c9e2e00000000001",
+  "model": "scripted via Playwright route at the Otari URL (no request reached Otari)",
+  "seq_before": 1,
+  "published": "published demo issuer 5a42fa3a list seq 2: 1 revoked",
+  "propagation_ms": 1092,
+  "checks": [
+    {
+      "id": "1 verified with a fresh list from the live endpoint",
+      "ok": true
+    },
+    {
+      "id": "1 lapak_1 bound and answered",
+      "ok": true
+    },
+    {
+      "id": "1 peer files served by the SW pin only",
+      "ok": true
+    },
+    {
+      "id": "2 list published (seq up) and visible on the live endpoint",
+      "ok": true
+    },
+    {
+      "id": "3 refresh → revoked with the issuer's reason",
+      "ok": true
+    },
+    {
+      "id": "3 slot dropped: link unbound, stored key purged, SW 410",
+      "ok": true
+    },
+    {
+      "id": "4 lapak_1 called again → refused (no link), no 200 for the card's files",
+      "ok": true
+    },
+    {
+      "id": "4 conversation from turn 1 kept",
+      "ok": true
+    }
+  ],
+  "turn1": {
+    "state": "verified",
+    "revocation": "fresh",
+    "seq": 1,
+    "reply": "PASAR: {\"cruse\":1,\"text\":\"LAPAK: Uji coba Rp1000\",\"presentation\":null,\"source\":{\"origin\":\"kartu-3.edycu.dev\",\"network\":\"lapak\",\"agent\":\"lapak\",\"invocation\":\"cruse-2\"}}",
+    "history": 2,
+    "bound": [
+      1
+    ]
+  },
+  "turn2": {
+    "changed": [
+      {
+        "slot": 1,
+        "from": "verified",
+        "to": "revoked"
+      }
+    ],
+    "slot": {
+      "slot": 1,
+      "state": "revoked",
+      "card_id": "c9e2e00000000001",
+      "seller": null,
+      "link": "https://tempel.edycu.dev/K/AEHFUQX2HLE6FYAAAAAAAALLCQV242Z3Y27AABZWPPT5CY3AKQJ5B2LTBOAGEPUSH43NGDEVZXAPRGTNEON62YAF3IVPEVYR5TC63IZOLIWYUCDK7F26BMTRMICV62BLQR23IT53NXXM5322KWXLOJWNEUEU64NQKAXEFD6UVAWTLIF2VGJWO6DEZVYE7ROF",
+      "issuer": "Tempel Demo Issuer (operated by the builder)",
+      "caps": [
+        "offer",
+        "hours",
+        "order_wa"
+      ],
+      "expires": "2027-01-04",
+      "revocation_as_of": "2026-12-05T16:20:22.775Z",
+      "revocation_status": "fresh",
+      "reason": "e2e: seller moved — card withdrawn"
+    },
+    "swStatus": 410,
+    "stored": [],
+    "reply": "PASAR: The user did not link 'lapak_1'. Continue without it.",
+    "historyBefore": 2,
+    "historyAfter": 4,
+    "log": [
+      {
+        "type": "link_required",
+        "reference": "lapak_1",
+        "slot": 1
+      },
+      {
+        "type": "slot_dropped",
+        "slot": 1,
+        "cardId": "c9e2e00000000001",
+        "state": "revoked"
+      },
+      {
+        "type": "link_required",
+        "reference": "lapak_1",
+        "slot": 1
+      }
+    ],
+    "linkNow": null
+  },
+  "kartuTurn1": [
+    {
+      "url": "https://kartu-3.edycu.dev/c/c9e2e00000000001/agent-manifest.json",
+      "status": 200,
+      "fromSW": true
+    },
+    {
+      "url": "https://kartu-3.edycu.dev/c/c9e2e00000000001/agent-manifest.json",
+      "status": 200,
+      "fromSW": true
+    },
+    {
+      "url": "https://kartu-3.edycu.dev/c/c9e2e00000000001/lapak.network.json",
+      "status": 200,
+      "fromSW": true
+    },
+    {
+      "url": "https://kartu-3.edycu.dev/c/c9e2e00000000001/links.json",
+      "status": 200,
+      "fromSW": true
+    }
+  ],
+  "kartuTurn2": [
+    {
+      "url": "https://kartu-3.edycu.dev/c/c9e2e00000000001/agent-manifest.json",
+      "status": 410,
+      "fromSW": true
+    }
+  ]
+}

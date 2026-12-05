@@ -119,6 +119,19 @@ export function wireEngine(engine, market, hooks = {}) {
     if (revokedCardId) await swCall({ type: "revoke", cardId: revokedCardId });
   }
 
+  // Whenever a bound slot's card stops being verified (revoked, expired, removed), drop it from
+  // the runtime at once — before the model can call it again.
+  market.onChange(async () => {
+    for (const [slot, b] of [...bound]) {
+      const e = market.slots.get(slot);
+      if (!e || e.verdict.state !== "verified" || e.verdict.card_id !== b.cardId) {
+        const revokedCardId = e?.verdict.state === "revoked" ? b.cardId : null;
+        await dropSlot(slot, { revokedCardId });
+        log({ type: "slot_dropped", slot, cardId: b.cardId, state: e?.verdict.state ?? "removed" });
+      }
+    }
+  });
+
   purgeStoredLinks();
   return { bound, dropSlot };
 }

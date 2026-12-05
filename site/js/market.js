@@ -126,6 +126,23 @@ export class Market {
     return { ok: true, slot: free, verdict: v };
   }
 
+  /** Re-run the whole gate for every card in hand (online revocation check). Returns slots whose state changed. */
+  async refresh() {
+    const changed = [];
+    for (const [slot, e] of this.slots) {
+      const v = e.verdict;
+      if (!v.pointer) continue;
+      const again = await verifyCard(concatPointer(v.pointer), {
+        issuers: this.issuers, bundleBytes: v.bundleBytes || null, now: this.now(),
+        revocationFor: (kid, issuer) => this.revocationFor(kid, issuer),
+      });
+      if (again.state !== v.state) changed.push({ slot, from: v.state, to: again.state });
+      e.verdict = { ...again, form: v.form, printedHost: v.printedHost };
+    }
+    if (changed.length) this._changed();
+    return changed;
+  }
+
   removeCard(slot) {
     if (!this.slots.delete(slot)) return { ok: false, reason: `slot ${slot} is empty` };
     this._changed();
