@@ -2,7 +2,7 @@
 // (agentify-website "Share reads"). It runs here, in a hidden frame on Tempel's origin, with
 // Tempel's own code. It returns only public data printed on the card itself, so every site may
 // call it ("*"). It cannot see anyone's cards in hand. No write is shared.
-import { Market, issuersFromTrustList, httpRevocationFetcher, localSeqStore, localListStore } from "../js/market.js";
+import { Market, issuersFromTrustList, httpRevocationFetcher, localSeqStore, localListStore, readBounded } from "../js/market.js";
 
 class BridgeActions {
   static EVERY_SITE = ["*"];
@@ -27,17 +27,23 @@ class BridgeActions {
 
   // Same fetcher and anti-rollback store as the page (this frame is on Tempel's origin), so a
   // replayed older list is refused here too and a Service Worker offline copy is reported as one.
+  // The trust list is fetched once per 5 minutes per frame, not once per call.
+  static trust = null;
+  static trustAt = 0;
   static async makeMarket() {
-    const res = await fetch(new URL("../trust/issuers.json", import.meta.url), { cache: "no-cache" });
-    const trust = res.ok ? await res.json() : { issuers: [] };
+    if (!BridgeActions.trust || Date.now() - BridgeActions.trustAt > 300_000) {
+      const res = await fetch(new URL("../trust/issuers.json", import.meta.url), { cache: "no-cache" });
+      BridgeActions.trust = res.ok ? await res.json() : { issuers: [] };
+      BridgeActions.trustAt = res.ok ? Date.now() : 0;
+    }
+    const trust = BridgeActions.trust;
     return new Market({
       issuers: issuersFromTrustList(trust),
       fetchRevocationList: httpRevocationFetcher(),
       seqStore: localSeqStore(),
       listStore: localListStore(),
       fetchBundle: async (url) => {
-        const r = await fetch(url, { credentials: "omit" });
-        return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
+        return readBounded(await fetch(url, { credentials: "omit" }));
       },
     });
   }

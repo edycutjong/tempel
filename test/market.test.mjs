@@ -129,7 +129,9 @@ test("a2a r03: a revocation seen on this device survives an outage or a replayed
   assert.equal((await m1.loadCard({ text: w.cards.C1.t1, bundle: w.cards.C1.b1 })).verdict.state, "revoked");
   // 1. Same tab, the endpoint fails (5xx → fetcher returns null): the card must NOT flip back to verified.
   serve = null;
-  assert.deepEqual(await m1.refresh(), []);
+  const changed = await m1.refresh();
+  assert.ok(changed.every((c) => c.from === "revoked" && c.to === "revoked"), "no state flip");
+  assert.equal(changed[0]?.revocation, "stale", "the status change (fresh → stale) is reported so the stamp re-renders");
   assert.equal(m1.cardsInHand().slots[0].state, "revoked");
   // 2. A reloaded page whose transport replays the older seq-2 list (no C1 entry): still revoked.
   const old = await signRevocationList(w.keys.privateKey, { kid: w.kid, seq: 2, issued_at: "2026-12-06T00:00:00Z", next_update: "2027-01-31T00:00:00Z", revoked: [] });

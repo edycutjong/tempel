@@ -326,11 +326,11 @@ const slots = (page) => page.evaluate(() => window.__tempel.market.cardsInHand()
   await page.evaluate(() => window.__tempel.directSend("C2"));
   const gate = await page.textContent("#gate-result");
   await page.screenshot({ path: join(SHOTS, "receipt-and-refusal.png"), fullPage: true });
-  await check("S4 sandbox Bu Sari's order: confirmed → wa.me opened with the code-built text; receipt says sent, not confirmed", async () => {
+  await check("S4 sandbox Bu Sari's order: confirmed → wa.me opened with the code-built text; receipt says WhatsApp has the message and the buyer presses send, not confirmed", async () => {
     assert.ok(popup, "a window opened");
     assert.equal(s.waOpened.length, 1);
     assert.match(s.waOpened[0], /^https:\/\/wa\.me\/628000000001\?text=/);
-    assert.match(receipt, /not confirmed until the seller replies/);
+    assert.match(receipt, /you press send there; nothing is confirmed until the seller replies/);
     assert.match(receipt, /wa\.me\/628000000001/);
   });
   await check("S4 sandbox Pak Darto's order refused by the gate with the tab issuer's revocation", async () => {

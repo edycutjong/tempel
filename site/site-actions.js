@@ -17,17 +17,17 @@ const lines = {
     },
   },
 };
-const pickup = { type: "string", minLength: 16, maxLength: 16, description: "Pickup time in WIB, YYYY-MM-DDTHH:MM, such as 2026-12-07T19:00." };
+const pickup = { type: "string", minLength: 16, maxLength: 16, description: "Pickup time in WIB, YYYY-MM-DDTHH:MM. Build the date from now_wib in website_cards_in_hand (you have no other clock)." };
 
 class SiteActions {
   static registerActions(actions) {
     actions.register({
       name: "cards_in_hand",
-      description: "Read the up to 3 stall cards the buyer scanned: slot, state (verified, revoked, expired, forged, unknown_issuer, pointer_valid_bundle_unverified or empty), seller, issuer, capabilities, expiry, revocation status and the refusal reason. Call it before using any card, in each turn that needs cards: the buyer can scan or remove cards on the page.",
+      description: "Read the up to 3 stall cards the buyer scanned: slot, state (verified, revoked, expired, forged, unknown_issuer, pointer_valid_bundle_unverified or empty), seller, issuer, capabilities, expiry, revocation status and the refusal reason, plus now_wib (the current date and time in WIB). Call it before using any card, in each turn that needs cards: the buyer can scan or remove cards on the page. Re-checks every card with its issuer first.",
       effect: "read",
       availability: "local-only",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
-      execute: async () => { await App.ready; return App.page.cardsInHand(); },
+      execute: async () => { await App.ready; await App.page.refresh().catch(() => []); return App.page.cardsInHand(); },
     });
     actions.register({
       name: "card_offer",
@@ -35,7 +35,7 @@ class SiteActions {
       effect: "read",
       availability: "local-only",
       inputSchema: { type: "object", additionalProperties: false, required: ["slot"], properties: { slot } },
-      execute: async (args) => { await App.ready; return App.page.cardOffer(args); },
+      execute: async (args) => { await App.ready; await App.page.refresh().catch(() => []); return App.page.cardOffer(args); },
     });
     actions.register({
       name: "plan_basket",
@@ -46,15 +46,15 @@ class SiteActions {
         type: "object", additionalProperties: false, required: ["items"],
         properties: { items: lines, budget_idr: { type: "integer", minimum: 0, maximum: 100000000 }, people: { type: "integer", minimum: 1, maximum: 100 }, pickup },
       },
-      execute: async (args) => { await App.ready; return App.page.planBasket(args); },
+      execute: async (args) => { await App.ready; await App.page.refresh().catch(() => []); return App.page.planBasket(args); },
     });
     actions.register({
       name: "send_order",
-      description: "Send ONE stall's order as a WhatsApp message to the number printed on its verified card. Re-checks the card (signature, digest, expiry, revocation) first, refuses outside its opening hours. The browser shows the buyer the number, the message and the pickup before anything happens. The result is 'sent to the seller' or 'tap the link', never a confirmation.",
+      description: "Send ONE stall's order as a WhatsApp message to the number printed on its verified card. Re-checks the card (signature, digest, expiry, revocation) first, refuses outside its opening hours. The browser shows the buyer the number, the message and the pickup before anything happens. Opens WhatsApp with the message; the BUYER presses send there, and only the seller's reply confirms anything. Say 'WhatsApp is open with your message' or 'tap the link', never 'sent' or 'confirmed'. Without the card's pre-order capability the pickup must be within 24 hours.",
       effect: "irreversible",
       availability: "local-only",
       inputSchema: {
-        type: "object", additionalProperties: false, required: ["slot", "items"],
+        type: "object", additionalProperties: false, required: ["slot", "items", "pickup"],
         properties: {
           slot,
           items: { ...lines, items: { ...lines.items, required: ["item_id", "qty"], properties: { item_id: lines.items.properties.item_id, qty: lines.items.properties.qty } } },
@@ -62,7 +62,8 @@ class SiteActions {
           note: { type: "string", maxLength: 140, description: "Optional short note for the seller. No links or phone numbers." },
         },
       },
-      execute: async (args) => { await App.ready; return App.page.sendOrder(args); },
+      // `shown` = what the confirm dialog displayed for these exact args (site.js reviewDetails).
+      execute: async (args) => { await App.ready; return App.page.sendOrder(args, { shown: App.page.takeShown(args) }); },
     });
   }
 }

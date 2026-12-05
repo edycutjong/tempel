@@ -10,7 +10,7 @@
 import {
   CAPS, grantedFacts, hoursInWords, wibDate, hhmm, verifyCard, pointerFromText, bundleFromText,
   acceptRevocationList, mirrorBaseFor, fromB64, base32Encode, b64, hex, sha256, kidOf, importSpki,
-  generateIssuerKey, exportSpki, issueCard, signRevocationList, bytesEqual, decodeBundle,
+  generateIssuerKey, exportSpki, issueCard, signRevocationList, bytesEqual, decodeBundle, parsePointer,
 } from "../vendor/paper-peer/index.js";
 
 export const SLOTS = [1, 2, 3];
@@ -76,11 +76,25 @@ export function httpRevocationFetcher(fetchImpl = (...a) => fetch(...a)) {
 }
 
 /** Highest revocation seq seen per kid, kept in localStorage (anti-rollback across reloads). */
-export function localSeqStore(storage = globalThis.localStorage, key = "tempel-revocation-seq-v1") {
+// Reading `localStorage` itself throws where storage is blocked (e.g. a third-party frame), so it
+// is touched only inside try. Saves MERGE with what is stored, keeping the higher seq per kid, so a
+// second tab holding an older value can never lower the floor.
+const storageOf = (storage) => { try { return storage === undefined ? globalThis.localStorage : storage; } catch { return null; } };
+function mergedStore(storage, key, better) {
+  const read = () => { try { return JSON.parse(storageOf(storage)?.getItem(key) || "{}"); } catch { return {}; } };
   return {
-    load: () => { try { return JSON.parse(storage?.getItem(key) || "{}"); } catch { return {}; } },
-    save: (o) => { try { storage?.setItem(key, JSON.stringify(o)); } catch { /* storage blocked: min_seq floor still applies */ } },
+    load: read,
+    save: (o) => {
+      try {
+        const merged = read();
+        for (const [k, v] of Object.entries(o)) if (!(k in merged) || better(v, merged[k])) merged[k] = v;
+        storageOf(storage)?.setItem(key, JSON.stringify(merged));
+      } catch { /* storage blocked: min_seq floor and this tab's memory still apply */ }
+    },
   };
+}
+export function localSeqStore(storage = undefined, key = "tempel-revocation-seq-v1") {
+  return mergedStore(storage, key, (a, b) => a > b);
 }
 
 /**
@@ -88,12 +102,31 @@ export function localSeqStore(storage = globalThis.localStorage, key = "tempel-r
  * never be undone by a failing or replayed transport: when the live list is unreachable or rejected,
  * the stored list still applies (re-verified on every use), reported as "stale" so ordering stays refused.
  */
-export function localListStore(storage = globalThis.localStorage, key = "tempel-revocation-lists-v1") {
-  return {
-    load: () => { try { return JSON.parse(storage?.getItem(key) || "{}"); } catch { return {}; } },
-    save: (o) => { try { storage?.setItem(key, JSON.stringify(o)); } catch { /* storage blocked: this tab's memory still applies */ } },
-  };
+export function localListStore(storage = undefined, key = "tempel-revocation-lists-v1") {
+  return mergedStore(storage, key, (a, b) => (a?.seq ?? -1) > (b?.seq ?? -1));
 }
+
+/** Read at most `max` bytes of an untrusted body (a mirror's bundle.tpb); null when over. */
+export async function readBounded(res, max = 8192) {
+  if (!res.ok || !res.body) return null;
+  const reader = res.body.getReader();
+  const parts = [];
+  let n = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    n += value.length;
+    if (n > max) { try { await reader.cancel(); } catch {} return null; }
+    parts.push(value);
+  }
+  const out = new Uint8Array(n);
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+const NOW_WORDS = (unix) => { const d = new Date((unix + 7 * 3600) * 1000); return `${d.toISOString().slice(0, 16).replace("T", " ")} WIB (${WD_ID[(d.getUTCDay() + 6) % 7]})`; };
+const PENDING_TTL_S = 30;
 
 export class Market {
   /**
@@ -305,15 +338,19 @@ export class Market {
     try { parsed = pointerFromText(text); } catch (e) { return { state: "not_a_card", reason: e.message, checks: [] }; }
     let bundleBytes = null;
     let bytesSource = null;
+    let isiError = null;
     if (bundle) {
-      try { bundleBytes = bundleFromText(bundle); bytesSource = "paper"; } catch (e) { return { state: "forged", reason: `bundle text: ${e.message}`, checks: [{ id: "digest", ok: false, detail: `isi code unreadable: ${e.message}` }], form: parsed.form, printedHost: parsed.host }; }
+      // An isi text that is not valid base45/deflate never reached a signature: it is UNREADABLE, not
+      // tampered. The kunci is still checked on its own (and the mirror tried), so it can never verify
+      // from these bytes; a digest mismatch on readable bytes stays "forged" (A3).
+      try { bundleBytes = bundleFromText(bundle); bytesSource = "paper"; } catch (e) { isiError = `isi code unreadable: ${e.message}`; }
     }
     const issuers = this.trustedIssuers();
     const v0 = await verifyCard(parsed.bytes, { issuers, now: this.now() });
     // Online and no bundle on hand: try the issuer's pinned mirror (the host is untrusted; the digest decides).
     let mirrorTried = null;
     if (!bundleBytes && v0.state === "pointer_valid_bundle_unverified") {
-      const iss = issuers.find((i) => i.name === v0.issuer?.name && i.class === v0.issuer?.class);
+      const iss = issuers.find((i) => i.kid === v0.issuer?.kid && i.name === v0.issuer?.name && i.class === v0.issuer?.class);
       const base = mirrorBaseFor(v0.pointer, iss);
       if (base) {
         mirrorTried = `${base}/c/${v0.card_id}/bundle.tpb`;
@@ -333,7 +370,8 @@ export class Market {
         if (bytesEqual(await sha256(bundleBytes), v.pointer.digest)) printedName = (await decodeBundle(bundleBytes)).n;
       } catch { printedName = null; }
     }
-    return { ...v, form: parsed.form, printedHost: parsed.host, bytesSource: v.state === "verified" ? bytesSource : null, mirrorTried, kunciText: String(text).trim(), isiText: bundle, printedName };
+    if (isiError && v.state === "pointer_valid_bundle_unverified") v.checks.push({ id: "isi", ok: false, detail: isiError });
+    return { ...v, form: parsed.form, printedHost: parsed.host, bytesSource: v.state === "verified" ? bytesSource : null, mirrorTried, kunciText: String(text).trim(), isiText: isiError ? null : bundle, printedName, isiError };
   }
 
   /** Put a verified (or refused) card into a slot. Refused cards are kept to show WHY. A re-scan of a card in hand replaces it. */
@@ -359,7 +397,15 @@ export class Market {
    */
   async scan(texts, { slot = null } = {}) {
     const list = (Array.isArray(texts) ? texts : [texts]).map((t) => String(t || "").trim()).filter(Boolean);
-    const isi = list.find((t) => /^B1:/i.test(t)) || null;
+    const isi = list.find((t) => /^B1:/.test(t)) || null;
+    // A held half from an earlier frame pairs only with ITS card (same signed digest) and only for
+    // PENDING_TTL_S: a camera frame showing card A's big code must never be glued to card B's small one.
+    if (this.pending && this.now() - (this.pending.at ?? 0) > PENDING_TTL_S) this.pending = null;
+    if (this.pending) {
+      const k = this.pending.kunci ?? list.find((t) => { try { pointerFromText(t); return true; } catch { return false; } });
+      const i = this.pending.isi ?? isi;
+      if (k && i && !(await pairs(k, i))) this.pending = null;
+    }
     const kunci = list.find((t) => { try { pointerFromText(t); return true; } catch { return false; } }) || null;
     if (kunci && (isi || this.pending?.isi)) {
       const r = await this.loadCard({ text: kunci, bundle: isi || this.pending.isi, slot });
@@ -370,7 +416,7 @@ export class Market {
     if (kunci) {
       const v = await this.verify({ text: kunci });
       if (v.state === "pointer_valid_bundle_unverified") {
-        this.pending = { kunci, verdict: v };
+        this.pending = { kunci, verdict: v, at: this.now() };
         this._changed();
         return { kind: "need_isi", verdict: v };
       }
@@ -384,7 +430,7 @@ export class Market {
         this._changed();
         return { kind: "card", ...r };
       }
-      this.pending = { isi };
+      this.pending = { isi, at: this.now() };
       this._changed();
       return { kind: "need_kunci" };
     }
@@ -411,6 +457,7 @@ export class Market {
         issuers, bundleBytes: v.bundleBytes || null, now: this.now(), revocationFor,
       });
       if (again.state !== v.state) changed.push({ slot, from: v.state, to: again.state, reason: again.revocation?.entry?.reason ?? null });
+      else if ((again.revocation?.status ?? null) !== (v.revocation?.status ?? null) || Boolean(again.revocation?.cached) !== Boolean(v.revocation?.cached)) changed.push({ slot, from: v.state, to: again.state, revocation: again.revocation?.status ?? null });
       e.verdict = { ...again, form: v.form, printedHost: v.printedHost, bytesSource: again.state === "verified" ? v.bytesSource : null, kunciText: v.kunciText, isiText: v.isiText, printedName: again.state === "revoked" ? (v.bundle?.n ?? v.printedName ?? null) : null };
     }
     if (changed.length) this._changed();
@@ -427,6 +474,7 @@ export class Market {
   cardsInHand() {
     return {
       version: this.version,
+      now_wib: NOW_WORDS(this.now()), // the model has no clock: pickup dates are built from this
       slots: SLOTS.map((slot) => {
         const e = this.slots.get(slot);
         if (!e) return { slot, state: "empty" };
@@ -462,7 +510,7 @@ export class Market {
   }
 
   /** website_plan_basket — pure code: integer totals, budget, opening-window check. */
-  planBasket({ items = [], budget_idr = null, people = null, pickup = null }) {
+  planBasket({ items = [], budget_idr = null, people = null, pickup = null }, { publish = true } = {}) {
     const refusals = [];
     const stalls = new Map();
     const p = pickup ? parsePickup(pickup) : null;
@@ -502,8 +550,7 @@ export class Market {
       refusals,
       note: "Prices are as printed on each card on its issue date, not live prices.",
     };
-    this.last.basket = basket;
-    this._emit("basket", basket);
+    if (publish) { this.last.basket = basket; this._emit("basket", basket); }
     return basket;
   }
 
@@ -518,15 +565,18 @@ export class Market {
     if (!items.length) return { ok: false, reason: "no items" };
     if (typeof note !== "string" || note.length > NOTE_MAX) return { ok: false, reason: `note must be at most ${NOTE_MAX} characters` };
     // Digit runs are tested with separators removed, so "0811.0000.000" or "(0811) 0000-000" is caught too.
-    if (/https?:|www\.|[a-z0-9-]+\.[a-z]{2,}\/|wa\.me/i.test(note) || /\d{7,}/.test(note.replace(/[\s.()\-\/+_]/g, ""))) return { ok: false, reason: "the note may not contain links or phone numbers" };
+    if (/[\u0000-\u001f\u007f\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(note)) return { ok: false, reason: "the note must be one plain line" };
+    if (/https?:|www\.|[a-z0-9-]+\.[a-z]{2,}\/|wa\.me|\b[a-z0-9-]+\.(?:com|net|org|id|io|co|me|ly|gl|app|link|xyz|info|biz|site|online|shop|store|to|tv|cc|my|sg|gg)\b/i.test(note) || /\d{7,}/.test(note.replace(/[\s.()\-\/+_]/g, ""))) return { ok: false, reason: "the note may not contain links or phone numbers" };
     // A pickup is required: the card's own structured hours are the only check on when to come.
     if (!pickup) return { ok: false, reason: "pickup time is required (YYYY-MM-DDTHH:MM, WIB) — it is checked against the hours on the card" };
     const p = parsePickup(pickup);
     if (!p) return { ok: false, reason: "pickup must be YYYY-MM-DDTHH:MM (WIB)" };
-    if (p.unix < this.now() - 300) return { ok: false, reason: "pickup time is in the past" };
+    if (p.unix < this.now() - 300) return { ok: false, reason: `pickup time is in the past (now is ${NOW_WORDS(this.now())})` };
+    // G: without the preorder cap a card takes same-day orders only (pickup within 24 h).
+    if (!(v.capsBits & CAPS.preorder) && p.unix > this.now() + 24 * 3600) return { ok: false, reason: `this card does not take pre-orders: pickup must be within 24 hours (now is ${NOW_WORDS(this.now())})` };
     const open = openAt(v.bundle.o, p, { share: Boolean(v.capsBits & CAPS.hours) });
     if (!open.ok) return { ok: false, reason: `${v.bundle.n}: ${open.reason}` };
-    const plan = this.planBasket({ items: items.map((i) => ({ ...i, slot })), pickup });
+    const plan = this.planBasket({ items: items.map((i) => ({ ...i, slot })), pickup }, { publish: false });
     if (!plan.ok) return { ok: false, reason: plan.refusals.map((x) => x.reason).join("; ") };
     const block = plan.stalls[0];
     const printed = wibDate(v.iat);
@@ -546,8 +596,16 @@ export class Market {
     };
   }
 
-  /** website_send_order (irreversible). Re-verifies the card online first, then hands off to WhatsApp. */
-  async sendOrder(args) {
+  /** The confirm dialog records exactly what it showed for these args (see sendOrder `shown`). */
+  noteShown(args, order) { this.shown = { key: JSON.stringify(args), card_id: order.card_id, to: order.to, message: order.message }; }
+  takeShown(args) { const s = this.shown; this.shown = null; return s && s.key === JSON.stringify(args) ? s : null; }
+
+  /**
+   * website_send_order (irreversible). Re-verifies the card online first, then hands off to WhatsApp.
+   * `shown` (from takeShown) binds the send to what the buyer approved: if the slot now holds another
+   * card, or the message/number differ, nothing is sent. Omit it only for callers with no dialog.
+   */
+  async sendOrder(args, { shown = undefined } = {}) {
     const e = this.slots.get(args.slot);
     if (!e) return { ok: false, reason: `slot ${args.slot} is empty` };
     // Fresh re-verify (revocation can land mid-session): re-run the whole gate on the same bytes.
@@ -562,6 +620,9 @@ export class Market {
     }
     const order = this.prepareOrder(args);
     if (!order.ok) return order;
+    if (shown !== undefined && (!shown || shown.card_id !== order.card_id || shown.to !== order.to || shown.message !== order.message)) {
+      return { ok: false, reason: "the order changed after it was shown to the buyer (another card in that slot, or a different message) — nothing was sent; ask again" };
+    }
     let opened = false;
     if (this.openWindow) {
       try { opened = Boolean(this.openWindow(order.wa_link)); } catch { opened = false; }
@@ -578,6 +639,14 @@ export class Market {
 }
 
 function safeJson(text) { try { return JSON.parse(text); } catch { return null; } }
+
+/** Do this kunci and this isi belong to the same card (isi bytes hash to the kunci's signed digest)? */
+async function pairs(kunciText, isiText) {
+  try {
+    const p = parsePointer(pointerFromText(kunciText).bytes);
+    return bytesEqual(await sha256(bundleFromText(isiText)), p.digest);
+  } catch { return false; }
+}
 
 export function concatPointer(p) {
   const out = new Uint8Array(p.body.length + p.sig.length);

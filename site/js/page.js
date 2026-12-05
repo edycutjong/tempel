@@ -17,8 +17,8 @@ const el = (tag, text, cls, attrs) => {
   return e;
 };
 const rupiah = (n) => `Rp${Number(n).toLocaleString("id-ID")}`;
-const wibTime = (iso) => { try { return new Date(Date.parse(iso) + 7 * 3600e3).toISOString().slice(11, 16) + " WIB"; } catch { return "—"; } };
-const log = (e) => (window.__tempelLog ||= []).push({ t: Date.now(), ...e });
+const wibStamp = (iso) => { try { return new Date(Date.parse(iso) + 7 * 3600e3).toISOString().slice(0, 16).replace("T", " ") + " WIB"; } catch { return "—"; } };
+const log = (e) => { const l = (window.__tempelLog ||= []); l.push({ t: Date.now(), ...e }); if (l.length > 500) l.splice(0, l.length - 500); };
 
 const DECK = ["C1", "C2", "C3"];
 const TOUR = ["C1", "F1", "C4"];
@@ -41,9 +41,13 @@ function announce(text, tone = "") {
 
 function netStatus() {
   const pill = $("#net");
-  const lists = [...market.slots.values()].map((e) => e.verdict.revocation).filter((r) => r?.asOf);
-  const latest = lists.sort((a, b) => Date.parse(b.asOf) - Date.parse(a.asOf))[0];
-  pill.textContent = `${navigator.onLine ? "online" : "offline"}${latest ? ` · revocation as of ${wibTime(latest.asOf)}` : ""}`;
+  // The WORST list in hand decides what the pill says, with its date: one fresh issuer must not
+  // hide another's stale list, and "offline copy"/"stale" are what the order gate actually reads.
+  const revs = [...market.slots.values()].map((e) => e.verdict.revocation).filter(Boolean);
+  const oldest = revs.filter((r) => r.asOf).sort((a, b) => Date.parse(a.asOf) - Date.parse(b.asOf))[0];
+  const notFresh = revs.find((r) => r.status !== "fresh" || r.cached);
+  const why = notFresh ? (notFresh.cached ? "offline copy" : notFresh.status) : null;
+  pill.textContent = `${navigator.onLine ? "online" : "offline"}${oldest ? ` · revocation list of ${wibStamp(oldest.asOf)}` : ""}${why ? ` · ${why} — ordering paused` : ""}`;
   pill.dataset.online = String(navigator.onLine);
   $("#offline-banner").hidden = navigator.onLine;
 }
@@ -88,7 +92,8 @@ function showAsk(title, text) {
 function hideAsk() { $("#vf-ask").hidden = true; }
 
 async function decodeAndHandle(source, via) {
-  if (scanBusy) return null;
+  // Camera frames skip a busy decoder (startCamera); a click (deck card, photo, sandbox) waits its turn.
+  while (scanBusy) await new Promise((r) => setTimeout(r, 40));
   scanBusy = true;
   try {
     const d = await decodeCodes(source);
@@ -207,7 +212,7 @@ function verdictRows(v) {
   rows.push(["Masa berlaku · not expired", val ? (val.ok ? `valid until ${wibDate(v.exp)}` : val.detail) : "not checked", Boolean(val?.ok)]);
   const rev = c("revocation");
   const r = v.revocation;
-  rows.push(["Tidak dicabut · not revoked", v.state === "revoked" ? `REVOKED: "${r?.entry?.reason}" (${r?.entry?.at?.slice(0, 10)})${r?.seq != null ? ` · list #${r.seq}` : ""} · source ${r?.source}` : rev ? `${rev.ok ? "not on the list" : rev.detail}${r?.seq != null ? ` · list #${r.seq}` : ""}${r?.asOf ? ` · as of ${wibTime(r.asOf)}` : ""} · source: ${r?.source || rev.source || "—"}` : "not checked", v.state === "revoked" ? false : Boolean(rev?.ok)]);
+  rows.push(["Tidak dicabut · not revoked", v.state === "revoked" ? `REVOKED: "${r?.entry?.reason}" (${r?.entry?.at?.slice(0, 10)})${r?.seq != null ? ` · list #${r.seq}` : ""} · source ${r?.source}` : rev ? `${rev.ok ? "not on the list" : rev.detail}${r?.seq != null ? ` · list #${r.seq}` : ""}${r?.asOf ? ` · as of ${wibStamp(r.asOf)}` : ""} · source: ${r?.source || rev.source || "—"}` : "not checked", v.state === "revoked" ? false : Boolean(rev?.ok)]);
   const dg = c("digest");
   rows.push(["Isi cocok · digest", dg ? (dg.ok ? "SHA-256 of the bytes equals the signed digest" : `✗ ${dg.detail}`) : "not checked", Boolean(dg?.ok)]);
   rows.push(["Sumber isi · source of bytes", v.bytesSource ? (v.bytesSource === "paper" ? "paper — the isi QR (no host involved)" : "issuer mirror (untrusted host; the digest decides)") : v.mirrorTried ? `none — ${new URL(v.mirrorTried).host} sent no valid bytes` : "none", Boolean(v.bytesSource)]);
@@ -314,13 +319,16 @@ function renderReceipt(r) {
   box.hidden = false;
   const card = el("div", null, "receipt");
   card.append(el("h3", `Pesan untuk ${r.seller}`, "basket-title"));
-  card.append(el("p", "Dikirim ke WhatsApp penjual · sent to the seller's WhatsApp — not confirmed until the seller replies there.", "receipt-note"));
+  card.append(el("p", "Siap di WhatsApp · WhatsApp has this message for the seller — you press send there; nothing is confirmed until the seller replies.", "receipt-note"));
   card.append(el("p", `To ${r.sent_to} — the number printed on verified card ${r.card_id}`, "basket-date"));
   card.append(el("pre", r.message, "receipt-msg"));
   const a = el("a", `wa.me/${r.sent_to.replace("+", "")} — open WhatsApp`, "btn", { href: r.wa_link, target: "_blank", rel: "noopener noreferrer" });
   card.append(a);
   card.append(el("p", r.opened ? "WhatsApp opened in a new tab with this message." : "Tap the link to open WhatsApp with this message.", "basket-sub"));
-  box.replaceChildren(card);
+  // One receipt per stall in this visit (newest first), not just the last one.
+  for (const old of [...box.children]) if (old.dataset.card === r.card_id) old.remove();
+  card.dataset.card = r.card_id;
+  box.prepend(card);
 }
 
 // ---------------------------------------------------------------- judge path
@@ -450,9 +458,10 @@ async function directSend(label) {
   const item = { action: "send_order", origin: location.origin, effect: "irreversible", arguments: args };
   try {
     const review = window.__tempelReview;
+    if (!review) { const pre = market.prepareOrder(args); if (pre.ok) market.noteShown(args, pre); }
     const ok = review ? await review([item]) : window.confirm("Send this order?");
     if (!ok) { out.textContent = "Declined — nothing was sent."; out.dataset.tone = ""; return; }
-    const r = await market.sendOrder(args);
+    const r = await market.sendOrder(args, { shown: market.takeShown(args) });
     out.textContent = r.ok ? `Order handed to WhatsApp for ${r.seller}.` : `Refused: ${r.reason}`;
     out.dataset.tone = r.ok ? "ok" : "bad";
   } catch (e) {

@@ -1,6 +1,6 @@
 // The page object. Built once; the page's own buttons, site-actions.js (agents) and
 // bridge-actions.js (other agentic websites) all call App.page.
-import { Market, issuersFromTrustList, httpRevocationFetcher, localSeqStore, localListStore } from "./market.js";
+import { Market, issuersFromTrustList, httpRevocationFetcher, localSeqStore, localListStore, readBounded } from "./market.js";
 
 const SITE = new URL("../", import.meta.url);
 
@@ -14,8 +14,8 @@ export const App = {
   page: new Market({
     fetchRevocationList: httpRevocationFetcher(),
     fetchBundle: async (url) => {
-      const res = await fetch(url, { credentials: "omit" });
-      return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
+      // Untrusted host: never buffer more than a printable bundle could be.
+      return readBounded(await fetch(url, { credentials: "omit" }));
     },
     // No "noopener" feature string: with it window.open() returns null and "opened" could never be
     // known. The opener link is cut by hand instead.
