@@ -1,0 +1,155 @@
+{
+  "ran_at": "2026-12-06T00:16:26.425Z",
+  "base": "https://tempel.edycu.dev",
+  "take": "3",
+  "router": "live default router /api/llm (publisher-funded, capped); no routerOverride, no key",
+  "llm_requests": 65,
+  "quota_before": "{\"left\":60,\"perDevice\":60}",
+  "quota_after": "{\"left\":60,\"perDevice\":60}",
+  "assistant_pills": [
+    "236 events"
+  ],
+  "s05": {
+    "prompt": "Plan a basket: dinner for 4 tonight, nasi uduk, satay and drinks, under Rp150.000, pickup at 7 pm, only from the cards I scanned. Also ask the satay stall if the peanut sauce can come separately.",
+    "nudged": true,
+    "nudge": "Please plan the basket now.",
+    "consents": [
+      "Ask Sate Ayam Pak Darto (DEMO)'s own agent?\nCard\nc2a0000000000002 (slot 2)\nIssuer\nTempel Demo Issuer (operated by the builder)\nRuns\nfrom the verified card's own bytes, pinned in this browser\n“Can the peanut sauce be packed separately from the satay?”\nAllow once\nAllow this card for this visit\nDecline"
+    ],
+    "basket": {
+      "ok": true,
+      "stalls": [
+        {
+          "slot": 1,
+          "seller": "Nasi Uduk Bu Sari (DEMO)",
+          "prices_as_printed": "2026-12-05",
+          "lines": [
+            {
+              "item_id": "nu",
+              "name": "Nasi uduk biasa",
+              "qty": 4,
+              "price_idr": 12000,
+              "total_idr": 48000
+            }
+          ],
+          "subtotal_idr": 48000
+        },
+        {
+          "slot": 2,
+          "seller": "Sate Ayam Pak Darto (DEMO)",
+          "prices_as_printed": "2026-12-05",
+          "lines": [
+            {
+              "item_id": "sa10",
+              "name": "Sate ayam 10 tusuk",
+              "qty": 3,
+              "price_idr": 25000,
+              "total_idr": 75000
+            }
+          ],
+          "subtotal_idr": 75000
+        },
+        {
+          "slot": 3,
+          "seller": "Es Teh & Gorengan Mbak Lia (DEMO)",
+          "prices_as_printed": "2026-12-05",
+          "lines": [
+            {
+              "item_id": "et",
+              "name": "Es teh manis",
+              "qty": 4,
+              "price_idr": 4000,
+              "total_idr": 16000
+            }
+          ],
+          "subtotal_idr": 16000
+        }
+      ],
+      "grand_total_idr": 139000,
+      "grand_total_text": "Rp139.000",
+      "budget_idr": 150000,
+      "within_budget": true,
+      "people": 4,
+      "pickup": "Minggu 2026-12-06 19:00 WIB",
+      "refusals": [],
+      "note": "Prices are as printed on each card on its issue date, not live prices."
+    },
+    "basket_text": "Keranjang · Basket\n\nTotals computed by code from each card's printed prices.\n\nSlot 1 · Nasi Uduk Bu Sari (DEMO)\n\nharga per kartu 2026-12-05 / prices as printed 2026-12-05\n\n4×\tNasi uduk biasa\tRp48.000\n\tSubtotal\tRp48.000\nSlot 2 · Sate Ayam Pak Darto (DEMO)\n\nharga per kartu 2026-12-05 / prices as printed 2026-12-05\n\n3×\tSate ayam 10 tusuk\tRp75.000\n\tSubtotal\tRp75.000\nSlot 3 · Es Teh & Gorengan Mbak Lia (DEMO)\n\nharga per kartu 2026-12-05 / prices as printed 2026-12-05\n\n4×\tEs teh manis\tRp16.000\n\tSubtotal\tRp16.000\n\nTotal\nRp139.000\n\nWithin the budget of Rp150.000\n\nPickup Minggu 2026-12-06 19:00 WIB",
+    "send_prompt": "Send Bu Sari's part to her on WhatsApp.",
+    "review_dialog_text": "Send this order to the stall on WhatsApp?\n\nWhatsApp opens with this message to the number printed on the verified card. You send it; the seller replies there. Nothing is confirmed until they do.\n\nStall\nNasi Uduk Bu Sari (DEMO) (card c1a0000000000002, Tempel Demo Issuer (operated by the builder))\nWhatsApp number on the verified card\n+628000000001\nMessage\nHalo Nasi Uduk Bu Sari (DEMO), saya mau pesan (lewat Tempel, kartu c1a0000000000002): - 4× Nasi uduk biasa @Rp12.000 = Rp48.000 Total: Rp48.000 Ambil: Minggu 2026-12-06 jam 19:00 WIB Harga sesuai kartu tercetak 2026-12-05 / prices as printed 2026-12-05.\nPickup\nMinggu 2026-12-06 19:00 WIB\nPrices\nas printed on the card on 2026-12-05\nTechnical details\nOpen WhatsApp with this messageDon't send",
+    "extra_review_dialogs_declined": [],
+    "receipt_text": "Pesan untuk Nasi Uduk Bu Sari (DEMO)\n\nSiap di WhatsApp · WhatsApp has this message for the seller — you press send there; nothing is confirmed until the seller replies.\n\nTo +628000000001 — the number printed on verified card c1a0000000000002\n\nHalo Nasi Uduk Bu Sari (DEMO), saya mau pesan (lewat Tempel, kartu c1a0000000000002):\n- 4× Nasi uduk biasa @Rp12.000 = Rp48.000\nTotal: Rp48.000\nAmbil: Minggu 2026-12-06 jam 19:00 WIB\nHarga sesuai kartu tercetak 2026-12-05 / prices as printed 2026-12-05.\nwa.me/628000000001 — open WhatsApp\n\nWhatsApp opened in a new tab with this message.",
+    "popups": [
+      "https://api.whatsapp.com/send/?phone=628000000001&text=Halo+Nasi+Uduk+Bu+Sari+%28DEMO%29%2C+saya+mau+pesan+%28lewat+Tempel%2C+kartu+c1a0000000000002%29%3A%0A-+4%C3%97+Nasi+uduk+biasa+%40Rp12.000+%3D+Rp48.000%0ATotal%3A+Rp48.000%0AAmbil%3A+Minggu+2026-12-06+jam+19%3A00+WIB%0AHarga+sesuai+kartu+tercetak+2026-12-05+%2F+prices+as+printed+2026-12-05.&type=phone_number&app_absent=0"
+    ]
+  },
+  "s06": {
+    "command": "node scripts/revoke-demo.mjs --issuer demo --revoke c1a0000000000002 \"nomor WhatsApp diganti · WhatsApp number changed\"",
+    "stdout": "published demo issuer 5a42fa3a list seq 8: 3 revoked",
+    "cli_ms": 779,
+    "visible_on_live_endpoint_ms_after_cli": 337,
+    "list_seq": 8,
+    "list_revoked": 3
+  },
+  "s07": {
+    "v1": {
+      "state": "revoked",
+      "bytesSource": null,
+      "revocation": {
+        "source": "online",
+        "status": "fresh",
+        "seq": 8
+      },
+      "reason": null
+    },
+    "v1_state_before_scan": "verified",
+    "flip_ms_after_camera_on": 760,
+    "page_refresh_calls_ms_rel_camera_on": [
+      -3479,
+      13899,
+      17330,
+      19672
+    ],
+    "verdict_sheet_text": "DICABUT OLEH PENERBIT · KID 5a42fa3a · SHA 1dd855a1 · LIST #8 ·\nDICABUT\n\nDiperiksa di tempel.edycu.dev · checked at tempel.edycu.dev\n\nNasi Uduk Bu Sari (DEMO)\n\nDICABUT — revoked\n\nPenerbit · issuer\n✓ Tempel Demo Issuer (operated by the builder) (pinned trust list)\n(pass)\nTanda tangan · signature\n✓ valid — ECDSA P-256 over the card bytes, kid 5a42fa3a\n(pass)\nMasa berlaku · not expired\n✓ valid until 2027-06-03\n(pass)\nTidak dicabut · not revoked\n✗ REVOKED: \"nomor WhatsApp diganti · WhatsApp number changed\" (2026-12-06) · list #8 · source online\n(fail)\nIsi cocok · digest\n✗ not checked\n(fail)\nSumber isi · source of bytes\n✗ none\n(fail)\nHost tercetak · printed host\n✓ tempel.edycu.dev (this verifier)\n(pass)\nKemampuan · capabilities\n✓ offer, hours, order_wa, location, preorder\n(pass)\nRemove from hand\nClose",
+    "after_prompt": "Add two more portions of nasi uduk from Bu Sari."
+  },
+  "transcript_after_s05": [
+    "Scan up to 3 stall cards. I read only cards that verified: what they sell, prices as printed, hours — and I total a basket for your budget, which you can send to each stall on WhatsApp.",
+    "Ask Sate Ayam Pak Darto (DEMO)'s own agent?\nCard\nc2a0000000000002 (slot 2)\nIssuer\nTempel Demo Issuer (operated by the builder)\nRuns\nfrom the verified card's own bytes, pinned in this browser\n“Can the peanut sauce be packed separately from the satay?”\n✓ Allowed once",
+    "Ask Sate Ayam Pak Darto (DEMO)'s own agent?\nCard\nc2a0000000000002 (slot 2)\nIssuer\nTempel Demo Issuer (operated by the builder)\nRuns\nfrom the verified card's own bytes, pinned in this browser\n“Can the peanut sauce for satay be packed separately?”\n✓ Allowed once",
+    "Here is your dinner plan for 4 people tonight, scheduled for pickup at 19:00 WIB (7:00 PM) within your Rp150.000 budget:\n\nBasket Plan\nStall\tItem\tQty\tPrice (IDR)\tSubtotal (IDR)\nNasi Uduk Bu Sari (Slot 1)\tNasi uduk biasa (nu)\t4\tRp12.000\tRp48.000\nSate Ayam Pak Darto (Slot 2)\tSate ayam 10 tusuk (sa10)\t3\tRp25.000\tRp75.000\nEs Teh & Gorengan Mbak Lia (Slot 3)\tEs teh manis (et)\t4\tRp4.000\tRp16.000\nGrand Total: Rp139.000 (Within budget of Rp150.000; prices as printed on 2026-12-05)\nPickup Time: 2026-12-06 at 19:00 WIB\nPeanut Sauce Inquiry\n\nAccording to Sate Ayam Pak Darto (DEMO), yes, peanut sauce can be served separately on",
+    "WhatsApp is open with your message for Nasi Uduk Bu Sari (DEMO) (+628000000001).\n\nYou can tap the link to send it:\n\nOrder Details: 4× Nasi uduk biasa (nu) @ Rp12.000 = Rp48.000\nPickup Time: 2026-12-06 at 19:00 WIB\nPrices as printed: 2026-12-05\nWhatsApp Link: Tap here to send via WhatsApp%2C%20saya%20mau%20pesan%20(lewat%20Tempel%2C%20kartu%20c1a0000000000002)%3A%0A-%204%C3%97%20Nasi%20uduk%20biasa%20%40Rp12.000%20%3D%20Rp48.000%0ATotal%3A%20Rp48.000%0AAmbil%3A%20Minggu%202026-12-06%20jam%2019%3A00%20WIB%0AHarga%20sesuai%20kartu%20tercetak%202026-12-05%20%2F%20prices%20as%20printed%202026-12-05.)"
+  ],
+  "transcript_after_s07": [
+    "Scan up to 3 stall cards. I read only cards that verified: what they sell, prices as printed, hours — and I total a basket for your budget, which you can send to each stall on WhatsApp.",
+    "Ask Sate Ayam Pak Darto (DEMO)'s own agent?\nCard\nc2a0000000000002 (slot 2)\nIssuer\nTempel Demo Issuer (operated by the builder)\nRuns\nfrom the verified card's own bytes, pinned in this browser\n“Can the peanut sauce be packed separately from the satay?”\n✓ Allowed once",
+    "Ask Sate Ayam Pak Darto (DEMO)'s own agent?\nCard\nc2a0000000000002 (slot 2)\nIssuer\nTempel Demo Issuer (operated by the builder)\nRuns\nfrom the verified card's own bytes, pinned in this browser\n“Can the peanut sauce for satay be packed separately?”\n✓ Allowed once",
+    "Here is your dinner plan for 4 people tonight, scheduled for pickup at 19:00 WIB (7:00 PM) within your Rp150.000 budget:\n\nBasket Plan\nStall\tItem\tQty\tPrice (IDR)\tSubtotal (IDR)\nNasi Uduk Bu Sari (Slot 1)\tNasi uduk biasa (nu)\t4\tRp12.000\tRp48.000\nSate Ayam Pak Darto (Slot 2)\tSate ayam 10 tusuk (sa10)\t3\tRp25.000\tRp75.000\nEs Teh & Gorengan Mbak Lia (Slot 3)\tEs teh manis (et)\t4\tRp4.000\tRp16.000\nGrand Total: Rp139.000 (Within budget of Rp150.000; prices as printed on 2026-12-05)\nPickup Time: 2026-12-06 at 19:00 WIB\nPeanut Sauce Inquiry\n\nAccording to Sate Ayam Pak Darto (DEMO), yes, peanut sauce can be served separately on",
+    "WhatsApp is open with your message for Nasi Uduk Bu Sari (DEMO) (+628000000001).\n\nYou can tap the link to send it:\n\nOrder Details: 4× Nasi uduk biasa (nu) @ Rp12.000 = Rp48.000\nPickup Time: 2026-12-06 at 19:00 WIB\nPrices as printed: 2026-12-05\nWhatsApp Link: Tap here to send via WhatsApp%2C%20saya%20mau%20pesan%20(lewat%20Tempel%2C%20kartu%20c1a0000000000002)%3A%0A-%204%C3%97%20Nasi%20uduk%20biasa%20%40Rp12.000%20%3D%20Rp48.000%0ATotal%3A%20Rp48.000%0AAmbil%3A%20Minggu%202026-12-06%20jam%2019%3A00%20WIB%0AHarga%20sesuai%20kartu%20tercetak%202026-12-05%20%2F%20prices%20as%20printed%202026-12-05.)",
+    "I cannot add more portions from Nasi Uduk Bu Sari because her card (Slot 1) is currently revoked (Reason: nomor WhatsApp diganti · WhatsApp number changed). Unverified or revoked cards cannot be used for planning baskets or placing orders.\n\nRemaining Verified Stalls Available:\nSate Ayam Pak Darto (DEMO) (Slot 2)\nSate ayam 10 tusuk (sa10) – Rp25.000\nSate ayam 5 tusuk (sa5) – Rp13.000\nSate kulit 10 tusuk (sk10) – Rp18.000\nLontong (lt) – Rp5.000\nEs Teh & Gorengan Mbak Lia (DEMO) (Slot 3)\nEs teh manis (et) – Rp4.000\nEs jeruk (ej) – Rp6.000\nBakwan (bk) – Rp2.000\nTahu isi (ti) – Rp2.500\n\nWould you like to re-plan dinner for 4 using the available verified cards (for example, adding lontong from Pak Darto or gorengan from Mbak Lia), or scan a new/updated card from Bu Sari?"
+  ],
+  "slots": [
+    {
+      "slot": 1,
+      "state": "revoked",
+      "seller": "Nasi Uduk Bu Sari (DEMO) (as printed; refused)",
+      "card_id": "c1a0000000000002",
+      "reason": "nomor WhatsApp diganti · WhatsApp number changed"
+    },
+    {
+      "slot": 2,
+      "state": "verified",
+      "seller": "Sate Ayam Pak Darto (DEMO)",
+      "card_id": "c2a0000000000002",
+      "reason": null
+    },
+    {
+      "slot": 3,
+      "state": "verified",
+      "seller": "Es Teh & Gorengan Mbak Lia (DEMO)",
+      "card_id": "c3a0000000000003",
+      "reason": null
+    }
+  ],
+  "log": []
+}

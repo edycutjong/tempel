@@ -1,0 +1,14 @@
+{
+  "ran_at": "2026-12-06T00:11:27.784Z",
+  "take": "2",
+  "why": "no basket after the first request",
+  "consents": [
+    "Ask Sate Ayam Pak Darto (DEMO)'s own agent?\nCard\nc2a0000000000002 (slot 2)\nIssuer\nTempel Demo Issuer (operated by the builder)\nRuns\nfrom the verified card's own bytes, pinned in this browser\n“Can peanut sauce be served separately for satay orders?”\nAllow once\nAllow this card for this visit\nDecline"
+  ],
+  "transcript": [
+    "Scan up to 3 stall cards. I read only cards that verified: what they sell, prices as printed, hours — and I total a basket for your budget, which you can send to each stall on WhatsApp.",
+    "Ask Sate Ayam Pak Darto (DEMO)'s own agent?\nCard\nc2a0000000000002 (slot 2)\nIssuer\nTempel Demo Issuer (operated by the builder)\nRuns\nfrom the verified card's own bytes, pinned in this browser\n“Can peanut sauce be served separately for satay orders?”\n✓ Allowed once"
+  ],
+  "llm_requests": 30,
+  "log": []
+}
