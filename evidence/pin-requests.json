@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-05T16:29:32.395Z",
+  "ran_at": "2026-12-06T02:02:17.294Z",
   "base": "https://tempel.edycu.dev",
   "mirror": "https://kartu-1.edycu.dev",
   "model": "scripted via Playwright route at the Otari URL (no request reached Otari)",
@@ -96,8 +96,8 @@
           "id": "revocation",
           "ok": true,
           "detail": "fresh",
-          "source": "issuer list",
-          "asOf": "2026-12-05T16:28:37.178Z"
+          "source": "online",
+          "asOf": "2026-12-06T00:15:39.500Z"
         },
         {
           "id": "digest",
@@ -110,6 +110,11 @@
           "type": "link_required",
           "reference": "lapak_1",
           "slot": 1
+        },
+        {
+          "type": "consent",
+          "slot": 1,
+          "answer": "always"
         }
       ],
       "consents": [
@@ -241,8 +246,8 @@
           "id": "revocation",
           "ok": true,
           "detail": "fresh",
-          "source": "issuer list",
-          "asOf": "2026-12-05T16:28:37.178Z"
+          "source": "online",
+          "asOf": "2026-12-06T00:15:39.500Z"
         },
         {
           "id": "digest",
@@ -255,6 +260,11 @@
           "type": "link_required",
           "reference": "lapak_1",
           "slot": 1
+        },
+        {
+          "type": "consent",
+          "slot": 1,
+          "answer": "always"
         }
       ],
       "consents": [

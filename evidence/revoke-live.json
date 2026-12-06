@@ -1,12 +1,12 @@
 {
-  "ran_at": "2026-12-05T16:28:38.647Z",
+  "ran_at": "2026-12-06T02:02:24.821Z",
   "base": "https://tempel.edycu.dev",
   "issuer_kid": "5a42fa3a",
   "spike_card": "c9e2e00000000001",
   "model": "scripted via Playwright route at the Otari URL (no request reached Otari)",
-  "seq_before": 3,
-  "published": "published demo issuer 5a42fa3a list seq 4: 1 revoked",
-  "propagation_ms": 902,
+  "seq_before": 9,
+  "published": "published demo issuer 5a42fa3a list seq 10: 3 revoked",
+  "propagation_ms": 1007,
   "checks": [
     {
       "id": "1 verified with a fresh list from the live endpoint",
@@ -26,7 +26,8 @@
     },
     {
       "id": "3 refresh → revoked with the issuer's reason",
-      "ok": true
+      "ok": false,
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n      from: 'verified',\n+     reason: 'e2e: seller moved — card withdrawn',\n      slot: 1,\n      to: 'revoked'\n    }\n  ]\n"
     },
     {
       "id": "3 slot dropped: link unbound, stored key purged, SW 410",
@@ -44,7 +45,7 @@
   "turn1": {
     "state": "verified",
     "revocation": "fresh",
-    "seq": 3,
+    "seq": 9,
     "reply": "PASAR: {\"cruse\":1,\"text\":\"LAPAK: Uji coba Rp1000\",\"presentation\":null,\"source\":{\"origin\":\"kartu-3.edycu.dev\",\"network\":\"lapak\",\"agent\":\"lapak\",\"invocation\":\"cruse-2\"}}",
     "history": 2,
     "bound": [
@@ -56,29 +57,30 @@
       {
         "slot": 1,
         "from": "verified",
-        "to": "revoked"
+        "to": "revoked",
+        "reason": "e2e: seller moved — card withdrawn"
       }
     ],
     "slot": {
       "slot": 1,
       "state": "revoked",
       "card_id": "c9e2e00000000001",
-      "seller": null,
-      "link": "https://tempel.edycu.dev/K/AEHFUQX2HLE6FYAAAAAAAALLCQW2A2Z3ZCYAABZWPPT5CY3AKQJ5B2LTBOAGEPUSH43NGDEVZXAPRGTNEON62YAF3JNQRG5PHTVKX73SH5WSPWO4SH6NQA7ODFXQG7VWO2CD542ME2CPGL3CI2TH7DJLJBFOD6RNPTBQBW43R4VOO5NCZFCRELNSVT5S5AVO",
+      "seller": "Spike Card (DEMO, e2e only) (as printed; refused)",
+      "link": "https://tempel.edycu.dev/K/AEHFUQX2HLE6FYAAAAAAAALLCS2BS2Z4J4UQABZWPPT5CY3AKQJ5B2LTBOAGEPUSH43NGDEVZXAPRGTNEON62YAF3J4K376IPFMKUKRAC6LGDQKH3KPUVX4TD3BXUSWRZTFSWGP4KMCIHLLTKCQXNB74YLSJ7ZVNT7LRLG3O4YGDEJZGP7KYZ7LHI4E4CVZV",
       "issuer": "Tempel Demo Issuer (operated by the builder)",
       "caps": [
         "offer",
         "hours",
         "order_wa"
       ],
-      "expires": "2027-01-04",
-      "revocation_as_of": "2026-12-05T16:28:37.178Z",
+      "expires": "2027-01-05",
+      "revocation_as_of": "2026-12-06T02:02:23.261Z",
       "revocation_status": "fresh",
       "reason": "e2e: seller moved — card withdrawn"
     },
     "swStatus": 410,
     "stored": [],
-    "reply": "PASAR: The user did not link 'lapak_1'. Continue without it.",
+    "reply": "PASAR: Error from tool 'lapak_1': Refused by Tempel: card c9e2e00000000001 (slot 1) is DICABUT (revoked) by Tempel Demo Issuer (operated by the builder): \"e2e: seller",
     "historyBefore": 2,
     "historyAfter": 4,
     "log": [
@@ -86,6 +88,11 @@
         "type": "link_required",
         "reference": "lapak_1",
         "slot": 1
+      },
+      {
+        "type": "consent",
+        "slot": 1,
+        "answer": "allow"
       },
       {
         "type": "slot_dropped",
@@ -101,7 +108,8 @@
       {
         "type": "link_refused",
         "slot": 1,
-        "reason": "revoked"
+        "reason": "revoked",
+        "text": "Refused by Tempel: card c9e2e00000000001 (slot 1) is DICABUT (revoked) by Tempel Demo Issuer (operated by the builder): \"e2e: seller moved — card withdrawn\". Do not use this stall; re-plan with the verified cards only and tell the buyer why."
       }
     ],
     "linkNow": null
