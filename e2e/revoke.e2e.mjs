@@ -103,7 +103,7 @@ check("1 verified with a fresh list from the live endpoint", () => { assert.equa
 check("1 lapak_1 bound and answered", () => { assert.deepEqual(turn1.bound, [1]); assert.match(turn1.reply, /PASAR: .*LAPAK: Uji coba/); });
 check("1 peer files served by the SW pin only", () => assert.ok(kartuTurn1.length > 0 && kartuTurn1.every((r) => r.fromSW && r.status === 200)));
 check("2 list published (seq up) and visible on the live endpoint", () => assert.ok(propagationMs < 60000));
-check("3 refresh → revoked with the issuer's reason", () => { assert.deepEqual(turn2.changed, [{ slot: 1, from: "verified", to: "revoked" }]); assert.match(turn2.slot.reason, /seller moved/); });
+check("3 refresh → revoked with the issuer's reason", () => { assert.deepEqual(turn2.changed, [{ slot: 1, from: "verified", to: "revoked", reason: "e2e: seller moved — card withdrawn" }]); assert.match(turn2.slot.reason, /seller moved/); });
 check("3 slot dropped: link unbound, stored key purged, SW 410", () => { assert.equal(turn2.linkNow, null); assert.deepEqual(turn2.stored, []); assert.equal(turn2.swStatus, 410); assert.ok(turn2.log.some((e) => e.type === "slot_dropped")); });
 check("4 lapak_1 called again → refused (no link), no 200 for the card's files", () => { assert.doesNotMatch(turn2.reply, /LAPAK: Uji coba/); assert.ok(kartuTurn2.every((r) => r.status !== 200)); assert.ok(turn2.log.filter((e) => e.type === "link_required").length >= 2); });
 check("4 conversation from turn 1 kept", () => assert.ok(turn2.historyBefore >= 2 && turn2.historyAfter > turn2.historyBefore));

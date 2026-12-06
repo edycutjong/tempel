@@ -1,12 +1,12 @@
 {
-  "ran_at": "2026-12-06T02:02:24.821Z",
+  "ran_at": "2026-12-06T02:02:57.940Z",
   "base": "https://tempel.edycu.dev",
   "issuer_kid": "5a42fa3a",
   "spike_card": "c9e2e00000000001",
   "model": "scripted via Playwright route at the Otari URL (no request reached Otari)",
-  "seq_before": 9,
-  "published": "published demo issuer 5a42fa3a list seq 10: 3 revoked",
-  "propagation_ms": 1007,
+  "seq_before": 13,
+  "published": "published demo issuer 5a42fa3a list seq 14: 3 revoked",
+  "propagation_ms": 964,
   "checks": [
     {
       "id": "1 verified with a fresh list from the live endpoint",
@@ -26,8 +26,7 @@
     },
     {
       "id": "3 refresh → revoked with the issuer's reason",
-      "ok": false,
-      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n      from: 'verified',\n+     reason: 'e2e: seller moved — card withdrawn',\n      slot: 1,\n      to: 'revoked'\n    }\n  ]\n"
+      "ok": true
     },
     {
       "id": "3 slot dropped: link unbound, stored key purged, SW 410",
@@ -45,7 +44,7 @@
   "turn1": {
     "state": "verified",
     "revocation": "fresh",
-    "seq": 9,
+    "seq": 13,
     "reply": "PASAR: {\"cruse\":1,\"text\":\"LAPAK: Uji coba Rp1000\",\"presentation\":null,\"source\":{\"origin\":\"kartu-3.edycu.dev\",\"network\":\"lapak\",\"agent\":\"lapak\",\"invocation\":\"cruse-2\"}}",
     "history": 2,
     "bound": [
@@ -66,7 +65,7 @@
       "state": "revoked",
       "card_id": "c9e2e00000000001",
       "seller": "Spike Card (DEMO, e2e only) (as printed; refused)",
-      "link": "https://tempel.edycu.dev/K/AEHFUQX2HLE6FYAAAAAAAALLCS2BS2Z4J4UQABZWPPT5CY3AKQJ5B2LTBOAGEPUSH43NGDEVZXAPRGTNEON62YAF3J4K376IPFMKUKRAC6LGDQKH3KPUVX4TD3BXUSWRZTFSWGP4KMCIHLLTKCQXNB74YLSJ7ZVNT7LRLG3O4YGDEJZGP7KYZ7LHI4E4CVZV",
+      "link": "https://tempel.edycu.dev/K/AEHFUQX2HLE6FYAAAAAAAALLCS2DU2Z4J5FAABZWPPT5CY3AKQJ5B2LTBOAGEPUSH43NGDEVZXAPRGTNEON62YAF3KINA4NAEDIYJSJWS7ZBN6T3H3UVZHQK7EQ3JIRQXD6MEYWIDH6BXGW5OLQDCEP5TPI7XEYMMVZZ3HKBXJH5CHFLNPQUQAVBFIFODWFY",
       "issuer": "Tempel Demo Issuer (operated by the builder)",
       "caps": [
         "offer",
@@ -74,7 +73,7 @@
         "order_wa"
       ],
       "expires": "2027-01-05",
-      "revocation_as_of": "2026-12-06T02:02:23.261Z",
+      "revocation_as_of": "2026-12-06T02:02:56.416Z",
       "revocation_status": "fresh",
       "reason": "e2e: seller moved — card withdrawn"
     },

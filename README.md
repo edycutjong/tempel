@@ -132,7 +132,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 | Core end-to-end (judge tour, mirror 404 → bundle path, offline via SW, 3-stall compose, mid-session revoke) | **26 / 26** on Chromium, scripted model | `evidence/p1b-e2e.json` |
 | Core end-to-end on WebKit | **11 / 12** on the sections that ran (the compose/revoke/send section and A8 were skipped under WebKit); the failing check is the offline reload | `evidence/p1b-e2e-webkit.json` |
 | Sponsor conformance (`check_partner`, both directions) | exit 0 | `evidence/conformance.txt`, `evidence/consumer-conformance.txt` |
-| Live revocation | propagation 902 ms, 8 / 8 checks | `evidence/revoke-live.json` |
+| Live revocation | propagation 964 ms, 8 / 8 checks | `evidence/revoke-live.json` |
 | Live pin | 17 / 17 checks pass | `evidence/pin-requests.json` |
 | QR payload | kunci = QR v8, 49 modules (219 chars, alphanumeric, ECC M) | `evidence/payload.json` |
 | Print/copy simulation | 50 of 100 rows decode both codes; at 1280 px capture the 530 B bundle decodes on every laser, inkjet and copy generation row (5 / 5 jsQR-only); failures concentrate in 640×480 webcam rows and in bundles above the 530 B cap | `evidence/decode-matrix.json` (**SIMULATION**, canvas degradations, not a printer or camera) |
