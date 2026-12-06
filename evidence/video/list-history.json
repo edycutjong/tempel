@@ -1,0 +1,59 @@
+{
+  "note": "History of the demo issuer's live revocation list (kid 5a42fa3a) while the demo video was recorded on 2026-12-06 (WIB). The S04 offline scan used this device's saved list #5; the video's revoke (S06) and re-scan (S07) are take 3, list #8.",
+  "list_snapshot_after_take3": {
+    "kid": "5a42fa3a",
+    "seq": 8,
+    "issued_at": "2026-12-06T00:15:39.500Z",
+    "next_update": "2027-01-31T00:00:00Z",
+    "revoked": [
+      {
+        "card_id": "c9e2e00000000001",
+        "at": "2026-12-05T16:28:37.178Z",
+        "reason": "e2e: seller moved — card withdrawn"
+      },
+      {
+        "card_id": "c4a0000000000004",
+        "at": "2026-12-05T16:35:54.210Z",
+        "reason": "demo: card withdrawn"
+      },
+      {
+        "card_id": "c1a0000000000002",
+        "at": "2026-12-06T00:15:39.498Z",
+        "reason": "nomor WhatsApp diganti · WhatsApp number changed"
+      }
+    ],
+    "sig": "WL2gex_XWIBHjn93NXhor907Ni_ZvCyW5Tq2u_G-6iyuD4d8CgvDZD0wNCv7mC5L7RwMiAGTCQq9GRsnAWoyEg"
+  },
+  "steps": [
+    {
+      "seq": 5,
+      "what": "list in force before recording; saved on the recording device and used offline in S04",
+      "evidence": "take-s04-offline-t2.json"
+    },
+    {
+      "seq": 6,
+      "what": "story take 1 revokes c1a0000000000002",
+      "command": "node scripts/revoke-demo.mjs --issuer demo --revoke c1a0000000000002 \"nomor WhatsApp diganti · WhatsApp number changed\"",
+      "stdout": "published demo issuer 5a42fa3a list seq 6: 3 revoked",
+      "evidence": "take-story-t1.json"
+    },
+    {
+      "seq": 7,
+      "what": "un-revoke c1a0000000000002 to record the story again (take 1 footage missed the basket and the agent's last answer)",
+      "command": "node scripts/revoke-demo.mjs --issuer demo --unrevoke c1a0000000000002",
+      "stdout": "published demo issuer 5a42fa3a list seq 7: 2 revoked",
+      "evidence": "this file (command run by hand between takes 1 and 2)"
+    },
+    {
+      "seq": 8,
+      "what": "story take 3 revokes c1a0000000000002 (the run shown in the video)",
+      "command": "node scripts/revoke-demo.mjs --issuer demo --revoke c1a0000000000002 \"nomor WhatsApp diganti · WhatsApp number changed\"",
+      "stdout": "published demo issuer 5a42fa3a list seq 8: 3 revoked",
+      "evidence": "take-story-t3.json"
+    }
+  ],
+  "terminal_notes": [
+    "# 3 revoked = 2 earlier test cards + c1a0000000000002",
+    "# seq 6-7 = an earlier take of this video (revoke, undo)"
+  ]
+}
