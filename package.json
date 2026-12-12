@@ -31,7 +31,7 @@
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "@fontsource/bowlby-one": "^5.3.0",
+    "@fontsource/bowlby-one": "^5.3.1",
     "@fontsource/courier-prime": "^5.3.0",
     "@fontsource/figtree": "^5.3.0",
     "esbuild": "^0.28.2",
