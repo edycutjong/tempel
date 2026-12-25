@@ -24,8 +24,10 @@
 @media (max-width: 1023px) { .kartu { grid-template-columns: 1fr; } .k-preview { position: static; } }
 @page { size: A5 portrait; margin: 0; }
 @media print {
-  body.kartu-page { background: #fff; }
+  html, body.kartu-page { background: #fff; }
   .kartu-page .bar, .kartu-page .k-col, .kartu-page .k-preview-label { display: none !important; }
   .kartu-page .kartu { display: block; padding: 0; margin: 0; max-width: none; }
-  .kartu-page .sheet-holder svg { width: 148mm; height: 210mm; max-width: none; box-shadow: none; }
+  /* A5 in PDF points is a hair under 210mm: clip the empty bottom margin so no blank second page prints. */
+  .kartu-page .sheet-holder { height: 209.5mm; overflow: hidden; }
+  .kartu-page .sheet-holder svg { display: block; width: 148mm; height: 210mm; max-width: none; box-shadow: none; }
 }
