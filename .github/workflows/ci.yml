@@ -84,7 +84,7 @@ jobs:
   e2e:
     name: "4 · End-to-end (Chromium)"
     needs: [build]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # the pinned Playwright has no Chromium build for 26.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
