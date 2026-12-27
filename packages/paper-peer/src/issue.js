@@ -1,5 +1,5 @@
 // Issuing: bundle → bytes on paper → digest → signed pointer. Plus where a card lives.
-import { fromHex, hex } from "./codecs.js";
+import { fromHex, hex, trimTrailing } from "./codecs.js";
 import { bundleDigest, bundleToText, encodeBundle } from "./bundle.js";
 import { kidOf } from "./crypto.js";
 import { pointerToText, pointerToUrl, signPointer } from "./card.js";
@@ -23,7 +23,7 @@ export async function issueCard({ privateKey, spki, bundle, caps, iat, exp, card
 
 /** Network URL the sponsor runtime is pointed at for a hosted card (dir + network name). */
 export function mirrorNetworkUrl(mirrorBase, cardIdHex) {
-  return `${mirrorBase.replace(/\/+$/, "")}/c/${cardIdHex}/lapak`;
+  return `${trimTrailing(mirrorBase, "/")}/c/${cardIdHex}/lapak`;
 }
 
 /** Hostless / sandbox cards pin under a reserved virtual path on the slot's own origin. */
@@ -34,6 +34,6 @@ export function virtualNetworkUrl(slot, cardIdHex, { hostForSlot = (n) => `kartu
 
 /** Resolve the mirror base for a verified pointer: explicit URL wins, else issuer.mirrors[index]. */
 export function mirrorBaseFor(pointer, issuer) {
-  if (pointer.url) return pointer.url.replace(/\/+$/, "");
+  if (pointer.url) return trimTrailing(pointer.url, "/");
   return issuer?.mirrors?.[pointer.mirrorIndex] ?? null;
 }

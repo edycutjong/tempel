@@ -64,9 +64,16 @@ export function base32Encode(bytes) {
   return out;
 }
 
+/** Drop every trailing `ch` in one pass. A /x+$/ regex is quadratic on long runs of x in the middle of scanned text. */
+export function trimTrailing(text, ch) {
+  let end = text.length;
+  while (end > 0 && text[end - 1] === ch) end--;
+  return text.slice(0, end);
+}
+
 export function base32Decode(text) {
   if (typeof text !== "string") throw new TypeError("base32: expected a string");
-  const clean = text.replace(/=+$/, "").toUpperCase();
+  const clean = trimTrailing(text, "=").toUpperCase();
   // Valid unpadded lengths mod 8 are 0, 2, 4, 5, 7.
   if ([1, 3, 6].includes(clean.length % 8)) throw new Error("base32: invalid length");
   const out = [];
