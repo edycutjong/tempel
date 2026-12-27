@@ -210,7 +210,7 @@ npm run e2e:consumer     # second-origin consumer
 npm run bench:payload    # QR payload sizes reproduce
 ```
 
-`.github/workflows/ci.yml` and `deploy.yml` skip every job while the repository is private, and run on their own once it is public (`security.yml` adds CodeQL, gitleaks and `npm audit`; Dependabot covers npm and Actions). Locally: `gitleaks detect -c .gitleaks.toml` is clean and `npm audit --omit=dev` reports 0 vulnerabilities on HEAD.
+`.github/workflows/ci.yml` and `deploy.yml` run on every push and pull request; they were skipped while the repository was private (`security.yml` adds CodeQL, gitleaks and `npm audit`; Dependabot covers npm and Actions). Locally: `gitleaks detect -c .gitleaks.toml` is clean and `npm audit --omit=dev` reports 0 vulnerabilities on HEAD.
 
 ## 📁 Project Structure
 
