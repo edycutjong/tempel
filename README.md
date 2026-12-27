@@ -23,7 +23,7 @@
   [![CI](https://github.com/edycutjong/tempel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edycutjong/tempel/actions/workflows/ci.yml)
   [![CodeQL](https://github.com/edycutjong/tempel/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/edycutjong/tempel/actions/workflows/codeql.yml)
   [![Release](https://img.shields.io/github/v/release/edycutjong/tempel?sort=semver)](https://github.com/edycutjong/tempel/releases/latest)
-  [![Deployment](https://img.shields.io/github/deployments/edycutjong/tempel/production?label=production)](https://github.com/edycutjong/tempel/deployments)
+  [![Deployment](https://img.shields.io/github/deployments/edycutjong/tempel/production?label=production)](https://github.com/edycutjong/tempel/actions/workflows/ci.yml?query=branch%3Amain)
   [![Open in GitHub Codespaces](https://img.shields.io/badge/Codespaces-open-24292f?style=flat&logo=github)](https://codespaces.new/edycutjong/tempel?quickstart=1)
 
 </div>
@@ -230,7 +230,7 @@ flowchart LR
 | 3 · Build and conformance | the sponsor's `build_network.mjs --check` for both sites; offline file list up to date; QR payload sizes reproduce |
 | 4 · End-to-end | core flow in Chromium with a scripted model; the card sheet at the form's limits |
 | 5 · Performance | Lighthouse: accessibility below 0.9 fails, other scores warn |
-| 6 · Deploy | production deploy to Vercel, then a check that the live site serves this commit ([deployments](https://github.com/edycutjong/tempel/deployments)) |
+| 6 · Deploy | production deploy to Vercel, then a check that the live site serves this commit ([runs](https://github.com/edycutjong/tempel/actions/workflows/ci.yml?query=branch%3Amain)) |
 
 After a green deploy, [`release.yml`](.github/workflows/release.yml) versions the commit from its message and publishes a [release](https://github.com/edycutjong/tempel/releases) with the packed `paper-peer` library. CodeQL runs separately, on every push and weekly.
 
