@@ -9,3 +9,6 @@ coverage/
 dist/
 node_modules/
 .scratch/
+!.env.example
+.lighthouseci/
+paper-peer-*.tgz

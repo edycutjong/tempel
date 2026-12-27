@@ -12,3 +12,4 @@ npm run lint           # syntax + hygiene checks (no dependencies)
 - Card format changes need a new vector in `docs/SPEC.md` and `packages/paper-peer/test/`.
 - Never use `innerHTML`: the CSP requires Trusted Types. Only read actions such as `verify_card` may be open to every site; writes must be per-site.
 - No invented numbers: a figure in the README must come from a file in `evidence/`.
+- Commit messages set the release version: `feat:` minor, `fix:` or `perf:` patch, anything else no release.

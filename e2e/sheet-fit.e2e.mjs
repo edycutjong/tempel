@@ -1,6 +1,6 @@
 // A card at the form's limits must never print its menu over the big code (isi).
 // Renders the A5 sheet in Chrome, measures the lowest menu text and decodes both codes.
-//   node e2e/sheet-fit.e2e.mjs [--dump file]   (starts scripts/serve-local.mjs itself; needs Google Chrome)
+//   node e2e/sheet-fit.e2e.mjs [--dump file]   (starts scripts/serve-local.mjs itself; PW_CHANNEL=chrome uses an installed Google Chrome)
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
@@ -11,7 +11,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 8193;
 const server = spawn(process.execPath, [join(ROOT, "scripts/serve-local.mjs"), "--port", String(PORT)], { stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 900));
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 let failed = 0;
 try {
   const page = await browser.newPage();

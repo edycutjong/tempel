@@ -1,0 +1,55 @@
+# Publishes a GitHub Release after ci has passed and deployed on main.
+# Version from commit messages: feat = minor, fix/perf = patch, "!" or BREAKING CHANGE = major; anything else = no release.
+name: release
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  release:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }} # exactly the commit that was tested and deployed
+          fetch-depth: 0
+      - name: Next version
+        id: ver
+        run: |
+          set -euo pipefail
+          last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          cur=${last#v}; cur=${cur:-0.0.0}
+          log=$(git log --format=%B ${last:+$last..}HEAD)
+          bump="none"
+          if grep -qE '^[a-z]+(\(.+\))?!:|^BREAKING CHANGE:' <<< "$log"; then bump="major"
+          elif grep -qE '^feat(\(.+\))?:' <<< "$log"; then bump="minor"
+          elif grep -qE '^(fix|perf)(\(.+\))?:' <<< "$log"; then bump="patch"; fi
+          IFS=. read -r a b c <<< "$cur"
+          case $bump in
+            major) next=v$((a+1)).0.0 ;;
+            minor) next=v$a.$((b+1)).0 ;;
+            patch) next=v$a.$b.$((c+1)) ;;
+            none) echo "No releasable commit since ${last:-the start}."; exit 0 ;;
+          esac
+          echo "$bump: ${last:-none} -> $next"
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v7
+        if: steps.ver.outputs.next
+        with: { node-version: 22 }
+      - name: Publish the release with the packed library
+        if: steps.ver.outputs.next
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEXT: ${{ steps.ver.outputs.next }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          npm pack ./packages/paper-peer
+          gh release create "$NEXT" paper-peer-*.tgz --target "$SHA" --title "Tempel $NEXT" --generate-notes

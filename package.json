@@ -23,7 +23,11 @@
     "e2e:revoke": "node e2e/revoke.e2e.mjs",
     "revoke": "node scripts/revoke-demo.mjs",
     "lint": "node scripts/lint.mjs",
-    "audit:deps": "npm audit --omit=dev --audit-level=high"
+    "audit:deps": "npm audit --omit=dev --audit-level=high",
+    "e2e": "node e2e/core.e2e.mjs",
+    "e2e:sheet": "node e2e/sheet-fit.e2e.mjs",
+    "lighthouse": "npx -y @lhci/cli@0.18.0 autorun",
+    "ci": "npm run lint && npm test && npm run audit:deps && npm run check:network && npm run check:consumer"
   },
   "dependencies": {
     "@vercel/functions": "^3.12.1",

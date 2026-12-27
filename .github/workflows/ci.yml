@@ -1,26 +1,152 @@
+# Six stages. Production only changes after every gate before it has passed.
+#
+#   1 Quality ──┬─> 3 Build ──┬─> 4 E2E ─────────┬─> 6 Deploy (main only) ──> release.yml
+#   2 Security ─┘             └─> 5 Performance ─┘
 name: ci
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  # Never cancel a run on main: it may be in the middle of a production deploy.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  test:
-    # Dormant while the repository is private (no Actions minutes); switches on at the public flip.
+  quality:
+    name: "1 · Quality (Node ${{ matrix.node }})"
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "${{ matrix.node }}", cache: npm }
       - run: npm ci
-      - run: npm run lint
-      - name: Sponsor conformance check (agentify-website build_network.mjs --check)
-        run: npm run check:network
-      - name: Unit + golden + integrity tests
+      - name: Lint (syntax + Trusted Types hygiene)
+        run: npm run lint
+      - name: Unit, golden, fuzz and trust-path tests
         run: npm test
-      - name: Payload measurement reproduces
+
+  security:
+    name: "2 · Security"
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 } # scan the whole history, not just the tip
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Dependency audit (production, high and above)
+        run: npm run audit:deps
+
+  build:
+    name: "3 · Build and conformance"
+    needs: [quality, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Sponsor conformance (build_network.mjs --check)
+        run: npm run check:network
+      - name: Second-origin consumer conformance
+        run: npm run check:consumer
+      - name: Offline file list and cache version are up to date
+        run: |
+          node scripts/write-precache.mjs
+          git diff --exit-code -- site/precache.json site/sw.js
+      - name: QR payload sizes reproduce
         run: npm run bench:payload
+      - name: Pack the paper-peer library
+        run: npm pack ./packages/paper-peer
+      - uses: actions/upload-artifact@v7
+        with: { name: paper-peer, path: "paper-peer-*.tgz", retention-days: 7 }
+
+  e2e:
+    name: "4 · End-to-end (Chromium)"
+    needs: [build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Core flow (stamp tour, offline, three stalls, mid-session revoke; scripted model)
+        run: npm run e2e
+      - name: Card sheet at the form's limits
+        run: npm run e2e:sheet
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: e2e-evidence, path: "evidence/p1b*", retention-days: 7 }
+
+  performance:
+    name: "5 · Performance and accessibility"
+    needs: [build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Lighthouse (accessibility below 0.9 fails; the rest warns)
+        run: npm run lighthouse
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: lighthouse, path: .lighthouseci, include-hidden-files: true, retention-days: 7 }
+
+  deploy:
+    name: "6 · Deploy"
+    needs: [e2e, performance]
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Records each release of the site under the repository's Deployments.
+    environment:
+      name: production
+      url: https://tempel.edycu.dev
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm i -g vercel@69.10.0
+      - run: vercel pull --yes --environment=production --token "$VERCEL_TOKEN"
+      - run: vercel build --prod --token "$VERCEL_TOKEN"
+      - run: vercel deploy --prebuilt --prod --token "$VERCEL_TOKEN"
+      - name: The live site serves this commit
+        run: |
+          set -euo pipefail
+          base=https://tempel.edycu.dev
+          for i in $(seq 1 12); do
+            curl -fsS "$base/sw.js" | cmp -s - site/sw.js && break
+            [ "$i" = 12 ] && { echo "::error::live sw.js differs from this commit"; exit 1; }
+            sleep 5
+          done
+          for path in / /judge /kartu /about /pitch /pasar.network.json /api/trust/revocations/5a42fa3a; do
+            curl -fsS -o /dev/null -w "%{http_code} $path\n" "$base$path"
+          done

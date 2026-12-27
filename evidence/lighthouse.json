@@ -1,0 +1,28 @@
+{
+  "label": "Lighthouse, desktop preset, median of 3 runs per page, local server (scripts/serve-local.mjs), builder's Mac",
+  "date": "2026-12-27",
+  "tool": "@lhci/cli 0.18.0",
+  "pages": {
+    "/": {
+      "performance": 0.91,
+      "accessibility": 0.96,
+      "best-practices": 0.96,
+      "seo": 1,
+      "agentic-browsing": 1
+    },
+    "/kartu": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1,
+      "agentic-browsing": 1
+    },
+    "/about": {
+      "performance": 0.97,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1,
+      "agentic-browsing": 0.96
+    }
+  }
+}

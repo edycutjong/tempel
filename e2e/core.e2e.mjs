@@ -91,7 +91,7 @@ function scripted(body) {
 }
 
 async function session({ scripted: withModel = false, offline = false } = {}) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   const ctx = await browser.newContext({ serviceWorkers: "allow", viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
   const violations = [];
   const routerCalls = [];

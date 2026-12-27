@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="docs/assets/icon.svg" alt="Tempel icon" width="144">
   <h1>Tempel 🧾</h1>
   <p><em>An agent you can photocopy — a signed paper card that lets a stall with no website, no domain and no server join the open agentic web.</em></p>
 
@@ -8,7 +9,9 @@
 
   [![Live Demo](https://img.shields.io/badge/🚀_Live-Demo-06b6d4?style=for-the-badge)](https://tempel.edycu.dev)
   [![Stamp Tour](https://img.shields.io/badge/🧾_Stamp-Tour_(no_key)-f59e0b?style=for-the-badge)](https://tempel.edycu.dev/judge)
+  [![Pitch Deck](https://img.shields.io/badge/📊_Pitch-Deck-0f766e?style=for-the-badge)](https://tempel.edycu.dev/pitch)
   [![Card Spec](https://img.shields.io/badge/📄_Card-Spec-8b5cf6?style=for-the-badge)](docs/SPEC.md)
+  [![Built for the Open Agentic Web Challenge](https://img.shields.io/badge/Devpost-Open_Agentic_Web-003e54?style=for-the-badge)](https://cognizant-agenticweb.devpost.com/)
 
   <br/>
 
@@ -17,6 +20,11 @@
   ![WebCrypto](https://img.shields.io/badge/WebCrypto-ECDSA_P--256-0f766e?style=flat)
   ![Vercel](https://img.shields.io/badge/Vercel-black?style=flat&logo=vercel)
   [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+  [![CI](https://github.com/edycutjong/tempel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edycutjong/tempel/actions/workflows/ci.yml)
+  [![CodeQL](https://github.com/edycutjong/tempel/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/edycutjong/tempel/actions/workflows/codeql.yml)
+  [![Release](https://img.shields.io/github/v/release/edycutjong/tempel?sort=semver)](https://github.com/edycutjong/tempel/releases/latest)
+  [![Deployment](https://img.shields.io/github/deployments/edycutjong/tempel/production?label=production)](https://github.com/edycutjong/tempel/deployments)
+  [![Open in GitHub Codespaces](https://img.shields.io/badge/Codespaces-open-24292f?style=flat&logo=github)](https://codespaces.new/edycutjong/tempel?quickstart=1)
 
 </div>
 
@@ -112,7 +120,7 @@ Sponsor runtime pinned at `cognizant-ai-labs/agentic-web` commit `ffae6f2` (`sit
 adds integrity and revocation on top, because the runtime itself does not check a network hash and reuses stored link
 bindings.
 
-## 📊 What exists today → what's new here
+### What exists today, and what Tempel adds
 
 Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](docs/COMPARISON.md).
 
@@ -136,6 +144,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 | Live pin | 17 / 17 checks pass | `evidence/pin-requests.json` |
 | QR payload | kunci = QR v8, 49 modules (219 chars, alphanumeric, ECC M) | `evidence/payload.json` |
 | Print/copy simulation | 50 of 100 rows decode both codes; at 1280 px capture the 530 B bundle decodes on every laser, inkjet and copy generation row (5 / 5 jsQR-only); failures concentrate in 640×480 webcam rows and in bundles above the 530 B cap | `evidence/decode-matrix.json` (**SIMULATION**, canvas degradations, not a printer or camera) |
+| Lighthouse, desktop, median of 3 local runs (`/`, `/kartu`, `/about`) | accessibility 96 / 100 / 100, performance 91 / 100 / 97 | `evidence/lighthouse.json` |
 | Live default router, no key, no override | one run on Chromium and one on WebKit, 19 router calls each, all HTTP 200, 0 key leaks, no WhatsApp link opened (the test declined the send) | `evidence/accept-live.txt`, `evidence/accept-live-webkit.txt` |
 
 ### Attacks defeated
@@ -201,16 +210,41 @@ node packages/paper-peer/bin/paper-peer.mjs --help
 
 ## 🧪 Testing & CI
 
-```bash
-npm test                 # unit, golden, fuzz, trust paths, consumer
-npm run lint             # syntax + Trusted-Types-sink hygiene, no dependencies
-npm run e2e:pin          # Service Worker pin against the live origin
-npm run e2e:revoke       # live revoke and refusal (builder only: needs the issuer key)
-npm run e2e:consumer     # second-origin consumer
-npm run bench:payload    # QR payload sizes reproduce
+[`ci.yml`](.github/workflows/ci.yml) runs six stages. The live site changes only after stages 1 to 5 pass on `main`.
+
+```mermaid
+flowchart LR
+  Q[1 Quality] --> B[3 Build and conformance]
+  S[2 Security] --> B
+  B --> E[4 End-to-end]
+  B --> P[5 Performance]
+  E --> D[6 Deploy]
+  P --> D
+  D --> R[GitHub Release]
 ```
 
-`.github/workflows/ci.yml` and `deploy.yml` run on every push and pull request; they were skipped while the repository was private (`security.yml` adds CodeQL, gitleaks and `npm audit`; Dependabot covers npm and Actions). Locally: `gitleaks detect -c .gitleaks.toml` is clean and `npm audit --omit=dev` reports 0 vulnerabilities on HEAD.
+| Stage | What must pass |
+|---|---|
+| 1 · Quality | lint and 154 tests, on Node 22 and 24 |
+| 2 · Security | gitleaks over the full history; `npm audit` on production dependencies |
+| 3 · Build and conformance | the sponsor's `build_network.mjs --check` for both sites; offline file list up to date; QR payload sizes reproduce |
+| 4 · End-to-end | core flow in Chromium with a scripted model; the card sheet at the form's limits |
+| 5 · Performance | Lighthouse: accessibility below 0.9 fails, other scores warn |
+| 6 · Deploy | production deploy to Vercel, then a check that the live site serves this commit ([deployments](https://github.com/edycutjong/tempel/deployments)) |
+
+After a green deploy, [`release.yml`](.github/workflows/release.yml) versions the commit from its message and publishes a [release](https://github.com/edycutjong/tempel/releases) with the packed `paper-peer` library. CodeQL runs separately, on every push and weekly.
+
+```bash
+npm run ci               # lint, tests, audit and both conformance checks
+npm run e2e              # core flow (first: npx playwright install chromium)
+npm run e2e:sheet        # card sheet at the form's limits
+npm run lighthouse       # stage 5, needs Chrome
+npm run e2e:pin          # Service Worker pin against the live origin
+npm run e2e:consumer     # second-origin consumer, live
+npm run e2e:revoke       # live revoke and refusal (builder only: needs the issuer key)
+```
+
+The end-to-end scripts rewrite their result files in `evidence/`.
 
 ## 📁 Project Structure
 
