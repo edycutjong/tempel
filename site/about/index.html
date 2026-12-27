@@ -537,9 +537,9 @@ footer a{color:#E9EAE4}
     <div class="notes">
       <h2 id="honest-h">Catatan · what this build has not proven</h2>
       <ol>
-        <li><blockquote>No real seller has used Tempel. Every card in the demo is a clearly labelled DEMO card made by the builder.</blockquote><cite>README · Honest limits, 1 of 9</cite></li>
-        <li><blockquote>No printer, copier or phone has been measured yet. The decode matrix is a simulation; real print / photocopy / stock-camera results are not in <code>evidence/</code>.</blockquote><cite>README · Honest limits, 2 of 9</cite></li>
-        <li><blockquote>The sponsor runtime has no network-hash check and reuses stored link bindings. Tempel works around both with its Service Worker pin and a link-store purge; we have not changed the runtime.</blockquote><cite>README · Honest limits, 9 of 9</cite></li>
+        <li><blockquote>No real seller has used Tempel. Every card in the demo is a clearly labelled DEMO card made by the builder.</blockquote><cite>README · Honest limits, 1 of 10</cite></li>
+        <li><blockquote>No printer, copier or phone has been measured yet. The decode matrix is a simulation; real print / photocopy / stock-camera results are not in <code>evidence/</code>.</blockquote><cite>README · Honest limits, 2 of 10</cite></li>
+        <li><blockquote>The sponsor runtime has no network-hash check and reuses stored link bindings. Tempel works around both with its Service Worker pin and a link-store purge; we have not changed the runtime.</blockquote><cite>README · Honest limits, 9 of 10</cite></li>
       </ol>
     </div>
   </div>
@@ -556,7 +556,8 @@ footer a{color:#E9EAE4}
       <details><summary>What is simulated or scripted?</summary><p>The print and copy matrix is a canvas simulation (50 of 100 rows decode both codes). The end-to-end suites use a scripted model. The default-router run above is real: one run each on Chromium and WebKit. No real seller has used Tempel yet.</p></details>
       <details><summary>Does it work offline?</summary><p>Verifying needs only the paper's bytes and the pinned issuer keys, which the Service Worker keeps. Offline, the last saved revocation list is read but never final, so ordering is refused. Tested in desktop Chromium; WebKit's offline reload fails.</p></details>
       <details><summary>What stops a forged card, or a photocopy of one?</summary><p>A copy of a genuine card is genuine; a forgery needs the issuer's private key. A look-alike signed with another key is TIDAK DIKENAL, an edited price breaks the digest, and all 960 single-bit flips of the pointer are refused. Try them on the desk above.</p></details>
-      <details><summary>Who is the issuer?</summary><p>Today both pinned issuers are operated by the builder. The format supports others: a buyer can import another issuer's key and signed list. No independent issuer exists yet.</p></details>
+      <details><summary>Who is the issuer?</summary><p>Today both pinned issuers are operated by the builder. The format supports others: a buyer can import another issuer's key and signed list. No independent issuer exists yet. The stamp proves who signed a card, not who the stall is: checking the seller is the issuer's job.</p></details>
+      <details><summary>Why not give the stall a free website?</summary><p>If the seller will keep one running, do that: a site can change its prices any day. But buyers still reach it through a sticker on the cart, and nothing shows who put the sticker there. A Tempel card can be checked before its agent runs, as long as it is scanned inside Tempel.</p></details>
       <details><summary>Did you change the sponsor runtime? Can other sites use this?</summary><p>No change: Tempel runs the unmodified runtime and passes the sponsor's conformance check in both directions. The card spec (CC-BY-4.0) and the paper-peer library and CLI (MIT) are open; tetangga.edycu.dev verifies the same cards with its own copy.</p></details>
     </div>
   </div>
