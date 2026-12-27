@@ -23,7 +23,7 @@
   [![CI](https://github.com/edycutjong/tempel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edycutjong/tempel/actions/workflows/ci.yml)
   [![CodeQL](https://github.com/edycutjong/tempel/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/edycutjong/tempel/actions/workflows/codeql.yml)
   [![Release](https://img.shields.io/github/v/release/edycutjong/tempel?sort=semver)](https://github.com/edycutjong/tempel/releases/latest)
-  [![Deployment](https://img.shields.io/github/deployments/edycutjong/tempel/production?label=production)](https://github.com/edycutjong/tempel/deployments)
+  [![Deployment](https://img.shields.io/github/deployments/edycutjong/tempel/production?label=production)](https://github.com/edycutjong/tempel/actions/workflows/ci.yml?query=branch%3Amain)
   [![Open in GitHub Codespaces](https://img.shields.io/badge/Codespaces-open-24292f?style=flat&logo=github)](https://codespaces.new/edycutjong/tempel?quickstart=1)
 
 </div>
@@ -44,7 +44,9 @@ Screenshots from the end-to-end runs are in [`evidence/p1b/`](evidence/p1b) (for
 
 The open agentic web finds a peer by an HTTPS URL, so the directories we read (Gatehouse, Pinned) work from URLs that are already published. A food cart with a
 laminated sign and a QR sticker has no domain and cannot be reached by URL-based discovery. The sticker itself has no integrity either:
-swapping it silently redirects buyers. The sponsor spec leaves the binding open ("does not prescribe how a
+swapping it silently redirects buyers. A seller can get a free website: Shopfront Kit, on the sponsor's list, builds an agentic one from
+a WhatsApp price list. For a seller who will keep a site running, that is the better choice, and its prices can change any day. It still leaves the sticker: a
+link on a cart does not show who put it there. Tempel is for the seller who has only the paper. The sponsor spec leaves the binding open ("does not prescribe how a
 runtime obtains a missing binding", §3.3), and the reference runtime has no network-hash check (`site/runtime/engine.js:224` applies integrity only to coded tools).
 
 ### The Solution
@@ -53,7 +55,7 @@ Tempel prints a seller's agent onto a **signed A5 paper card** with two QR codes
 
 - **kunci** ("key"): a 120-byte signed pointer (issuer key id, card id, expiry, capability bitmap, SHA-256 of the seller
   bundle, ECDSA P-256 signature). Printed as a `/K/` link, intended so a stock camera can open Tempel with the card already being checked (unmeasured, limits 2 and 8).
-- **isi** ("contents"): the seller bundle itself (menu, hours, verified WhatsApp number), deflated into a second QR.
+- **isi** ("contents"): the seller bundle itself (menu, hours, signed WhatsApp number), deflated into a second QR.
 
 Scanned inside Tempel, the card verifies **from the paper's own bytes**, and the seller's agent is materialised in the
 browser through the sponsor runtime. The seller runs no server. A photocopy carries the same signed bytes, so it should be as good as the original (real copier decoding is unmeasured, limit 2); a sticker that copies the look but not the signature is refused. The issuer can **revoke** a card, and
@@ -126,6 +128,9 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 
 | Site (from the sponsor's list) | What it does today | What Tempel adds |
 |---|---|---|
+| **Shopfront Kit** | turns a WhatsApp business's price list into a complete agentic site to upload to any static host; demo shops are fictional | nothing to host: the signed menu is the paper. Shopfront Kit's prices are easier to change; a printed card must be reissued |
+| **Chit** | signed, limited, expiring permissions for buyer agents, revocable by the issuer; keys are published on each signer's domain | the signed thing is a seller's card on paper, for a seller with no domain. **Revocation is not new here; paper is** |
+| **Firm Offer** | each shop's server signs a stock, price and delivery offer; code checks it | the seller runs no server. Firm Offer's live stock is fresher than any printed price |
 | **NandaSeal** | signs and verifies agent manifests and networks in the browser (ECDSA P-256), detects 1-byte tampering | the signature is on a *printed card*, bound to a seller bundle, with issuer revocation, and a simulated photocopy still verifies |
 | **Gatehouse** | nightly crawl of the list, a passport per site (14 checks), fingerprint pinning, re-consent on change | discovery with no crawl and no domain: the entry point is the paper in the buyer's hand |
 | **Agent Atlas** | directory and trust checker: finds agentic websites by what they do, checks spec conformance, origins contacted and callability; also an MCP server | a seller with no URL has nothing to list (we did not verify whether Atlas could list one); the card is the listing |
@@ -136,7 +141,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 
 | Check | Result | Evidence |
 |---|---|---|
-| Unit, golden, fuzz and trust-path tests | **154 tests, 0 failures** (`npm test`, run on HEAD) | `test/`, `packages/paper-peer/test/`, `consumer/tetangga/tests/` |
+| Unit, golden, fuzz and trust-path tests | **155 tests, 0 failures** (`npm test`, run on HEAD) | `test/`, `packages/paper-peer/test/`, `consumer/tetangga/tests/` |
 | Core end-to-end (judge tour, mirror 404 → bundle path, offline via SW, 3-stall compose, mid-session revoke) | **26 / 26** on Chromium, scripted model | `evidence/p1b-e2e.json` |
 | Core end-to-end on WebKit | **11 / 12** on the sections that ran (the compose/revoke/send section and A8 were skipped under WebKit); the failing check is the offline reload | `evidence/p1b-e2e-webkit.json` |
 | Sponsor conformance (`check_partner`, both directions) | exit 0 | `evidence/conformance.txt`, `evidence/consumer-conformance.txt` |
@@ -169,7 +174,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 | A15 | fresh profile, validly signed list below the trust list's minimum sequence | rejected as replay | `core.test.mjs:221` |
 | A16 | imported issuer whose key id collides with a pinned one | import refused | `test/deck.test.mjs:108` |
 
-### Honest limits (9)
+### Honest limits (10)
 
 1. **No real seller has used Tempel.** Every card in the demo is a clearly labelled DEMO card made by the builder. The claim
    that a seller without a platform or a domain wants this is untested.
@@ -182,6 +187,9 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 7. **A camera app follows whatever host is printed.** The signature runs only when a card is scanned inside Tempel; the printed host is also shown in words.
 8. **Whether iOS and Android stock cameras offer the all-caps `HTTPS://` link is unmeasured.** Fallback is a mixed-case URL in byte mode (QR v11 / 61 modules, `evidence/payload.json`).
 9. **The sponsor runtime has no network-hash check and reuses stored link bindings.** Tempel works around both with its Service Worker pin and a link-store purge; we have not changed the runtime.
+10. **A stamp proves who signed the card, not who the stall is.** Someone who persuades an issuer to sign a card in another stall's name, with their own
+   WhatsApp number, gets a card that passes every check. Tempel has no seller vetting step; that is the issuer's job. The issuer can revoke such a card, but a
+   phone that is offline does not know until its next online check.
 
 Bugs found in our own QA and review rounds during the build were fixed and kept as regression tests (for example a revoked card that a
 replayed or failed list fetch could silently un-revoke).
@@ -197,7 +205,7 @@ Node 22 or newer. No key is needed for the stamp tour or the tests.
 ```bash
 git clone https://github.com/edycutjong/tempel.git && cd tempel
 npm ci
-npm test                 # 154 tests
+npm test                 # 155 tests
 npm run check:network    # sponsor conformance of the network and manifest
 npm run serve            # http://localhost:8080
 ```
@@ -225,12 +233,12 @@ flowchart LR
 
 | Stage | What must pass |
 |---|---|
-| 1 · Quality | lint and 154 tests, on Node 22 and 24 |
+| 1 · Quality | lint and 155 tests, on Node 22 and 24 |
 | 2 · Security | gitleaks over the full history; `npm audit` on production dependencies |
 | 3 · Build and conformance | the sponsor's `build_network.mjs --check` for both sites; offline file list up to date; QR payload sizes reproduce |
 | 4 · End-to-end | core flow in Chromium with a scripted model; the card sheet at the form's limits |
 | 5 · Performance | Lighthouse: accessibility below 0.9 fails, other scores warn |
-| 6 · Deploy | production deploy to Vercel, then a check that the live site serves this commit ([deployments](https://github.com/edycutjong/tempel/deployments)) |
+| 6 · Deploy | production deploy to Vercel, then a check that the live site serves this commit ([runs](https://github.com/edycutjong/tempel/actions/workflows/ci.yml?query=branch%3Amain)) |
 
 After a green deploy, [`release.yml`](.github/workflows/release.yml) versions the commit from its message and publishes a [release](https://github.com/edycutjong/tempel/releases) with the packed `paper-peer` library. CodeQL runs separately, on every push and weekly.
 

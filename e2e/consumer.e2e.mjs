@@ -29,6 +29,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const baseArg = process.argv.indexOf("--base");
 const BASE = baseArg > 0 ? process.argv[baseArg + 1] : "https://tetangga.edycu.dev";
 const TEMPEL = "https://tempel.edycu.dev";
+// Compare origins, not prefixes: "https://tempel.edycu.dev.example" also starts with TEMPEL.
+const isTempel = (u) => URL.canParse(u) && new URL(u).origin === TEMPEL;
 const ROUTER = "https://api.otari.ai/api/v1";
 const CARDS = JSON.parse(readFileSync(join(ROOT, "consumer/tetangga/demo/cards.json"), "utf8"));
 const C1 = CARDS.c1;
@@ -134,7 +136,7 @@ async function ask(page, question, { allow = true, expectCard = true } = {}) {
 const bridgeResultOf = (raw) => { const j = JSON.parse(raw); return j.result ?? j; };
 
 // ================= Part A: the page itself =================
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
 const A = await newPage(browser);
 const aStart = Date.now();
 await A.page.goto(`${BASE}/`);
@@ -142,7 +144,7 @@ await A.page.waitForFunction(() => /VERIFIED|NO VERDICT|FORGED|UNKNOWN|REVOKED|N
 const verdictOnLoad = (await A.page.textContent("#verdict-word")).trim();
 const factsOnLoad = (await A.page.textContent("#facts")).replace(/\s+/g, " ");
 const checksOnLoad = await A.page.$$eval("#checks li", (lis) => lis.map((l) => l.textContent.trim()));
-const tempelOnLoad = A.requests.filter((r) => r.url.startsWith(TEMPEL)).map((r) => new URL(r.url).pathname);
+const tempelOnLoad = A.requests.filter((r) => isTempel(r.url)).map((r) => new URL(r.url).pathname);
 const headers = (await A.page.request.get(`${BASE}/`)).headers();
 const doc = await (await A.page.request.get(`${BASE}/`)).text();
 const cors = {};
@@ -217,7 +219,7 @@ const b2 = await ask(B.page, q2);
 blockMirror = false;
 const b3 = await ask(B.page, "Ask Tempel to check the card on the board once more, without the printed bundle.");
 const bridge = bridgeResults.map(bridgeResultOf);
-const tempelAfter = B.requests.filter((r) => r.url.startsWith(TEMPEL)).map((r) => new URL(r.url).pathname);
+const tempelAfter = B.requests.filter((r) => isTempel(r.url)).map((r) => new URL(r.url).pathname);
 const mirrorFromBridge = B.requests.filter((r) => r.url.startsWith(`${MIRROR}/c/`) && /bundle\.tpb$/.test(r.url));
 
 check("B1 the consent card named Tempel and its host before anything was sent", () => {
@@ -327,7 +329,7 @@ const evidence = {
   checks,
   part_a: { verdict_on_load: verdictOnLoad, checks_on_load: checksOnLoad, facts_on_load: factsOnLoad, tempel_requests_on_load: tempelOnLoad, cors, response_headers: { csp: headers["content-security-policy"] }, tamper, revoked, no_bundle: noBundle, again: { word: again.word }, assistant_status: assistantStatus },
   part_b: {
-    consent_card: b1.cards[0], frames_seen: [...new Set(frameUrls.filter((u) => u.startsWith(TEMPEL)))],
+    consent_card: b1.cards[0], frames_seen: [...new Set(frameUrls.filter((u) => isTempel(u)))],
     verify_card_results: { with_bundle: bridge[0], without_bundle_mirror_blocked: bridge[1], without_bundle_mirror_reachable: bridge[2] },
     consumer_replies: [b1.text, b2.text, b3.text].map((t) => t.slice(0, 400)),
     mirror_bundle_requests_seen_by_the_browser: mirrorFromBridge.map((r) => ({ url: r.url, status: r.status ?? "aborted-by-test-or-none" })),

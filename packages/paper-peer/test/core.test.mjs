@@ -240,3 +240,10 @@ test("bundle strings refuse separators, bidi controls and lone surrogates; deplo
   await assert.rejects(issueCard({ privateKey: keys.privateKey, spki, bundle: base, caps: 15, iat: 1764900000, exp: 1764900000 + 86400, kunciPrefix: "https://lower.case/K/" }), /upper case/);
   assert.equal(virtualNetworkUrl(2, "c0ffee0000000002", { hostForSlot: (n) => `peer-${n}.example.org` }), "https://peer-2.example.org/p/c0ffee0000000002/lapak");
 });
+
+test("base32 rejects a long run of padding inside scanned text without stalling", () => {
+  const started = performance.now();
+  assert.throws(() => base32Decode("=".repeat(200_000) + "A"), /invalid/);
+  assert.ok(performance.now() - started < 1000, "must stay linear in the input length");
+  assert.equal(utf8.decode(base32Decode("MZXW6===")), "foo");
+});

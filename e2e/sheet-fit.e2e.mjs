@@ -31,7 +31,7 @@ try {
       const ys = [...svg.querySelectorAll(".s-item,.s-hours")].map((t) => Number(t.getAttribute("y")));
       const gaps = ys.slice(1).map((y, i) => y - ys[i]);
       const { texts } = await decodeCodes(await rasterSheet(svg, 1200));
-      rows.push({ items: n, wide, lowest: Math.max(...ys), minGap: gaps.length ? Math.min(...gaps) : null, both: texts.includes(kunci) && texts.includes(isi) });
+      rows.push({ items: n, wide, lowest: Math.max(...ys), minGap: gaps.length ? Math.min(...gaps) : null, both: texts.some((t) => t === kunci) && texts.some((t) => t === isi) });
     }
     const deck = {};
     for (const label of ["C1", "C1NM", "C2", "C2V", "C3", "C4", "F1", "F2", "F3", "F4"]) {
