@@ -599,7 +599,7 @@ export class Market {
     ].filter(Boolean).join("\n");
     return {
       ok: true, slot, seller: v.bundle.n, card_id: v.card_id, issuer: v.issuer?.name,
-      to: `+${v.bundle.w}`, wa_link: `https://wa.me/${v.bundle.w}?text=${encodeURIComponent(text)}`,
+      to: `+${v.bundle.w}`, wa_link: `https://wa.me/${v.bundle.w}?text=${encodeURIComponent(text).replace(/\(/g, "%28").replace(/\)/g, "%29")}`, // a raw ")" in "(DEMO)" ends a Markdown link early
       message: text, total_idr: block.subtotal_idr, pickup_words: plan.pickup, prices_as_printed: printed,
     };
   }

@@ -217,7 +217,7 @@ function verdictRows(v) {
   const dg = c("digest");
   rows.push(["Isi cocok · digest", dg ? (dg.ok ? "SHA-256 of the bytes equals the signed digest" : `✗ ${dg.detail}`) : "not checked", Boolean(dg?.ok)]);
   rows.push(["Sumber isi · source of bytes", v.bytesSource ? (v.bytesSource === "paper" ? "paper — the isi QR (no host involved)" : "issuer mirror (untrusted host; the digest decides)") : v.mirrorTried ? `none — ${new URL(v.mirrorTried).host} sent no valid bytes` : "none", Boolean(v.bytesSource)]);
-  if (v.printedHost) rows.push(["Host tercetak · printed host", v.printedHost === HOME ? `${HOME} (this verifier)` : `this code opens ${v.printedHost}, not ${HOME} — its bytes were verified here anyway`, v.printedHost === HOME || v.printedHost === location.host]);
+  if (v.printedHost) rows.push(["Host tercetak · printed host", v.printedHost === HOME ? `${HOME} (this verifier)` : `this code opens ${v.printedHost}, not ${HOME} — ${v.state === "verified" ? "its bytes were verified here anyway" : "checked here anyway; it did not pass"}`, v.printedHost === HOME || v.printedHost === location.host]);
   if (v.caps?.length) rows.push(["Kemampuan · capabilities", v.caps.join(", "), true]);
   return rows;
 }

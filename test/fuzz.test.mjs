@@ -78,6 +78,9 @@ test("A13 injection in every seller string of a RE-SIGNED card: the hand-off kee
   assert.equal(sent.ok, true);
   assert.equal(sent.sent_to, `+${DEMO_SELLERS.C1.bundle.w}`);
   assert.ok(opened[0].startsWith(`https://wa.me/${DEMO_SELLERS.C1.bundle.w}?text=`));
+  assert.match(sent.message, /\(lewat Tempel/);
+  assert.doesNotMatch(opened[0], /[()]/, "a raw bracket would end the agent's Markdown link early");
+  assert.equal(new URL(opened[0]).searchParams.get("text"), sent.message, "WhatsApp still receives the exact message");
   for (const note of ["+62 811 0000 000", "https://evil.example", "wa.me/62811", "evil.example/pay"]) {
     assert.equal(market.prepareOrder({ slot: 1, items: [{ item_id: "nu", qty: 1 }], note }).ok, false, note);
   }
