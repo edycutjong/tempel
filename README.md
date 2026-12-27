@@ -32,7 +32,11 @@
 
 ## 📸 See it in Action
 
-![Verify the card: the demo card rendered as a photocopy, five checks in code with this card's real kid and digest, and the three verdict stamps — genuine, unknown issuer, revoked](docs/assets/devpost-gallery.png)
+![Tempel in 14 seconds: the browser camera scans the DEMO card of Sate Ayam Pak Darto, five checks pass (format, signature, dates, revocation, contents) and the violet SESUAI ASLINYA stamp lands; the stall's own agent answers that peanut sauce can come on the side; the order waits for the buyer to send it on WhatsApp; a look-alike card with the same name and menu fails the signature check and gets the red TIDAK DIKENAL stamp](docs/assets/demo-loop.webp)
+
+<sub>Real product footage from tempel.edycu.dev, trimmed; the agent's wait is sped up 12x. Demo cards, fed to the camera as video, not printed. Check list drawn from each run's result.</sub>
+
+![Verify the card: the demo card rendered as a photocopy, five checks in code (format, signature, dates, revocation, contents) with this card's real kid and digest, and the three verdict stamps — genuine, unknown issuer, revoked](docs/assets/devpost-gallery.png)
 
 The pictures are working cards, too. The gallery image above carries both codes: at its 2400 px export, jsQR reads the kunci and the isi, and paper-peer verifies the card from those decoded bytes plus the pinned issuer key (format, signature, validity, digest; no revocation list supplied). The social card's kunci QR decodes from [`docs/assets/og-image.png`](docs/assets/og-image.png) at 2400 px and after a 2× downscale, and from the 1200 px JPEG the site serves as `og:image` at full size only. Opening that URL on tempel.edycu.dev (scheme and host lowercased, as browsers treat them) showed **SESUAI ASLINYA** (desktop Chromium, not a phone camera). Per-image results: [`evidence/social-card-qr.json`](evidence/social-card-qr.json).
 

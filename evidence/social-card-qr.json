@@ -8,7 +8,7 @@
   "qr_modules": 49
  },
  "decode": {
-  "measured_at": "2026-12-05T19:56:40.211Z",
+  "measured_at": "2026-12-27T10:25:46.834Z",
   "decoder": "jsQR 1.4, sliding windows, on the exported images (native width and a 2x2 box-downscaled half width); a code counts only if the decoded text equals the card's own kunci URL / isi payload",
   "states": {
    "pointer_valid_bundle_unverified": "signature, issuer and expiry pass from the kunci alone; the isi (bundle) QR is not readable at this size",
@@ -36,8 +36,8 @@
    "docs/assets/readme-hero.png": {
     "kunci_decodes_at_native_width": true,
     "kunci_decodes_at_half_width": true,
-    "isi_decodes_at_native_width": false,
-    "paper_peer_state_from_decoded_bytes": "pointer_valid_bundle_unverified"
+    "isi_decodes_at_native_width": true,
+    "paper_peer_state_from_decoded_bytes": "verified"
    },
    "docs/assets/devpost-gallery.png": {
     "kunci_decodes_at_native_width": true,

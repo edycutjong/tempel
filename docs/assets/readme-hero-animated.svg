@@ -144,36 +144,36 @@
       <g data-story="beat-3" opacity="0">
         <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3;0.32;0.92;0.97;1" dur="8s" begin="-4.48s" repeatCount="indefinite"/>
         <g style="stroke:var(--ink, #1C1C1A)"><path d="M990 55l4 4 8 -9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <text x="1012" y="64" class="mono" font-size="14" style="fill:var(--muted, #5D5E58)">signature</text>
-        <text x="1112" y="64" class="mono b" font-size="14" style="fill:var(--ink, #1C1C1A)">ECDSA P-256</text>
+        <text x="1012" y="64" class="mono" font-size="14" style="fill:var(--muted, #5D5E58)">format</text>
+        <text x="1112" y="64" class="mono b" font-size="14" style="fill:var(--ink, #1C1C1A)">120 bytes</text>
         <rect x="986" y="72" width="262" height="1" style="fill:#C8C9C2"/>
       </g>
       <g data-story="beat-3" opacity="0">
         <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.32;0.34;0.92;0.97;1" dur="8s" begin="-4.48s" repeatCount="indefinite"/>
         <g style="stroke:var(--ink, #1C1C1A)"><path d="M990 85l4 4 8 -9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <text x="1012" y="94" class="mono" font-size="14" style="fill:var(--muted, #5D5E58)">issuer</text>
-        <text x="1112" y="94" class="mono b" font-size="14" style="fill:var(--ink, #1C1C1A)">kid 5a42fa3a</text>
+        <text x="1012" y="94" class="mono" font-size="14" style="fill:var(--muted, #5D5E58)">signature</text>
+        <text x="1112" y="94" class="mono b" font-size="14" style="fill:var(--ink, #1C1C1A)">ECDSA P-256</text>
         <rect x="986" y="102" width="262" height="1" style="fill:#C8C9C2"/>
       </g>
       <g data-story="beat-3" opacity="0">
         <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.34;0.36;0.92;0.97;1" dur="8s" begin="-4.48s" repeatCount="indefinite"/>
         <g style="stroke:var(--ink, #1C1C1A)"><path d="M990 115l4 4 8 -9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <text x="1012" y="124" class="mono" font-size="14" style="fill:var(--muted, #5D5E58)">digest</text>
-        <text x="1112" y="124" class="mono b" font-size="14" style="fill:var(--ink, #1C1C1A)">sha256 1dd855a1</text>
+        <text x="1012" y="124" class="mono" font-size="14" style="fill:var(--muted, #5D5E58)">dates</text>
+        <text x="1112" y="124" class="mono b" font-size="14" style="fill:var(--ink, #1C1C1A)">to 2027-06-03</text>
         <rect x="986" y="132" width="262" height="1" style="fill:#C8C9C2"/>
       </g>
       <g data-story="beat-3" opacity="0">
         <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.36;0.38;0.92;0.97;1" dur="8s" begin="-4.48s" repeatCount="indefinite"/>
         <g style="stroke:var(--ink, #1C1C1A)"><path d="M990 145l4 4 8 -9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <text x="1012" y="154" class="mono" font-size="14" style="fill:var(--muted, #5D5E58)">expiry</text>
-        <text x="1112" y="154" class="mono b" font-size="14" style="fill:var(--ink, #1C1C1A)">2027-06-03</text>
+        <text x="1012" y="154" class="mono" font-size="14" style="fill:var(--muted, #5D5E58)">revocation</text>
+        <text x="1112" y="154" class="mono b" font-size="14" style="fill:var(--ink, #1C1C1A)">not revoked</text>
         <rect x="986" y="162" width="262" height="1" style="fill:#C8C9C2"/>
       </g>
       <g data-story="beat-3" opacity="0">
         <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.38;0.4;0.92;0.97;1" dur="8s" begin="-4.48s" repeatCount="indefinite"/>
         <g style="stroke:var(--ink, #1C1C1A)"><path d="M990 175l4 4 8 -9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <text x="1012" y="184" class="mono" font-size="14" style="fill:var(--muted, #5D5E58)">revocation</text>
-        <text x="1112" y="184" class="mono b" font-size="14" style="fill:var(--ink, #1C1C1A)">not revoked</text>
+        <text x="1012" y="184" class="mono" font-size="14" style="fill:var(--muted, #5D5E58)">contents</text>
+        <text x="1112" y="184" class="mono b" font-size="14" style="fill:var(--ink, #1C1C1A)">sha256 1dd855a1</text>
         <rect x="986" y="192" width="262" height="1" style="fill:#C8C9C2"/>
       </g>
   </g>
