@@ -118,7 +118,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 
 | Site (from the sponsor's list) | What it does today | What Tempel adds |
 |---|---|---|
-| **NandaSeal** | signs and verifies agent manifests and networks in the browser (ECDSA P-256), detects 1-byte tampering | the signature is on a *printed card*, bound to a seller bundle, with issuer revocation and a photocopy that still verifies |
+| **NandaSeal** | signs and verifies agent manifests and networks in the browser (ECDSA P-256), detects 1-byte tampering | the signature is on a *printed card*, bound to a seller bundle, with issuer revocation, and a simulated photocopy still verifies |
 | **Gatehouse** | nightly crawl of the list, a passport per site (14 checks), fingerprint pinning, re-consent on change | discovery with no crawl and no domain: the entry point is the paper in the buyer's hand |
 | **Agent Atlas** | directory and trust checker: finds agentic websites by what they do, checks spec conformance, origins contacted and callability; also an MCP server | a seller with no URL has nothing to list (we did not verify whether Atlas could list one); the card is the listing |
 | **Pinned** | lock file for published agent networks, change detection | pinning for a network that exists only as signed bytes on paper, plus revocation |
@@ -169,7 +169,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 3. **Firefox and Safari are not verified by hand.** WebKit automation passes 11 of 12 on the sections that ran (offline reload fails; two sections skipped); Firefox was not tested.
 4. **The end-to-end suites use a scripted model.** They prove the wiring, not model behaviour. Real-model evidence is two live default-router runs (Chromium, WebKit), three single-run Otari smoke tests (Gemini 3.7 Flash, Qwen 3.8 Flash, DeepSeek V4.1 Flash) and one live-peer run (`evidence/otari-*`); there is no repeated evaluation yet.
 5. **The default router's cap is best-effort.** A live probe admitted 62 calls against a cap of 60 (`evidence/router-cap-probe.json`); the hard ceiling is the key's own spend limit.
-6. **Both pinned issuers are operated by the builder.** The format supports other issuers (imported key plus list), but there is no independent issuer yet. The pilot issuer's `scope_note` in `site/trust/issuers.json` reads "Consenting real Jakarta sellers recruited by the builder"; that is aspirational. No real seller has been recruited and no pilot card exists.
+6. **Both pinned issuers are operated by the builder.** The format supports other issuers (imported key plus list), but there is no independent issuer yet. The pilot issuer is planned for real sellers who consent; as of 2026-12-27 no real seller has been recruited and no pilot card exists.
 7. **A camera app follows whatever host is printed.** The signature runs only when a card is scanned inside Tempel; the printed host is also shown in words.
 8. **Whether iOS and Android stock cameras offer the all-caps `HTTPS://` link is unmeasured.** Fallback is a mixed-case URL in byte mode (QR v11 / 61 modules, `evidence/payload.json`).
 9. **The sponsor runtime has no network-hash check and reuses stored link bindings.** Tempel works around both with its Service Worker pin and a link-store purge; we have not changed the runtime.
@@ -228,7 +228,7 @@ evidence/              raw outputs behind every number above
 ## 🗺️ Roadmap
 
 - [x] Conforming network and manifest (sponsor `build_network.mjs --check`, `check_partner` exit 0)
-- [x] Sign, verify, revoke; photocopy-safe card; offline verification after one visit (desktop Chromium; WebKit's offline reload fails, limit 3)
+- [x] Sign, verify, revoke; card that verifies after a simulated photocopy; offline verification after one visit (desktop Chromium; WebKit's offline reload fails, limit 3)
 - [x] Capped default router, second-origin consumer, `verify_card` on the action bridge
 - [ ] Real print / copier / stock-camera measurements
 - [ ] Real sellers and an issuer who is not the builder

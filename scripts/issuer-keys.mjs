@@ -14,7 +14,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? Number
 
 const ISSUERS = [
   { file: "demo-issuer.jwk", name: "Tempel Demo Issuer (operated by the builder)", mirrors: ["https://kartu.edycu.dev", "https://kartu-1.edycu.dev", "https://kartu-2.edycu.dev", "https://kartu-3.edycu.dev"], scope_note: "Fictional DEMO sellers", minSeq: arg("--min-seq-demo", 2) },
-  { file: "pilot-issuer.jwk", name: "Tempel Pilot Issuer (operated by the builder)", mirrors: ["https://kartu.edycu.dev"], scope_note: "Consenting real Jakarta sellers recruited by the builder", minSeq: arg("--min-seq-pilot", 1) },
+  { file: "pilot-issuer.jwk", name: "Tempel Pilot Issuer (operated by the builder)", mirrors: ["https://kartu.edycu.dev"], scope_note: "Planned pilot for real sellers who consent; no seller recruited as of 2026-12-27", minSeq: arg("--min-seq-pilot", 1) },
 ];
 
 async function spkiFromJwk(jwk) {

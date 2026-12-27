@@ -11,8 +11,8 @@ network **without a domain, a server or a crawler**. It carries two QR codes:
 | small | **kunci** ("key") | a 120-byte signed pointer (+ optional URL) | who issued the card, which bundle, until when, what it may do |
 | big | **isi** ("contents") | the seller bundle itself, deflated | the menu, hours, number — verifiable offline, with no host |
 
-The pointer signs the SHA-256 of the bundle, so a photocopy of the sheet is as good as the original, and a sticker that
-copies its look is not.
+The pointer signs the SHA-256 of the bundle, so a photocopy whose codes still decode verifies like the original (real copiers
+are not measured yet), and a sticker that only copies its look does not.
 
 ## 1. Pointer (kunci) — byte layout, big-endian
 

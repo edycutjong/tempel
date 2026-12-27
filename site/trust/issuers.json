@@ -24,7 +24,7 @@
       ],
       "revocation_url": "https://tempel.edycu.dev/api/trust/revocations/dd0f7c12",
       "min_seq": 1,
-      "scope_note": "Consenting real Jakarta sellers recruited by the builder"
+      "scope_note": "Planned pilot for real sellers who consent; no seller recruited as of 2026-12-27"
     }
   ]
 }

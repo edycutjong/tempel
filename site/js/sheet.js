@@ -8,6 +8,7 @@ import { hoursInWords, wibDate } from "../vendor/paper-peer/index.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const W = 148, H = 210;
+const MENU_BOTTOM = 102, MIN_ROW = 3.6; // mm: last menu row's baseline limit; smallest readable row
 const el = (tag, attrs = {}, text = null) => {
   const e = document.createElementNS(SVG, tag);
   for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) e.setAttribute(k, String(v));
@@ -52,13 +53,16 @@ export function renderSheet(c) {
   }
 
   // Seller name: the signboard, in the display face (wide: ~0.7 em per character, measured on the
-  // deck renders). The largest size whose wrap fits 3 lines of 82 mm wins; the name is also
+  // deck renders). The largest size whose wrap fits 3 lines of 82 mm AND leaves the menu readable
+  // rows above the isi code wins; the name is also
   // clipped at x = 88 mm so it can never enter the kunci's quiet zone.
   const sizes = [9.2, 8, 7, 6, 5.2];
+  const tagLines = wrap(b.g, 44, 2), locLines = b.l ? wrap(b.l, 50, 2) : [];
+  const menuTop = (size, n) => 14 + size + n * size * 1.02 + 1.5 + tagLines.length * 4.4 + locLines.length * 3.8 + 4.4;
   let fs = sizes[sizes.length - 1], lines = null;
   for (const size of sizes) {
     const cand = wrap(b.n, Math.floor(82 / (0.7 * size)), 3, true);
-    if (!cand.truncated) { fs = size; lines = cand.lines; break; }
+    if (!cand.truncated && (MENU_BOTTOM - menuTop(size, cand.lines.length)) / b.m.length >= MIN_ROW) { fs = size; lines = cand.lines; break; }
   }
   lines ||= wrap(b.n, Math.floor(82 / (0.7 * fs)), 3, true).lines;
   const clipId = `nameclip${++clipSeq}`;
@@ -70,8 +74,8 @@ export function renderSheet(c) {
   let y = 14 + fs;
   for (const ln of lines) { nameGroup.append(el("text", { x: 6, y, class: "s-name", fill: ink, "font-size": fs }, ln)); y += fs * 1.02; }
   y += 1.5;
-  for (const ln of wrap(b.g, 44, 2)) { T(6, y, ln, "s-tag"); y += 4.4; }
-  if (b.l) for (const ln of wrap(b.l, 50, 2)) { T(6, y + 0.4, ln, "s-loc"); y += 3.8; }
+  for (const ln of tagLines) { T(6, y, ln, "s-tag"); y += 4.4; }
+  for (const ln of locLines) { T(6, y + 0.4, ln, "s-loc"); y += 3.8; }
 
   // Menu: a ruled price list headed by the issue date — prices as printed, not live prices.
   y += 3.2;
@@ -79,7 +83,8 @@ export function renderSheet(c) {
   T(6, y, `HARGA PER ${printed} · prices as printed`, "s-head");
   svg.append(el("line", { x1: 6, y1: y + 1.2, x2: 88, y2: y + 1.2, stroke: ink, "stroke-width": 0.45 }));
   y += 1.2;
-  const step = b.m.length > 9 ? 4.2 : 4.8;
+  // Rows tighten when the list is long: a menu row must never reach the isi code at y = 115.
+  const step = Math.min(b.m.length > 9 ? 4.2 : 4.8, (MENU_BOTTOM - y) / b.m.length);
   for (const [, name, price] of b.m) {
     y += step;
     T(6, y, name, "s-item");
