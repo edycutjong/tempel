@@ -67,32 +67,47 @@ number on the signed card, behind the runtime's irreversible-action confirm.
 
 ## 🏗️ Architecture & Tech Stack
 
+<a href="https://tempel.edycu.dev/architecture.html"><img src="docs/assets/architecture.png" alt="Tempel architecture. A paper card at the stall carries two QR codes, kunci and isi. The buyer's browser scans it and runs five checks in code: format, signature, dates, revocation, contents. A card that fails is refused. A card that passes gets the stamp, and its pinned bytes run as the stall's agent in the sponsor's unmodified runtime. The buyer confirms, the checks run again, and the order goes by WhatsApp to the number signed inside the card. The seller runs no server." width="100%"></a>
+
+**[Open the interactive version](https://tempel.edycu.dev/architecture.html)**: run a genuine, forged, expired or withdrawn demo card through the real verifier.
+
+<details>
+<summary>Text version of the diagram (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
-  subgraph Paper
+  subgraph Paper["Paper at the stall"]
     K[kunci QR<br/>120 B signed pointer]
     I[isi QR<br/>seller bundle]
   end
   subgraph Browser["Buyer's browser (tempel.edycu.dev)"]
     S[Scanner<br/>BarcodeDetector + jsQR]
     V[paper-peer verify<br/>format · signature · validity · revocation · digest]
-    SW[Service Worker pin<br/>serves expanded network from verified bytes]
-    RT[Sponsor runtime<br/>pasar + kasir agents · consent · confirm]
+    X[Refused<br/>no agent, no order]
+    RT[Sponsor runtime, unmodified<br/>pasar + kasir + lapak · consent · confirm]
+    SW[Service Worker pin<br/>serves lapak's files, rebuilt from the verified bytes]
+    C[Five checks again<br/>revocation list must be fresh]
   end
-  subgraph Server["Vercel (no seller host)"]
-    M[Issuer mirror<br/>convenience copy of the bundle]
+  subgraph Server["Servers (none is the seller's)"]
+    M[Issuer mirror<br/>copy of the bundle]
     R[Signed revocation list<br/>Edge Config]
-    L[/api/llm capped router<br/>Otari/]
+    L["/api/llm capped router<br/>Otari"]
   end
   K --> S
   I --> S
   S --> V
-  V -->|trust list + revocation| R
-  K -.->|mirror miss → scan isi| M
-  V --> SW --> RT
-  RT --> L
-  RT -->|confirm, then wa.me| WA[Seller's signed WhatsApp number]
+  R -->|fetched list| V
+  M -.->|only if isi was not scanned| V
+  V -->|any check fails| X
+  V -->|all pass| RT
+  RT -->|asks for lapak| SW
+  RT <--> L
+  RT -->|buyer confirms| C
+  C -->|stale list or offline| X
+  C -->|buyer sends the WhatsApp message| WA[Seller's signed WhatsApp number]
 ```
+
+</details>
 
 | Layer | What | Where |
 |---|---|---|
@@ -258,11 +273,11 @@ The end-to-end scripts rewrite their result files in `evidence/`.
 
 ```
 packages/paper-peer/   card format, verify, revocation, CLI (MIT)
-site/                  agentic site: pasar network, runtime wiring, scanner, /judge, /kartu
+site/                  agentic site: pasar network, runtime wiring, scanner, /judge, /kartu, /architecture.html
 api/                   capped default router, revocation list
 consumer/tetangga/     second-origin consumer site (also built by us)
 mirrors/               issuer mirrors for the demo cards
-docs/                  SPEC.md (card spec), COMPARISON.md
+docs/                  SPEC.md (card spec), COMPARISON.md, architecture image
 test/  e2e/  bench/    tests, end-to-end runs, measurements
 evidence/              raw outputs behind the measurements above
 ```

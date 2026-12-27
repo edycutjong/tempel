@@ -13,7 +13,7 @@ const SITE = join(ROOT, "site");
 // Serve site/ with the sponsor's own local server (sends the same CORS headers as hosting).
 const server = spawn(process.execPath, [join(ROOT, "vendor/agentify-website/scripts/serve_site.mjs"), SITE, "--port", "8188"], { stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 1200));
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
 const page = await browser.newPage();
 await page.goto("http://localhost:8188/");
 await page.waitForFunction(() => [...document.querySelectorAll("style")].some((s) => s.textContent.length > 1000), null, { timeout: 30000 });
@@ -21,9 +21,9 @@ const styles = await page.evaluate(() => [...document.querySelectorAll("style")]
 await browser.close();
 server.kill();
 const hashes = styles.map((t) => `'sha256-${createHash("sha256").update(t, "utf8").digest("base64")}'`);
-// The static pages beside the app (/about landing, /pitch deck) carry one inline <style> each; hash it from the file
+// The static pages beside the app (/about landing, /pitch deck, /architecture.html) carry one inline <style> each; hash it from the file
 // (style text is raw, so the file bytes are exactly what the browser hashes). test/pages.test.mjs keeps them in sync.
-for (const p of ["about/index.html", "pitch/index.html"]) {
+for (const p of ["about/index.html", "pitch/index.html", "architecture.html"]) {
   const f = join(SITE, p);
   if (!existsSync(f)) continue;
   for (const m of readFileSync(f, "utf8").matchAll(/<style>([\s\S]*?)<\/style>/g)) hashes.push(`'sha256-${createHash("sha256").update(m[1], "utf8").digest("base64")}'`);

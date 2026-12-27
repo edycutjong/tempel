@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempel architecture: from a paper card to an order, with no seller server</title>
+<meta name="description" content="How a signed paper card becomes a running agent: five checks in the buyer's browser, pinned bytes in Cognizant's agentic-web runtime, and an order to the number on the card.">
+<meta name="author" content="Edy Cu">
+<meta name="theme-color" content="#ECEDE8">
+<link rel="canonical" href="https://tempel.edycu.dev/architecture.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tempel">
+<meta property="og:title" content="Tempel architecture: paper in, order out, no seller server">
+<meta property="og:description" content="Five checks in the buyer's browser, pinned bytes in Cognizant's unmodified agentic-web runtime, and an order to the number on the card.">
+<meta property="og:url" content="https://tempel.edycu.dev/architecture.html">
+<meta property="og:image" content="https://tempel.edycu.dev/og-image.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tempel: an agent you can photocopy. A photocopied A5 seller card with two QR codes, stamped SESUAI ASLINYA.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bowlby One";src:url(/fonts/bowlby-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/fonts/figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/fonts/figtree-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/fonts/figtree-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(/fonts/courier-prime-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(/fonts/courier-prime-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Same tokens as /about. Violet (--after) belongs to the stamp alone. */
+:root{
+  --bg:#ECEDE8; --paper:#FBFBF8; --ink:#1C1C1A; --muted:#5D5E58; --before:#76776F;
+  --after:#5530A6; --revoked:#B3261C; --lokal:var(--ink); --rule:#C8C9C2; --platen:#272825; --metal:#D2D3CB;
+  --font-display:"Bowlby One","Arial Black",sans-serif;
+  --font-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --font-data:"Courier Prime","Courier New",monospace;
+  --pad:clamp(16px,4vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scrollbar-color:var(--before) var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--font-body)}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}
+img,svg{display:block}
+h1,h2{font-family:var(--font-display);font-weight:400;margin:0}
+h2{font-size:clamp(27px,3vw,40px);line-height:1.05}
+h3,p,ol,ul,dl,dd{margin:0}
+ol,ul{padding:0;list-style:none}
+code{font-family:var(--font-data);font-weight:700}
+.wrap{max-width:1216px;margin:0 auto}
+.page{padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:9}
+.skip:focus{left:8px}
+
+/* ---------- header, as on /about */
+.top{background:var(--bg);border-bottom:1px solid var(--rule);padding:0 var(--pad)}
+.top .wrap{display:flex;align-items:center;gap:22px;min-height:60px}
+.wm{font:400 26px/1 var(--font-display);text-decoration:none;display:flex;align-items:center;gap:10px}
+.wm img{width:30px;height:30px}
+.top nav{margin-left:auto;display:flex;gap:22px;align-items:center;font-weight:600;font-size:15px}
+.top nav a:not(.btn){text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:not(.btn):hover{border-bottom-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;font:600 14px/1 var(--font-body);padding:11px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--rule)}
+
+/* ==================================================================== the diagram
+   Phones first: the same blocks, stacked in reading order. From 1264 px they take fixed
+   places in a 1216 x 800 frame, which is what the README image is exported from. */
+#diagram{position:relative;background:var(--bg);max-width:520px;margin:18px auto 0;font-size:16px;line-height:1.22}
+#diagram h1{font-size:clamp(27px,8vw,34px);line-height:1.04;margin-bottom:26px}
+#diagram h2{font-size:24px;line-height:1.05}
+.tag{position:absolute;z-index:3;background:var(--paper);border:1.5px solid var(--ink);font:700 16px/1 var(--font-data);letter-spacing:.05em;text-transform:uppercase;padding:6px 9px 4px;white-space:nowrap}
+.wires{display:none}
+
+/* the stall: paper on a tiled wall */
+.stall{position:relative;border:1.5px solid var(--ink);padding:34px 22px 26px;background:
+  linear-gradient(var(--rule) 1px,transparent 1px) 0 -1px/34px 34px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) -1px 0/34px 34px,#F3F4EF}
+.tag.at{top:-14px;left:14px}
+.stall h2{margin-bottom:12px}
+.card{position:relative;width:min(100%,300px);margin:0 auto;aspect-ratio:1000/1419;background:#fff;transform:rotate(-1.3deg);box-shadow:0 1px 0 var(--rule),0 14px 22px -8px rgba(28,28,26,.42)}
+.card img{width:100%;height:100%}
+.tape{position:absolute;top:-11px;width:66px;height:23px;background:rgba(222,219,196,.82);border-left:2px dotted rgba(28,28,26,.18);border-right:2px dotted rgba(28,28,26,.18);box-shadow:0 1px 2px rgba(28,28,26,.16)}
+.tape.l{left:-26px;transform:rotate(-38deg)} .tape.r{right:-32px;transform:rotate(36deg)}
+.qr{position:absolute;border:3px solid var(--ink)}
+.qr b{position:absolute;background:var(--ink);color:var(--paper);font:800 16px/1 var(--font-body);padding:5px 7px 6px;white-space:nowrap}
+.qr.k{left:61.4%;top:5.4%;width:36.8%;height:26.4%} .qr.k b{right:-3px;bottom:-27px}
+.qr.i{left:2.7%;top:53.7%;width:62.2%;height:44.3%} .qr.i b{right:-104px;bottom:-3px}
+
+/* the browser: the copier's dark glass */
+.browser{position:relative;margin-top:68px;padding:34px 16px 18px;border-radius:12px;background:linear-gradient(160deg,#363732,var(--platen) 42%,#1c1d1a);box-shadow:inset 0 0 0 9px #3b3c37,inset 0 0 0 10px #50514b}
+.browser::before,.band::before{content:"";position:absolute;left:50%;top:-52px;width:20px;height:36px;margin-left:-10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 36'%3E%3Cpath d='M7.5 0h5v20H20L10 35 0 20h7.5z' fill='%231C1C1A'/%3E%3C/svg%3E")}
+.slip{position:relative;background:var(--paper);padding:12px 16px 10px;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.order{display:flex;justify-content:space-between;margin-top:5px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.order span+span{color:var(--revoked);font-weight:600}
+.rows li{display:grid;grid-template-columns:17px minmax(0,1fr) auto;column-gap:9px;align-items:center;min-height:42px;padding:2px 0;border-bottom:1px solid var(--rule)}
+.rows li::before{content:"";height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M2 9.5L6.6 14 15 3' fill='none' stroke='%231C1C1A' stroke-width='3.4'/%3E%3C/svg%3E") center/17px no-repeat}
+.rows li[data-st="fail"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M2.5 2.5L14.5 14.5M14.5 2.5L2.5 14.5' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E")}
+.rows li[data-st="skip"]::before{background:none}
+.rows b{display:block;font-weight:800;line-height:1.12}
+.rows i{font:700 16px/1.05 var(--font-data);color:var(--revoked);text-align:right}
+.ends{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding-top:9px}
+.no{color:var(--revoked);font-weight:600;max-width:150px}
+.no strong{display:inline-block;font:400 24px/1 var(--font-display);border:3px solid var(--revoked);padding:5px 9px 4px;margin:0 0 6px;transform:rotate(-3deg)}
+.yes{position:relative;width:124px;flex:none;display:flex;flex-direction:column;align-items:flex-end;mix-blend-mode:multiply}
+.yes svg{width:100%;height:auto;overflow:visible;flex:none}
+.yes small{margin-top:2px;font-size:16px;line-height:1.2;color:var(--ink);white-space:nowrap}
+.gl{font-size:16px}
+.cap .cap-ink{stroke:currentColor}
+.cap .cap-ring{font:700 8.6px var(--font-data);letter-spacing:.12em;fill:currentColor}
+.cap .cap-word{font-family:var(--font-display);fill:currentColor;letter-spacing:.02em}
+.cap-after{color:var(--after)} .cap-revoked{color:var(--revoked)} .cap-lokal{color:var(--lokal)} .cap-before{color:var(--before)}
+.cap-stale .cap-word{fill:none;stroke:currentColor;stroke-width:.6px}
+
+/* the sponsor's runtime is a machine; everything on white paper is ours */
+.run{position:relative;margin-top:18px}
+.head{background:var(--metal);border:2px solid #0d0d0c;border-radius:9px 9px 0 0;padding:13px 16px 11px;box-shadow:inset 0 2px 0 #eeefe9}
+.head p{font-weight:600;margin-top:4px}
+.agents{background:var(--metal);border:2px solid #0d0d0c;border-top:0;padding:10px 12px 12px}
+.agents li{background:#F1F2EC;border:1.5px solid #8b8c84;padding:9px 7px 8px 8px;white-space:nowrap}
+.agents li+li{margin-top:7px}
+.agents code{font-size:17px;margin-right:4px}
+.drawer{background:#b9bab2;border:2px solid #0d0d0c;border-top:0;border-radius:0 0 7px 7px;padding:9px 10px 11px}
+.pin{background:var(--paper);padding:10px 12px 11px;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.pin b{display:block;font-weight:800}
+.receipt{position:relative;background:var(--paper);margin:14px 10px 0;padding:18px 14px 26px;box-shadow:0 10px 18px rgba(0,0,0,.4);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),93.75% 100%,87.5% calc(100% - 8px),81.25% 100%,75% calc(100% - 8px),68.75% 100%,62.5% calc(100% - 8px),56.25% 100%,50% calc(100% - 8px),43.75% 100%,37.5% calc(100% - 8px),31.25% 100%,25% calc(100% - 8px),18.75% 100%,12.5% calc(100% - 8px),6.25% 100%,0 calc(100% - 8px))}
+.receipt .to{margin-top:9px;padding:7px 0;border-top:1.5px dashed var(--ink);border-bottom:1.5px dashed var(--ink)}
+.num{font:700 16.5px/1.25 var(--font-data);display:block}
+.receipt ol{padding:8px 0}
+.receipt ol li+li{margin-top:5px}
+.receipt .stop{color:var(--revoked);font-weight:600;border-top:1px solid var(--rule);padding-top:7px}
+
+/* the order goes back to the stall */
+.band{position:relative;margin-top:62px;background:var(--ink);color:var(--paper);padding:14px 18px 16px}
+.band strong{display:block;font:400 22px/1.12 var(--font-display)}
+.band span{display:block;margin-top:4px;font-size:17px}
+.phone{position:relative;display:flex;align-items:center;margin:22px 0 0}
+.phone svg{width:74px;height:118px;flex:none}
+.bubble{position:relative;background:var(--paper);border:2px solid var(--ink);padding:9px 11px;margin-left:-22px}
+
+/* the rack: four bays, the seller's is empty */
+.rack{position:relative;margin-top:56px;border:2px solid var(--ink);background:var(--paper)}
+.rack li{padding:20px 14px 12px}
+.rack li+li{border-top:2px solid var(--ink);padding-top:12px}
+.rack b{display:block;font-weight:800}
+.bay0{background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(28,28,26,.07) 9px 10.5px),var(--bg)}
+.bay0 em{display:block;font:400 24px/1.1 var(--font-display)}
+
+/* states, set by /architecture/architecture.js after a real check of the chosen card */
+#diagram [data-dim]{opacity:.2}
+.rows li[data-st="fail"]{background:var(--revoked);color:#fff;margin:0 -16px;padding-left:16px;padding-right:16px}
+.rows li[data-st="fail"] i{color:#fff}
+.rows li[data-st="skip"]{opacity:.35}
+.rows li[data-st="stale"]{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(179,38,28,.13) 7px 9px);margin:0 -16px;padding-left:16px;padding-right:16px}
+.rows li[data-st="stale"]::before{background:none}
+.receipt[data-stop] .to,.receipt[data-stop] ol{opacity:.3}
+.receipt[data-stop] .stop{background:var(--revoked);color:#fff;margin:0 -12px;padding:8px 12px 9px}
+.rows li.tick{animation:tick .3s ease-out both}
+@keyframes tick{from{background:var(--ink);color:var(--paper)}}
+
+@media (min-width:700px) and (max-width:1263.98px){
+  #diagram{max-width:880px;margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);column-gap:46px;grid-template-rows:auto auto auto auto 1fr;align-items:start}
+  #diagram h1{grid-column:1/-1;font-size:clamp(33px,4.7vw,41px);margin-bottom:34px}
+  .browser{grid-column:2;grid-row:2/6;margin-top:0;padding:38px 24px 26px}
+  .rack{grid-column:1;grid-row:3;margin-top:42px}
+  .band{grid-column:1;grid-row:4;margin-top:36px}
+  .phone{grid-column:1;grid-row:5}
+  .browser::before{left:-41px;top:150px;margin:0;transform:rotate(-90deg)}
+  .band::before{left:auto;right:-41px;top:30px;margin:0;transform:rotate(90deg)}
+}
+@media (max-width:1263.98px){.qr.k b{bottom:-32px;padding:8px 8px 9px}}
+@media (min-width:1264px){
+  .frame{padding:0}
+  .top .wrap,.sec .wrap,.try .wrap,footer .wrap{padding-left:26px;padding-right:26px}
+  #diagram{width:1216px;max-width:none;height:800px;margin:10px auto 0;overflow:hidden}
+  #diagram h1{position:absolute;left:26px;top:20px;font-size:40px;line-height:1.1;white-space:nowrap}
+  .wires{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
+  .browser::before,.band::before{display:none}
+  .rack{position:absolute;left:26px;top:94px;width:1164px;height:86px;margin:0}
+  .rack ol{display:grid;grid-template-columns:278px 400px 250px 232px;height:100%}
+  .rack li,.rack li+li{border-top:0;padding:16px 14px 0}
+  .rack li+li{border-left:2px solid var(--ink);padding-top:12px}
+  .rack .bay0{padding-top:22px}
+  .stall{position:absolute;left:26px;top:212px;width:280px;height:562px;padding:0}
+  .card{position:absolute;left:9px;top:28px;width:262px;margin:0}
+  .browser{position:absolute;left:336px;top:212px;width:854px;height:434px;margin:0;padding:0}
+  .slip{position:absolute;left:32px;top:20px;width:316px;height:400px}
+  .rows li{height:40px;min-height:0;padding:1px 0}
+  .yes{width:110px;margin:-18px 0 0}
+  .run{position:absolute;left:408px;top:20px;width:428px;height:400px;margin:0;display:flex;flex-direction:column}
+  .head{height:88px}
+  .agents{width:252px}
+  .drawer{width:252px;flex:1}
+  .receipt{position:absolute;left:265px;top:84px;width:154px;height:308px;margin:0;padding:20px 12px 24px}
+  .slot{position:absolute;left:259px;top:78px;width:166px;height:11px;background:#0d0d0c;border-radius:3px;z-index:2}
+  .band{position:absolute;left:352px;top:690px;width:700px;height:76px;margin:0;padding:10px 0 0;background:none;z-index:3}
+  .band strong{font-size:26px}
+  .phone{position:absolute;left:38px;top:641px;margin:0;z-index:3}
+}
+@media (max-width:1263.98px){.slot{display:none}}
+
+/* ==================================================================== below the diagram */
+.sec{padding-top:76px}
+.sec .lede{max-width:44em;margin-top:12px;color:#2c2d2a}
+.try{padding-top:30px}
+.try[hidden]{display:none}
+.try h2{font-size:clamp(24px,2.4vw,30px)}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.tabs button{font:inherit;color:inherit;cursor:pointer;display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;background:var(--paper);border:2px solid var(--rule);transition:border-color .15s ease,transform .15s ease}
+.tabs button:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tabs button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -5px 0 var(--ink)}
+.tabs img{width:40px;height:auto;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tabs b{display:block;font:800 16px/1.2 var(--font-body)}
+.tabs span span{display:block;font-size:15px;line-height:1.25;color:var(--muted)}
+.said{margin-top:14px;font:400 16px/1.45 var(--font-data);border-left:4px solid var(--ink);padding:4px 0 4px 14px;min-height:3.1em}
+.said[data-tone="bad"]{border-color:var(--revoked)}
+.said b{font-weight:700}
+.steps{margin-top:26px;border-top:2.5px solid var(--ink);counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 13.5em minmax(0,1fr) 15em;gap:4px 24px;padding:17px 0 18px;border-bottom:1px solid var(--rule);align-items:baseline}
+.steps li::before{content:counter(s);font:400 26px/1 var(--font-display)}
+.steps h3{font:800 19px/1.25 var(--font-body)}
+.src{font:400 14.5px/1.4 var(--font-data);overflow-wrap:anywhere}
+.src a{text-decoration-thickness:1px}
+.src a:hover,.tbl a:hover,.end a:hover{text-decoration-thickness:3px}
+table{border-collapse:collapse;width:100%}
+.scale{margin-top:26px;border-top:2.5px solid var(--ink)}
+.scale th,.scale td,.tbl th,.tbl td{text-align:left;vertical-align:middle;border-bottom:1px solid var(--rule);padding:9px 16px 9px 0;font-weight:400}
+.scale th[scope=row]{font-weight:800;white-space:nowrap;width:1%}
+.scale .n{font:700 16px/1 var(--font-data);white-space:nowrap;width:1%;text-align:right}
+.scale .bar{width:46%;padding-right:20px}
+.scale .bar div{height:22px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(100%/12));border-right:1px solid var(--rule)}
+.scale .bar svg{width:100%;height:22px}
+.scale thead th,.tbl thead th{font:700 14.5px/1.2 var(--font-data);color:var(--muted);padding:10px 16px 10px 0}
+.tbl{margin-top:26px;border-top:2.5px solid var(--ink)}
+.tbl th[scope=row]{font-weight:800;width:31%}
+.tbl td:nth-child(2){font:400 21px/1.1 var(--font-display);white-space:nowrap;width:13em}
+.tbl td:nth-child(2) small{font:600 15px/1.2 var(--font-body)}
+.tbl .src{width:15em}
+.sec .end{padding-bottom:84px}
+.end{display:grid;grid-template-columns:1.25fr 1fr;gap:28px clamp(28px,5vw,72px)}
+#all{margin-top:14px}
+.end li{padding:12px 0 12px;border-bottom:1px solid var(--rule)}
+.end ul{margin-top:16px;border-top:2.5px solid var(--ink)}
+footer{background:var(--platen);color:#C3C4BC;padding:34px var(--pad) 36px;font:400 14.5px/1.6 var(--font-data)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{color:#F1F2EC}
+footer :focus-visible,.browser :focus-visible{outline-color:#fff}
+@media (max-width:1100px){
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps li{grid-template-columns:44px minmax(0,1fr)}
+  .steps li>*{grid-column:2}
+  .end{grid-template-columns:1fr}
+  .scale .bar{width:34%} .tbl td:nth-child(2){white-space:normal;width:32%} .tbl .src{width:auto}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .top .wrap{gap:12px} .wm{font-size:23px;gap:8px} .top nav{gap:14px;font-size:14.5px;white-space:nowrap} .top nav a.btn{display:none}
+  .sec{padding-top:60px} .try{padding-top:26px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))} .tabs button{padding:9px;gap:9px} .tabs img{width:32px}
+  .scale thead,.tbl thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .scale tr{display:grid;grid-template-columns:1fr auto;padding:11px 0;border-bottom:1px solid var(--rule);gap:5px 12px}
+  .scale th,.scale td{border:0;padding:0!important;width:auto!important}
+  .scale .bar{grid-column:1/-1;order:3} .scale .d{grid-column:1/-1;order:4}
+  .tbl tr{display:block;padding:13px 0;border-bottom:1px solid var(--rule)}
+  .tbl th,.tbl td{display:block;border:0;padding:2px 0!important;width:auto!important;white-space:normal!important}
+  .tbl td:nth-child(2){font-size:19px}
+}
+@media (min-width:700px) and (max-width:767.98px){#diagram{column-gap:42px} .browser{padding-left:16px;padding-right:16px}}
+@media (max-width:359.98px){
+  .top .wrap{gap:8px} .wm{font-size:20px;gap:6px} .wm img{width:24px;height:24px} .top nav{gap:10px;font-size:13px}
+  .browser{padding-left:11px;padding-right:11px} .slip{padding-left:8px;padding-right:8px} .rows li{column-gap:5px}
+  .rows li[data-st="fail"],.rows li[data-st="stale"]{margin:0 -8px;padding-left:8px;padding-right:8px}
+  .no strong{font-size:20px} .yes{width:112px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.top,.try{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#diagram">Skip to the diagram</a>
+<header class="top">
+  <div class="wrap">
+    <a class="wm" href="/about" aria-label="Tempel, about"><img src="/icon.svg" alt="" width="30" height="30">Tempel</a>
+    <nav aria-label="Site">
+      <a href="/judge">Stamp tour</a>
+      <a href="/about">About</a>
+      <a href="https://github.com/edycutjong/tempel">GitHub</a>
+      <a class="btn" href="/">Open Tempel</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="page frame">
+<section id="diagram" aria-labelledby="title" aria-describedby="alt" tabindex="-1">
+  <h1 id="title">Paper in. Order out. The seller runs no server.</h1>
+  <p class="sr" id="alt">Diagram. A paper card taped up at a stall carries two QR codes. The buyer's browser scans them and runs five checks in code. The small code, kunci, feeds checks one to three; the issuer's signed revocation list feeds check four; the big code, isi, feeds check five. Any failure means refused: no agent and no order. If all five pass, the card is stamped SESUAI ASLINYA, matches the original; its agent files are rebuilt from isi, pinned, and run in Cognizant's unmodified agentic-web runtime. The order goes by WhatsApp to the number signed inside the card. Of the four server bays, the seller's is empty.</p>
+
+  <section class="stall" aria-label="The stall">
+    <span class="tag at">The stall</span>
+    <div class="card" id="card">
+      <img id="card-img" src="/judge/cards/C1.png" width="1000" height="1419" alt="The demo card Nasi Uduk Bu Sari (DEMO), a fictional seller: menu, printed prices, a small QR code at the top right and a big one at the bottom left.">
+      <span class="tape l"></span><span class="tape r"></span>
+      <span class="qr k"><b>kunci (key)</b></span>
+      <span class="qr i"><b>isi (contents)</b></span>
+    </div>
+  </section>
+
+  <section class="browser" aria-label="The buyer's browser">
+    <span class="tag at">The buyer's browser</span>
+    <div class="slip" id="slip">
+      <h2>1 Scan and check</h2>
+      <p class="order"><span>five checks, in this order</span><span>if it fails</span></p>
+      <ol class="rows" id="rows">
+        <li data-id="format"><span><b>Format</b>the exact byte layout</span><i>tampered</i></li>
+        <li data-id="signature"><span><b>Signature</b>by a pinned issuer</span><i>unknown<br>or tampered</i></li>
+        <li data-id="validity"><span><b>Dates</b>not expired</span><i>expired</i></li>
+        <li data-id="revocation"><span><b>Revocation</b>not on the issuer's list</span><i>revoked</i></li>
+        <li data-id="digest"><span><b>Contents</b>isi fits the signed hash</span><i>tampered</i></li>
+      </ol>
+      <div class="ends">
+        <p class="no" id="no"><strong>DITOLAK</strong><br>refused: no agent, no order</p>
+        <div class="yes" id="stamp"><svg viewBox="0 0 120 120" class="cap cap-after" role="img" aria-label="Stamp: SESUAI ASLINYA, matches the original"><defs><filter id="hsf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="49" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter><path id="hsr" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><g filter="url(#hsf)" transform="rotate(-9 60 60)"><circle cx="60" cy="60" r="56" fill="none" stroke-width="3.2" class="cap-ink"/><circle cx="60" cy="60" r="40" fill="none" stroke-width="1.4" class="cap-ink"/><text class="cap-ring"><textPath href="#hsr" startOffset="0">SESUAI DENGAN ASLINYA · KID 5a42fa3a · SHA 1dd855a1 · LIST #14 · </textPath></text><text x="60" y="57.4" text-anchor="middle" class="cap-word" font-size="15">SESUAI</text><text x="60" y="73.4" text-anchor="middle" class="cap-word" font-size="15">ASLINYA</text></g></svg><small>matches the original</small></div>
+      </div>
+    </div>
+
+    <div class="run" id="run">
+      <div class="head"><h2>2 Run its agent</h2><p>in Cognizant's agentic-web runtime, unmodified</p></div>
+      <ul class="agents">
+        <li><code>pasar</code> market, picks items</li>
+        <li><code>kasir</code> cashier, adds in code</li>
+        <li><code>lapak</code> the stall's own agent</li>
+      </ul>
+      <div class="drawer"><p class="pin"><b>Pinned bytes</b>lapak's files, rebuilt from isi. Our Service Worker serves them; the mirror cannot swap them.</p></div>
+      <span class="slot"></span>
+      <div class="receipt" id="receipt">
+        <h2>3 Order</h2>
+        <p class="to">To <span class="num">+628000000001</span>the number in isi</p>
+        <ol>
+          <li>Buyer confirms</li>
+          <li>All five checks run again</li>
+          <li>WhatsApp opens</li>
+        </ol>
+        <p class="stop">List stale or offline: refused</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" id="band"><strong>Back to the number signed inside the card</strong><span>as a WhatsApp message that the buyer sends</span></div>
+  <div class="phone" id="phone">
+    <svg viewBox="0 0 74 118" aria-hidden="true"><rect x="2" y="2" width="70" height="114" rx="11" fill="#1C1C1A"/><rect x="7" y="13" width="60" height="88" fill="#ECEDE8"/><rect x="28" y="106" width="18" height="4" rx="2" fill="#76776F"/></svg>
+    <p class="bubble"><span lang="id">“Halo… saya mau pesan”</span><br>I'd like to order<span class="num">+628000000001</span></p>
+  </div>
+
+  <section class="rack" aria-label="Servers">
+    <span class="tag at">Servers</span>
+    <ol>
+      <li class="bay0"><em lang="id">kosong</em>empty: the seller has no server</li>
+      <li id="bay-list"><b>Revocation list</b>signed by the issuer; a bad signature or an older list is rejected</li>
+      <li id="bay-mirror"><b>Mirror of isi</b>asked only when isi was not scanned</li>
+      <li id="bay-llm"><b>Model router</b>capped, or bring your own key</li>
+    </ol>
+  </section>
+
+  <svg class="wires" viewBox="0 0 1216 800" width="1216" height="800" fill="none" stroke-width="3.5" aria-hidden="true">
+    <defs>
+      <marker id="aw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FBFBF8"/></marker>
+      <marker id="ak" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1C1C1A"/></marker>
+      <marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FBFBF8"/></marker>
+    </defs>
+    <path id="w-band" d="M1056 646H1112V766H346V784L296 728L346 672V690H1056Z" fill="#1C1C1A"/>
+    <g id="w-kunci"><path d="M288 300H336" stroke="#1C1C1A"/><path d="M336 300H350V400H365" stroke="#FBFBF8" marker-end="url(#aw)"/><path d="M350 320H365" stroke="#FBFBF8" marker-end="url(#aw)"/><path d="M350 360H365" stroke="#FBFBF8" marker-end="url(#aw)"/></g>
+    <g id="w-isi"><path d="M306 596H321V480H336" stroke="#1C1C1A"/><path d="M336 480H365" stroke="#FBFBF8" marker-end="url(#aw)"/></g>
+    <g id="w-list"><path d="M640 181V196H700V212" stroke="#1C1C1A"/><path d="M700 212V440H687" stroke="#FBFBF8" marker-end="url(#aw)"/></g>
+    <g id="w-mirror" stroke-dasharray="7 6"><path d="M780 181V196H720V212" stroke="#1C1C1A"/><path d="M720 212V480H687" stroke="#FBFBF8" marker-end="url(#aw)"/></g>
+    <g id="w-llm"><path d="M1080 183V212" stroke="#1C1C1A" marker-start="url(#ak)"/><path d="M1080 212V231" stroke="#FBFBF8" marker-end="url(#aw)"/></g>
+    <path id="w-pass" d="M686 556H741" stroke="#FBFBF8" stroke-width="6" marker-end="url(#ab)"/>
+    <path id="w-out" d="M1084 640V672" stroke="#FBFBF8" stroke-width="6" marker-end="url(#ab)"/>
+  </svg>
+</section>
+</div>
+<section class="page try" id="try" aria-labelledby="try-h" hidden>
+  <div class="wrap">
+  <h2 id="try-h">Put another card in the diagram</h2>
+  <div class="tabs" id="tabs">
+    <button type="button" data-card="C1" aria-pressed="true"><img src="/about/media/t-C1.webp" alt="" width="40" height="57"><span><b>Genuine</b><span>the demo card</span></span></button>
+    <button type="button" data-card="F1" aria-pressed="false"><img src="/about/media/t-F1.webp" alt="" width="40" height="57"><span><b>Sticker swap</b><span>another key</span></span></button>
+    <button type="button" data-card="F2" aria-pressed="false"><img src="/about/media/t-F2.webp" alt="" width="40" height="57"><span><b>Price edited</b><span>isi changed</span></span></button>
+    <button type="button" data-card="F3" aria-pressed="false"><img src="/about/media/t-F3.webp" alt="" width="40" height="57"><span><b>Expired</b><span>30 Nov 2026</span></span></button>
+    <button type="button" data-card="C4" aria-pressed="false"><img src="/about/media/t-C4.webp" alt="" width="40" height="57"><span><b>Withdrawn</b><span>by its issuer</span></span></button>
+    <button type="button" data-card="STALE" aria-pressed="false"><img src="/about/media/t-C1.webp" alt="" width="40" height="57"><span><b>Stale list</b><span>clock set ahead</span></span></button>
+  </div>
+  <p class="said" id="said" role="status">The diagram shows the genuine card. Press a card: this page reads its QR codes and runs Tempel's own five checks on them.</p>
+  </div>
+</section>
+
+<section class="page sec" aria-labelledby="steps-h">
+  <div class="wrap">
+  <h2 id="steps-h">One scan, step by step</h2>
+  <ol class="steps">
+    <li><h3>Read the pixels</h3><p>A camera frame, a photo or a sample card goes through the browser's barcode reader, with jsQR as the fallback. Out come two texts: kunci (key) and isi (contents).</p><p class="src">decodeCodes() in <a href="https://github.com/edycutjong/tempel/blob/main/site/js/qr.js">qr.js</a></p></li>
+    <li><h3>Run the five checks</h3><p>In order, stopping at the first failure. Only the issuer's full public key decides who signed. The 4-byte key id just narrows the search.</p><p class="src">verifyCard() in <a href="https://github.com/edycutjong/tempel/blob/main/packages/paper-peer/src/verify.js">verify.js</a></p></li>
+    <li><h3>No isi? Ask the mirror</h3><p>Only after format, signature and dates hold. The copy counts only if it hashes to the signed digest. With no copy to be had, the page asks for the big code.</p><p class="src">Market.verify() in <a href="https://github.com/edycutjong/tempel/blob/main/site/js/market.js">market.js</a></p></li>
+    <li><h3>Pin the stall's agent</h3><p>When pasar (the market agent) first needs the stall, the runtime asks Tempel for its address. Tempel runs the five checks again, builds three agent files from isi and pins them. Then the buyer is asked to allow the stall. The runtime is Cognizant's own, vendored at commit ffae6f2 and unchanged.</p><p class="src">wireEngine() in <a href="https://github.com/edycutjong/tempel/blob/main/site/js/runtime-wiring.js">runtime-wiring.js</a>, expandBundle() in <a href="https://github.com/edycutjong/tempel/blob/main/packages/paper-peer/src/expand.js">expand.js</a>, <a href="https://github.com/edycutjong/tempel/blob/main/site/runtime.lock">runtime.lock</a></p></li>
+    <li><h3>Answer from the pin</h3><p>The runtime fetches the stall's address as usual, and the Service Worker answers. Any other path on that host gets 403, except the raw copy of isi. A revoked card gets 410.</p><p class="src">the fetch handler in <a href="https://github.com/edycutjong/tempel/blob/main/site/sw.js">sw.js</a></p></li>
+    <li><h3>Total in code</h3><p>The model picks items and quantities. The prices come from the card, and a function that kasir (the cashier) calls adds them up.</p><p class="src">planBasket() in <a href="https://github.com/edycutjong/tempel/blob/main/site/js/market.js">market.js</a></p></li>
+    <li><h3>Confirm, re-check, hand over</h3><p>The dialog shows the number, the message and the pickup time. After the buyer agrees, the five checks run again and the revocation list must be fresh. WhatsApp opens, and the buyer presses send.</p><p class="src">sendOrder() in <a href="https://github.com/edycutjong/tempel/blob/main/site/js/market.js">market.js</a></p></li>
+  </ol>
+  </div>
+</section>
+
+<section class="page sec" aria-labelledby="bytes-h">
+  <div class="wrap">
+  <h2 id="bytes-h">kunci: 120 bytes, to scale</h2>
+  <p class="lede">The small QR code on the demo card above. The issuer signs the first 56 bytes; the signature is the other 64. A card that carries a URL is longer. The full layout is in the <a href="https://github.com/edycutjong/tempel/blob/main/docs/SPEC.md">card spec</a>.</p>
+  <table class="scale">
+    <thead><tr><th scope="col">Field</th><th scope="col">Bytes</th><th scope="col">Position in the code</th><th scope="col">On this card</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Version</th><td class="n">1</td><td class="bar"><div><svg viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="1" height="22" fill="#1C1C1A"/></svg></div></td><td class="d">0x01</td></tr>
+      <tr><th scope="row">Flags</th><td class="n">1</td><td class="bar"><div><svg viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><rect x="1" width="1" height="22" fill="#1C1C1A"/></svg></div></td><td class="d">is isi on the paper, which mirror, is there a URL</td></tr>
+      <tr><th scope="row">Key id</th><td class="n">4</td><td class="bar"><div><svg viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><rect x="2" width="4" height="22" fill="#1C1C1A"/></svg></div></td><td class="d">5a42fa3a: which issuer key to try. A hint, never proof</td></tr>
+      <tr><th scope="row">Card id</th><td class="n">8</td><td class="bar"><div><svg viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><rect x="6" width="8" height="22" fill="#1C1C1A"/></svg></div></td><td class="d">c1a0000000000001: what a revocation list names</td></tr>
+      <tr><th scope="row">Issued</th><td class="n">4</td><td class="bar"><div><svg viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><rect x="14" width="4" height="22" fill="#1C1C1A"/></svg></div></td><td class="d">2026-12-05, the date of the printed prices</td></tr>
+      <tr><th scope="row">Expires</th><td class="n">4</td><td class="bar"><div><svg viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><rect x="18" width="4" height="22" fill="#1C1C1A"/></svg></div></td><td class="d">2027-06-03; at most 400 days after issue</td></tr>
+      <tr><th scope="row">Permissions</th><td class="n">2</td><td class="bar"><div><svg viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><rect x="22" width="2" height="22" fill="#1C1C1A"/></svg></div></td><td class="d">menu, hours, WhatsApp orders, location, pre-order</td></tr>
+      <tr><th scope="row">Digest</th><td class="n">32</td><td class="bar"><div><svg viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><rect x="24" width="32" height="22" fill="#1C1C1A"/></svg></div></td><td class="d">SHA-256 of isi: ties the small code to the big one</td></tr>
+      <tr><th scope="row">Signature</th><td class="n">64</td><td class="bar"><div><svg viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><rect x="56" width="64" height="22" fill="#1C1C1A"/></svg></div></td><td class="d">ECDSA P-256, over every byte before it</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="page sec" aria-labelledby="att-h">
+  <div class="wrap">
+  <h2 id="att-h">Where each attack stops</h2>
+  <table class="tbl">
+    <thead><tr><th scope="col">Attack</th><th scope="col">Result</th><th scope="col">Stopped by</th><th scope="col">Test</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">One flipped bit in kunci, all 960 tried</th><td>PALSU or TIDAK DIKENAL<br><small>tampered, or unknown issuer</small></td><td>Check 1 or 2</td><td class="src"><a href="https://github.com/edycutjong/tempel/blob/main/test/fuzz.test.mjs">fuzz.test.mjs</a></td></tr>
+      <tr><th scope="row">Sticker swap: same look, another number, another key</th><td>TIDAK DIKENAL<br><small>unknown issuer</small></td><td>Check 2</td><td class="src"><a href="https://github.com/edycutjong/tempel/blob/main/packages/paper-peer/test/core.test.mjs">core.test.mjs</a></td></tr>
+      <tr><th scope="row">An old card</th><td>KEDALUWARSA<br><small>expired</small></td><td>Check 3</td><td class="src"><a href="https://github.com/edycutjong/tempel/blob/main/packages/paper-peer/test/core.test.mjs">core.test.mjs</a></td></tr>
+      <tr><th scope="row">A withdrawn card, or any copy of it</th><td>DICABUT<br><small>revoked, at the next online check</small></td><td>Check 4</td><td class="src"><a href="https://github.com/edycutjong/tempel/blob/main/packages/paper-peer/test/core.test.mjs">core.test.mjs</a></td></tr>
+      <tr><th scope="row">A price edited in isi</th><td>PALSU<br><small>tampered</small></td><td>Check 5</td><td class="src"><a href="https://github.com/edycutjong/tempel/blob/main/packages/paper-peer/test/core.test.mjs">core.test.mjs</a></td></tr>
+      <tr><th scope="row">The mirror serves another agent</th><td>No effect<br><small>the mirror is not asked for agent files</small></td><td>The pin</td><td class="src"><a href="https://github.com/edycutjong/tempel/blob/main/e2e/pin.e2e.mjs">pin.e2e.mjs</a></td></tr>
+      <tr><th scope="row">Seller text tells the model to order elsewhere</th><td>No effect<br><small>the number is read from isi, never from a reply</small></td><td>The order code</td><td class="src"><a href="https://github.com/edycutjong/tempel/blob/main/test/deck.test.mjs">deck.test.mjs</a></td></tr>
+      <tr><th scope="row">An older or badly signed revocation list</th><td>Rejected<br><small>the last accepted list still applies; ordering stops</small></td><td>The list check</td><td class="src"><a href="https://github.com/edycutjong/tempel/blob/main/test/market.test.mjs">market.test.mjs</a></td></tr>
+      <tr><th scope="row">The list is stale, or the phone is offline</th><td>Read only<br><small>the card can be read, the order is refused</small></td><td>The order code</td><td class="src"><a href="https://github.com/edycutjong/tempel/blob/main/test/trust-paths.test.mjs">trust-paths.test.mjs</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="page sec">
+  <div class="wrap end">
+  <div>
+    <h2>What the diagram does not prove</h2>
+    <ul>
+      <li>No real seller has used Tempel. The card is a demo card, and both pinned issuers are run by the builder.</li>
+      <li>No printer, copier or phone has been measured. Print and copy results come from a simulation.</li>
+      <li>The stamp proves who signed the card, not who the stall is. Vetting sellers is the issuer's job.</li>
+      <li>The router's cap is best effort: a live probe got 62 calls through a cap of 60.</li>
+      <li>The runtime has no hash check for networks. The pin works around that; the runtime itself is not changed.</li>
+    </ul>
+    <p class="src" id="all"><a href="https://github.com/edycutjong/tempel#honest-limits-10">All ten limits, in the README</a></p>
+  </div>
+  <div>
+    <h2>The same check, on other sites</h2>
+    <ul>
+      <li><b>verify_card</b> is shared over the runtime's action bridge, so any agentic site can check a card. It only reads. <span class="src"><a href="https://github.com/edycutjong/tempel/blob/main/site/bridge/bridge-actions.js">bridge-actions.js</a></span></li>
+      <li><b>tetangga.edycu.dev</b> is a second site, also built by us. It checks cards with its own copy of the library. <span class="src"><a href="https://github.com/edycutjong/tempel/tree/main/consumer/tetangga">consumer/tetangga</a></span></li>
+      <li><b>paper-peer</b> is the library and command line behind both, under MIT. <span class="src"><a href="https://github.com/edycutjong/tempel/tree/main/packages/paper-peer">packages/paper-peer</a></span></li>
+    </ul>
+  </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Tempel · MIT · demo sellers are fictional</span>
+    <span><a href="/judge">Stamp tour</a> · <a href="/about">About</a> · <a href="/pitch">Pitch deck</a> · <a href="https://github.com/edycutjong/tempel">GitHub</a></span>
+  </div>
+</footer>
+<script type="module" src="/architecture/architecture.js"></script>
+</body>
+</html>
