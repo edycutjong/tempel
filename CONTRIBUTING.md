@@ -2,7 +2,7 @@
 
 ```bash
 npm ci
-npm test               # 154 tests, no network, no keys
+npm test               # 155 tests, no network, no keys
 npm run check:network  # sponsor conformance of the published network
 npm run lint           # syntax + hygiene checks (no dependencies)
 ```
