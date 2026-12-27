@@ -16,3 +16,5 @@ if (document.readyState !== "loading") fitStage();
 else document.addEventListener("readystatechange", () => { if (document.readyState === "interactive") fitStage(); });
 document.addEventListener("DOMContentLoaded", fitStage);
 addEventListener("resize", fitStage);
+// Later slides wait until the cover has loaded, then load at once so no slide opens with an empty picture.
+addEventListener("load", () => document.querySelectorAll("img[loading=lazy]").forEach((i) => { i.loading = "eager"; }));

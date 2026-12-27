@@ -1,11 +1,12 @@
 {
- "version": "31b90e70ac92",
+ "version": "18a52cb94db4",
  "files": [
   "/",
   "/kartu",
   "/judge",
   "/.well-known/nsdeploy-agent.json",
   "/.well-known/nsdeploy.json",
+  "/404.html",
   "/agent-manifest.json",
   "/agent-mcp.json",
   "/assistant.css",
@@ -20,6 +21,7 @@
   "/js/app.js",
   "/js/kartu.js",
   "/js/market.js",
+  "/js/mode.js",
   "/js/page.js",
   "/js/qr.js",
   "/js/runtime-wiring.js",

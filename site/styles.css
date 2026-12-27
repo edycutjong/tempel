@@ -83,7 +83,7 @@ body { margin: 0; font: 18px/1.5 var(--font-body); color: var(--ink); background
 .slots { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 0; }
 .sheet { min-height: 250px; background: var(--paper); border: 1px solid var(--rule); box-shadow: 2px 3px 0 rgba(0,0,0,.06); transform: rotate(-.8deg); }
 .sheet:nth-child(2) { transform: rotate(.7deg); } .sheet:nth-child(3) { transform: rotate(-.3deg); }
-.sheet-empty { display: block; padding: 0 14px; color: var(--before); font-family: var(--font-data); }
+.sheet-empty { display: block; padding: 0 14px; color: var(--muted); font-family: var(--font-data); }
 .sheet.sheet-empty, li.sheet-empty { border: 2px dashed var(--before); background: transparent; box-shadow: none; }
 .sheet-open { position: relative; display: block; width: 100%; height: 100%; min-height: 250px; padding: 12px 14px 14px; text-align: left; background: none; border: 0; cursor: pointer; color: var(--ink); font: inherit; }
 .sheet-n { display: block; font: 700 13px var(--font-data); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; padding: 12px 14px 0; }
@@ -210,19 +210,22 @@ textarea, input[type="text"] { width: 100%; font: 400 15px var(--font-data); pad
 
 /* Judge mode: the steps on the left, the desk (slots + stamps) and the assistant always in view. */
 [hidden] { display: none !important; }
+/* mode.js sets judge-mode before first paint; page.js fills the steps a moment later. */
+html.judge-mode #judge[hidden] { display: block !important; }
+html.judge-mode #tour-cards { min-height: 164px; }
 @media (min-width: 1024px) {
-  body.judge-mode { display: grid; grid-template-columns: minmax(340px, 410px) minmax(0, 1fr); align-items: start; }
-  body.judge-mode > .bar, body.judge-mode > .offline { grid-column: 1 / -1; }
-  body.judge-mode .judge { grid-column: 1; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 18px 16px 24px 24px; }
-  body.judge-mode .judge-title { font-size: 36px; }
-  body.judge-mode .steps { grid-template-columns: 1fr; }
-  body.judge-mode .meja { grid-column: 2; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); padding-left: 12px; }
-  body.judge-mode .vf, body.judge-mode .vf-controls, body.judge-mode .deck-wrap { display: none; }
-  body.judge-mode .slots { grid-template-columns: 1fr; }
-  body.judge-mode .sheet { min-height: 0; }
-  body.judge-mode .sheet-open { min-height: 150px; padding-right: 120px; }
-  body.judge-mode .sheet-stamp { top: 22px; right: 10px; }
-  body.judge-mode .sheet-verdict { margin-top: 10px; }
+  html.judge-mode body { display: grid; grid-template-columns: minmax(340px, 410px) minmax(0, 1fr); align-items: start; }
+  html.judge-mode body > .bar, html.judge-mode body > .offline { grid-column: 1 / -1; }
+  html.judge-mode body .judge { grid-column: 1; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 18px 16px 24px 24px; }
+  html.judge-mode body .judge-title { font-size: 36px; }
+  html.judge-mode body .steps { grid-template-columns: 1fr; }
+  html.judge-mode body .meja { grid-column: 2; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); padding-left: 12px; }
+  html.judge-mode body .vf, html.judge-mode body .vf-controls, html.judge-mode body .deck-wrap { display: none; }
+  html.judge-mode body .slots { grid-template-columns: 1fr; }
+  html.judge-mode body .sheet { min-height: 0; }
+  html.judge-mode body .sheet-open { min-height: 150px; padding-right: 120px; }
+  html.judge-mode body .sheet-stamp { top: 22px; right: 10px; }
+  html.judge-mode body .sheet-verdict { margin-top: 10px; }
 }
 .step .deck-row { flex-wrap: nowrap; gap: 4px; }
 .step .deck-card { padding: 4px; }

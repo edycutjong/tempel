@@ -359,7 +359,7 @@ const sandboxCards = new Map(); // label → card
 async function judgeRail() {
   const rail = $("#judge");
   rail.hidden = false;
-  document.body.classList.add("judge-mode");
+  document.documentElement.classList.add("judge-mode");
   // Step 1: the timed stamp tour.
   const tour = $("#tour-cards");
   let t0 = null;
