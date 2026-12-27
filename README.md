@@ -2,7 +2,7 @@
   <h1>Tempel 🧾</h1>
   <p><em>An agent you can photocopy — a signed paper card that lets a stall with no website, no domain and no server join the open agentic web.</em></p>
 
-  <img src="docs/assets/readme-hero-animated.svg" alt="Tempel — A legible photocopy never scanned before passes five checks and gets the violet stamp; the seller runs no server." width="100%">
+  <img src="docs/assets/readme-hero-animated.svg" alt="Tempel — A simulated photocopy never scanned before passes five checks and gets the violet stamp; the seller runs no server." width="100%">
 
   <br/>
 
@@ -35,8 +35,8 @@ Screenshots from the end-to-end runs are in [`evidence/p1b/`](evidence/p1b) (for
 ### The Problem
 
 The open agentic web finds a peer by an HTTPS URL, so the directories we read (Gatehouse, Pinned) work from URLs that are already published. A food cart with a
-laminated sign and a QR sticker has no domain and is invisible to every agent. The sticker itself has no integrity either:
-swapping it silently redirects buyers. The sponsor spec leaves the binding open on purpose ("does not prescribe how a
+laminated sign and a QR sticker has no domain and cannot be reached by URL-based discovery. The sticker itself has no integrity either:
+swapping it silently redirects buyers. The sponsor spec leaves the binding open ("does not prescribe how a
 runtime obtains a missing binding", §3.3), and the reference runtime has no network-hash check (`site/runtime/engine.js:224` applies integrity only to coded tools).
 
 ### The Solution
@@ -91,7 +91,7 @@ flowchart LR
 | Runtime wiring | link slots bound to scanned cards, consent per stall, Service Worker pin | `site/js/runtime-wiring.js`, `site/sw.js` |
 | Default router | publisher-funded, capped, allow-listed `/api/llm` so a buyer needs no key; BYOK also works | `api/llm/`, `api/_caps.js` |
 | Revocation | signed list per issuer, replayed and badly signed lists rejected; a stale list never finalises an order | `api/trust/revocations`, `packages/paper-peer/src/revocation.js` |
-| Second-origin consumer | an independent site that checks cards through Tempel's bridge | `consumer/tetangga/` |
+| Second-origin consumer | a separate-origin site, also built by us: it verifies cards with its own copy of paper-peer, and its agent calls Tempel's `verify_card` over the bridge | `consumer/tetangga/` |
 | Hosting | Vercel; the sponsor runtime is vendored at a pinned commit | `vercel.json`, `site/runtime.lock` |
 
 ## 🏆 Open Agentic Web Integration
@@ -205,7 +205,7 @@ node packages/paper-peer/bin/paper-peer.mjs --help
 npm test                 # unit, golden, fuzz, trust paths, consumer
 npm run lint             # syntax + Trusted-Types-sink hygiene, no dependencies
 npm run e2e:pin          # Service Worker pin against the live origin
-npm run e2e:revoke       # live revoke and refusal
+npm run e2e:revoke       # live revoke and refusal (builder only: needs the issuer key)
 npm run e2e:consumer     # second-origin consumer
 npm run bench:payload    # QR payload sizes reproduce
 ```
@@ -218,11 +218,11 @@ npm run bench:payload    # QR payload sizes reproduce
 packages/paper-peer/   card format, verify, revocation, CLI (MIT)
 site/                  agentic site: pasar network, runtime wiring, scanner, /judge, /kartu
 api/                   capped default router, revocation list
-consumer/tetangga/     independent consumer site (second origin)
+consumer/tetangga/     second-origin consumer site (also built by us)
 mirrors/               issuer mirrors for the demo cards
 docs/                  SPEC.md (card spec), COMPARISON.md
 test/  e2e/  bench/    tests, end-to-end runs, measurements
-evidence/              raw outputs behind every number above
+evidence/              raw outputs behind the measurements above
 ```
 
 ## 🗺️ Roadmap
@@ -242,7 +242,7 @@ Landing page: https://tempel.edycu.dev/about · Pitch deck: https://tempel.edycu
 
 ## 📄 License
 
-Code: MIT ([`LICENSE`](LICENSE)). The card specification text in `docs/SPEC.md` is CC-BY-4.0.
+Code: MIT ([`LICENSE`](LICENSE)), except the vendored sponsor runtime and skill, which are Apache-2.0 ([`site/runtime/LICENSE.txt`](site/runtime/LICENSE.txt), [`vendor/agentify-website/LICENSE`](vendor/agentify-website/LICENSE)). The card specification text in `docs/SPEC.md` is CC-BY-4.0.
 
 ## 🙏 Acknowledgments
 

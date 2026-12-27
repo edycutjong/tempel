@@ -30,8 +30,8 @@ are not measured yet), and a sticker that only copies its look does not.
 | end | 64 | `sig` | ECDSA P-256 / SHA-256, raw `r‖s` (IEEE P1363), over `"tempel/card/v1\0"` ‖ bytes 0…end−1 |
 
 Without a URL the pointer is exactly **120 bytes**. Text forms (all decode to the same bytes):
-- printed URL: `HTTPS://TEMPEL.EDYCU.DEV/K/` + RFC 4648 base32 (upper case, unpadded) — QR alphanumeric mode, so a stock
-  camera opens the verifier with the card already in the URL. Any host is accepted for the bytes, and **a host other
+- printed URL: `HTTPS://TEMPEL.EDYCU.DEV/K/` + RFC 4648 base32 (upper case, unpadded) — QR alphanumeric mode, intended so that a
+  stock camera can open the verifier with the card already in the URL (not measured on iOS or Android yet). Any host is accepted for the bytes, and **a host other
   than the verifier's own is named to the user, never followed** (the signature decides, not the printed host);
 - `T1:` + RFC 9285 base45 — for CLIs, bridges and copy-paste.
 
