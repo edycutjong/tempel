@@ -44,10 +44,19 @@ body { margin: 0; font: 18px/1.5 var(--font-body); color: var(--ink); background
 .net[data-online="false"] { border-color: var(--revoked); color: var(--revoked); }
 .offline { margin: 0; padding: 10px 24px; background: var(--ink); color: var(--paper); font: 400 15px var(--font-data); }
 
+/* First screen: what this is, and the no-key way in */
+.intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; max-width: 1440px; margin: 0 auto; padding: 26px 24px 0; }
+.intro > div { flex: 1 1 480px; }
+.intro-title { margin: 0; font: 400 clamp(30px, 3.4vw, 46px)/1.04 var(--font-display); text-wrap: balance; }
+.intro-sub { margin: 10px 0 0; max-width: 66ch; font-size: 18px; }
+.intro-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.intro-cta .btn { text-decoration: none; }
+html.judge-mode .intro { display: none; }
+
 /* The desk */
 .meja { display: grid; grid-template-columns: 55fr 45fr; gap: 28px; padding: 24px; max-width: 1440px; margin: 0 auto; }
 .desk, .assistant { min-width: 0; }
-.vf { position: relative; aspect-ratio: 4 / 3; max-height: 440px; width: 100%; background: #2a2a27; border-radius: 4px; overflow: hidden; }
+.vf { position: relative; aspect-ratio: 4 / 3; max-height: 330px; width: 100%; background: #2a2a27; border-radius: 4px; overflow: hidden; }
 .vf video { width: 100%; height: 100%; object-fit: cover; display: none; }
 .vf.live video { display: block; }
 .vf.live .vf-empty { display: none; }
@@ -196,6 +205,7 @@ textarea, input[type="text"] { width: 100%; font: 400 15px var(--font-data); pad
 @media (max-width: 599px) {
   body { font-size: 17px; }
   .bar { padding: 12px 14px; } .wordmark { font-size: 28px; } .bar-tag { display: none; }
+  .intro { padding: 18px 14px 0; } .intro > div { flex-basis: 100%; } .intro-sub { font-size: 17px; } .vf:not(.live) { aspect-ratio: auto; height: 190px; }
   .meja { padding: 14px; gap: 18px; } .judge { padding: 14px 14px 0; } .judge-title { font-size: 34px; }
   .vf { aspect-ratio: 3 / 4; max-height: 62vh; }
   .slots { grid-template-columns: repeat(3, 78vw); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }

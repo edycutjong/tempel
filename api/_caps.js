@@ -11,7 +11,9 @@
 import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const MODELS = ["google/gemini-3.7-flash"]; // allow-list; first = default
-export const MAX_TOKENS = 800;
+// Reply limit per call. It also counts the model's hidden reasoning: at 800, 3 of 6 measured runs spent it all on
+// reasoning and came back blank (evidence/eval-one-turn-before.json).
+export const MAX_TOKENS = 3000;
 export const MAX_BODY = 64 * 1024;
 export const MAX_TOOLS = 12;
 export const MAX_MESSAGES = 80;

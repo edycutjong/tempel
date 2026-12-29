@@ -161,6 +161,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 
 | Check | Result | Evidence |
 |---|---|---|
+| One request, finished in one turn (real model) | 12 of 12 runs (3 of 6 before the reply-limit fix) | `evidence/eval-one-turn-after.json`, `evidence/eval-one-turn-before.json` |
 | Unit, golden, fuzz and trust-path tests | **155 tests, 0 failures** (`npm test`, run on HEAD) | `test/`, `packages/paper-peer/test/`, `consumer/tetangga/tests/` |
 | Core end-to-end (judge tour, mirror 404 → bundle path, offline via SW, 3-stall compose, mid-session revoke) | **26 / 26** on Chromium, scripted model | `evidence/p1b-e2e.json` |
 | Core end-to-end on WebKit | **11 / 12** on the sections that ran (the compose/revoke/send section and A8 were skipped under WebKit); the failing check is the offline reload | `evidence/p1b-e2e-webkit.json` |
@@ -201,7 +202,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 2. **No printer, copier or phone has been measured yet.** The decode matrix is a simulation; real print / photocopy / stock-camera
    results are not in `evidence/`.
 3. **Firefox and Safari are not verified by hand.** WebKit automation passes 11 of 12 on the sections that ran (offline reload fails; two sections skipped); Firefox was not tested.
-4. **The end-to-end suites use a scripted model.** They prove the wiring, not model behaviour. Real-model evidence is two live default-router runs (Chromium, WebKit), three single-run Otari smoke tests (Gemini 3.7 Flash, Qwen 3.8 Flash, DeepSeek V4.1 Flash) and one live-peer run (`evidence/otari-*`); there is no repeated evaluation yet.
+4. **The end-to-end suites use a scripted model.** They prove the wiring, not model behaviour. Real-model evidence is two live default-router runs (Chromium, WebKit), three single-run Otari smoke tests (Gemini 3.7 Flash, Qwen 3.8 Flash, DeepSeek V4.1 Flash) and one live-peer run (`evidence/otari-*`). One request (a basket plus a question for the stall) was repeated: 12 of 12 runs finished in one turn after we raised the proxy's reply limit from 800 to 3000 tokens, 3 of 6 before (`evidence/eval-one-turn-*.json`; same runtime and model, a local copy of the proxy's rules, one English prompt). Other requests have no repeated evaluation.
 5. **The default router's cap is best-effort.** A live probe admitted 62 calls against a cap of 60 (`evidence/router-cap-probe.json`); the hard ceiling is the key's own spend limit.
 6. **Both pinned issuers are operated by the builder.** The format supports other issuers (imported key plus list), but there is no independent issuer yet. The pilot issuer is planned for real sellers who consent; as of 2026-12-27 no real seller has been recruited and no pilot card exists.
 7. **A camera app follows whatever host is printed.** The signature runs only when a card is scanned inside Tempel; the printed host is also shown in words.
@@ -294,7 +295,8 @@ evidence/              raw outputs behind the measurements above
 - [x] Capped default router, second-origin consumer, `verify_card` on the action bridge
 - [ ] Real print / copier / stock-camera measurements
 - [ ] Real sellers and an issuer who is not the builder
-- [ ] Repeated model evaluation on the default router
+- [x] Repeated model evaluation of one request (`scripts/eval-one-turn.mjs`)
+- [ ] Repeated evaluation of the other requests, on the live default router
 - [ ] Publish `paper-peer` to npm
 
 ## 📽️ Demo Materials

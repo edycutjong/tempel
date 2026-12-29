@@ -3,9 +3,9 @@
   "skipped": [],
   "webkit_screenshot_style_noise": 0,
   "base": "http://localhost:8194",
-  "run_at": "2026-12-05T18:45:21.300Z",
+  "run_at": "2026-12-29T13:37:42.732Z",
   "model": "SCRIPTED (Playwright fulfils the Otari endpoint; no model was called)",
-  "pickup": "2026-12-06T19:00",
+  "pickup": "2026-12-30T19:00",
   "passed": 26,
   "failed": 0,
   "checks": [
@@ -21,7 +21,7 @@
     {
       "id": "S1 every deck image decodes BOTH codes with jsQR only and lands in its documented state",
       "ok": true,
-      "detail": "C1:verified:268ms C2:verified:165ms C3:verified:165ms C2V:verified:138ms C1NM:verified:232ms C1COPY:verified:448ms F1:unknown_issuer:139ms F2:forged:216ms F3:expired:135ms F4:verified:121ms C4:revoked:135ms"
+      "detail": "C1:verified:249ms C2:verified:141ms C3:verified:136ms C2V:verified:148ms C1NM:verified:229ms C1COPY:verified:464ms F1:unknown_issuer:140ms F2:forged:216ms F3:expired:137ms F4:verified:123ms C4:revoked:142ms"
     },
     {
       "id": "S1 no CSP / Trusted Types violation",
@@ -46,7 +46,7 @@
     {
       "id": "S3 offline (context.setOffline): app shell from the SW; the simulated photocopy C1COPY, never scanned before, verifies from paper",
       "ok": true,
-      "detail": "70 network requests aborted; page + runtime + card verified from the SW cache and paper"
+      "detail": "72 network requests aborted; page + runtime + card verified from the SW cache and paper"
     },
     {
       "id": "S3 offline: revocation from the SW's offline copy, labelled; ordering refused (needs a connection)",
@@ -73,7 +73,7 @@
     {
       "id": "S4 A9 revoked mid-session: slot dropped from the runtime; the next lapak_2 call is refused with the issuer's reason (not 'did not link')",
       "ok": true,
-      "detail": "PASAR-AGAIN: Error from tool 'lapak_2': Refused by Tempel: card 7d4a653c171ddf82 (slot 2) is DICABUT (revoked) by Judge sandbox issuer (this tab only): \"seller moved — card withdrawn\". Do not use this stall; re-plan with"
+      "detail": "PASAR-AGAIN: Error from tool 'lapak_2': Refused by Tempel: card 23db3115f2baf1e1 (slot 2) is DICABUT (revoked) by Judge sandbox issuer (this tab only): \"seller moved — card withdrawn\". Do not use this stall; re-plan with"
     },
     {
       "id": "S4 send_order review dialog carries the card's own number, the code-built text and the print date",
@@ -125,43 +125,43 @@
       "C1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 268,
+        "ms": 249,
         "state": "verified"
       },
       "C2": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 165,
+        "ms": 141,
         "state": "verified"
       },
       "C3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 165,
+        "ms": 136,
         "state": "verified"
       },
       "C2V": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 138,
+        "ms": 148,
         "state": "verified"
       },
       "C1NM": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 232,
+        "ms": 229,
         "state": "verified"
       },
       "C1COPY": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 448,
+        "ms": 464,
         "state": "verified"
       },
       "F1": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 139,
+        "ms": 140,
         "state": "unknown_issuer"
       },
       "F2": {
@@ -173,23 +173,23 @@
       "F3": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 135,
+        "ms": 137,
         "state": "expired"
       },
       "F4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 121,
+        "ms": 123,
         "state": "verified"
       },
       "C4": {
         "n": 2,
         "engine": "jsQR",
-        "ms": 135,
+        "ms": 142,
         "state": "revoked"
       }
     },
-    "tourMs": 1167,
+    "tourMs": 1109,
     "offline": {
       "state": "verified",
       "src": "paper",
@@ -198,7 +198,7 @@
       "reason": "offline: the revocation list is an offline copy — ordering needs a connection",
       "banner": true,
       "online": false,
-      "networkRequestsAborted": 70
+      "networkRequestsAborted": 72
     },
     "routerCalls": [
       "pasar",

@@ -1,0 +1,510 @@
+{
+ "ran_at": "2026-12-29T13:29:57.238Z",
+ "label": "before",
+ "how": "real runtime and model; local copy of the proxy's body rules, no visitor caps; not the live proxy",
+ "max_tokens_rule": 800,
+ "prompt": "Plan a basket: dinner for 4 tonight, nasi uduk, satay and drinks, under Rp150.000, pickup at 7 pm, only from the cards I scanned. Also ask the satay stall if the peanut sauce can come separately.",
+ "runs": 6,
+ "passed": 3,
+ "runs_with_a_cut_off_call": 3,
+ "rows": [
+  {
+   "run": 1,
+   "pass": true,
+   "basket_ok": true,
+   "stall_asked": true,
+   "sauce_answered": true,
+   "reply_nonempty": true,
+   "total_idr": 114000,
+   "consents": 1,
+   "ms": 22732,
+   "model_calls": 8,
+   "cut_off_calls": 0,
+   "calls": [
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_cards_in_hand"
+     ],
+     "completion_tokens": 14,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_card_offer",
+      "website_card_offer",
+      "website_card_offer",
+      "lapak_2"
+     ],
+     "completion_tokens": 75,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "stall",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 113,
+     "tools": [],
+     "completion_tokens": 28,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "kasir"
+     ],
+     "completion_tokens": 85,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "kasir",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_cards_in_hand"
+     ],
+     "completion_tokens": 14,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "kasir",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_plan_basket"
+     ],
+     "completion_tokens": 102,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "kasir",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 637,
+     "tools": [],
+     "completion_tokens": 317,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 1127,
+     "tools": [],
+     "completion_tokens": 480,
+     "reasoning_tokens": null
+    }
+   ],
+   "reply": "### Basket Plan for 4 People\n\nHere is a proposed dinner basket for 4 people scheduled for pickup at **19:00 WIB**:\n\n| Stall | Item | Qty | Price (Printed) | Subtotal |\n| :--- | :--- | :---: | :---: | :---: |\n| **Nasi Uduk Bu Sari** (Slot 1) | Nasi uduk biasa (`nu`) | 4 | Rp12.000 | Rp48.000 |\n| **Sate Ayam Pak Darto** (Slot 2) | Sate ayam 10 tusuk (`sa10`) | 2 | Rp25.000 | Rp50.000 |\n| **Es Teh & Gorengan Mbak Lia** (Slot 3) | Es teh manis (`et`) | 4 | Rp4.000 | Rp16.000 |\n\n- **Grand Total:** Rp114.000  \n- **Budget:** Rp150.000 (Within budget)  \n- **Prices as of:** 2026-12-05\n\n---\n\n### Satay Stall Peanut Sauce Policy\nAccording to [Sate Ayam Pak Darto](https://tempel.edycu.dev/K/AEFFUQX2HLBKA",
+   "error": null
+  },
+  {
+   "run": 2,
+   "pass": true,
+   "basket_ok": true,
+   "stall_asked": true,
+   "sauce_answered": true,
+   "reply_nonempty": true,
+   "total_idr": 114000,
+   "consents": 1,
+   "ms": 22281,
+   "model_calls": 7,
+   "cut_off_calls": 0,
+   "calls": [
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_cards_in_hand"
+     ],
+     "completion_tokens": 14,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_card_offer",
+      "website_card_offer",
+      "website_card_offer",
+      "lapak_2"
+     ],
+     "completion_tokens": 76,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "stall",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 113,
+     "tools": [],
+     "completion_tokens": 28,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "kasir"
+     ],
+     "completion_tokens": 87,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "kasir",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_plan_basket"
+     ],
+     "completion_tokens": 220,
+     "reasoning_tokens": 118
+    },
+    {
+     "agent": "kasir",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 604,
+     "tools": [],
+     "completion_tokens": 314,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 1170,
+     "tools": [],
+     "completion_tokens": 486,
+     "reasoning_tokens": null
+    }
+   ],
+   "reply": "### Basket Plan for 4 People (Pickup: 19:00 WIB)\n\nHere is a proposed basket using your scanned, verified stall cards that fits within your Rp150.000 budget:\n\n| Stall | Item | Qty | Price (IDR) | Subtotal (IDR) |\n| :--- | :--- | :---: | :---: | :---: |\n| **Nasi Uduk Bu Sari** (Slot 1) | Nasi uduk biasa (`nu`) | 4 | Rp12.000 | Rp48.000 |\n| **Sate Ayam Pak Darto** (Slot 2) | Sate ayam 10 tusuk (`sa10`) | 2 (20 sticks) | Rp25.000 | Rp50.000 |\n| **Es Teh & Gorengan Mbak Lia** (Slot 3) | Es teh manis (`et`) | 4 | Rp4.000 | Rp16.000 |\n\n- **Total**: **Rp114.000** (Within budget of Rp150.000)\n- *Prices as printed on cards as of 2026-12-05.*\n\n---\n\n### Satay Stall Inquiry (Sate Ayam Pak Darto)\n- **Pean",
+   "error": null
+  },
+  {
+   "run": 3,
+   "pass": false,
+   "basket_ok": false,
+   "stall_asked": true,
+   "sauce_answered": false,
+   "reply_nonempty": false,
+   "total_idr": null,
+   "consents": 1,
+   "ms": 15519,
+   "model_calls": 4,
+   "cut_off_calls": 1,
+   "calls": [
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_cards_in_hand"
+     ],
+     "completion_tokens": 116,
+     "reasoning_tokens": 102
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_card_offer",
+      "website_card_offer",
+      "website_card_offer",
+      "lapak_2"
+     ],
+     "completion_tokens": 208,
+     "reasoning_tokens": 132
+    },
+    {
+     "agent": "stall",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 105,
+     "tools": [],
+     "completion_tokens": 88,
+     "reasoning_tokens": 63
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "length",
+     "text_chars": 0,
+     "tools": [],
+     "completion_tokens": 764,
+     "reasoning_tokens": 764
+    }
+   ],
+   "reply": "",
+   "error": null
+  },
+  {
+   "run": 4,
+   "pass": false,
+   "basket_ok": false,
+   "stall_asked": true,
+   "sauce_answered": false,
+   "reply_nonempty": false,
+   "total_idr": null,
+   "consents": 1,
+   "ms": 15134,
+   "model_calls": 4,
+   "cut_off_calls": 1,
+   "calls": [
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_cards_in_hand"
+     ],
+     "completion_tokens": 133,
+     "reasoning_tokens": 119
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_card_offer",
+      "website_card_offer",
+      "website_card_offer",
+      "lapak_2"
+     ],
+     "completion_tokens": 257,
+     "reasoning_tokens": 185
+    },
+    {
+     "agent": "stall",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 117,
+     "tools": [],
+     "completion_tokens": 28,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "length",
+     "text_chars": 0,
+     "tools": [],
+     "completion_tokens": 768,
+     "reasoning_tokens": 768
+    }
+   ],
+   "reply": "",
+   "error": null
+  },
+  {
+   "run": 5,
+   "pass": true,
+   "basket_ok": true,
+   "stall_asked": true,
+   "sauce_answered": true,
+   "reply_nonempty": true,
+   "total_idr": 114000,
+   "consents": 1,
+   "ms": 20049,
+   "model_calls": 7,
+   "cut_off_calls": 0,
+   "calls": [
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_cards_in_hand"
+     ],
+     "completion_tokens": 14,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_card_offer",
+      "website_card_offer",
+      "website_card_offer",
+      "lapak_2"
+     ],
+     "completion_tokens": 76,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "stall",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 113,
+     "tools": [],
+     "completion_tokens": 28,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "kasir"
+     ],
+     "completion_tokens": 79,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "kasir",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_plan_basket"
+     ],
+     "completion_tokens": 218,
+     "reasoning_tokens": 116
+    },
+    {
+     "agent": "kasir",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 469,
+     "tools": [],
+     "completion_tokens": 228,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 993,
+     "tools": [],
+     "completion_tokens": 429,
+     "reasoning_tokens": null
+    }
+   ],
+   "reply": "### Basket Plan for 4 People (Pickup: Tonight at 19:00 WIB)\n\n| Stall | Item | Qty | Unit Price | Subtotal |\n| :--- | :--- | :---: | :---: | :---: |\n| **Nasi Uduk Bu Sari** (Slot 1) | Nasi uduk biasa | 4 | Rp12.000 | Rp48.000 |\n| **Sate Ayam Pak Darto** (Slot 2) | Sate ayam (10 tusuk) | 2 (20 tusuk) | Rp25.000 | Rp50.000 |\n| **Es Teh & Gorengan Mbak Lia** (Slot 3) | Es teh manis | 4 | Rp4.000 | Rp16.000 |\n\n* **Grand Total:** **Rp114.000** (Within your Rp150.000 budget)\n* *Prices as printed on cards: 2026-12-05*\n\n---\n\n### Satay Peanut Sauce Inquiry\nAccording to [Sate Ayam Pak Darto](https://tempel.edycu.dev/K/AEFFUQX2HLBKAAAAAAAAAATLCLYZA3AAH6IAAD3UWKJQW3IVFVYUZCYXGCQBDJ2JZ4DTHVWGMD2RJUGPBWSVL",
+   "error": null
+  },
+  {
+   "run": 6,
+   "pass": false,
+   "basket_ok": false,
+   "stall_asked": true,
+   "sauce_answered": false,
+   "reply_nonempty": false,
+   "total_idr": null,
+   "consents": 1,
+   "ms": 16704,
+   "model_calls": 4,
+   "cut_off_calls": 1,
+   "calls": [
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_cards_in_hand"
+     ],
+     "completion_tokens": 105,
+     "reasoning_tokens": 91
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "tool_calls",
+     "text_chars": 0,
+     "tools": [
+      "website_card_offer",
+      "website_card_offer",
+      "website_card_offer",
+      "lapak_2"
+     ],
+     "completion_tokens": 232,
+     "reasoning_tokens": 158
+    },
+    {
+     "agent": "stall",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "stop",
+     "text_chars": 115,
+     "tools": [],
+     "completion_tokens": 28,
+     "reasoning_tokens": null
+    },
+    {
+     "agent": "pasar",
+     "status": 200,
+     "max_tokens": 800,
+     "finish": "length",
+     "text_chars": 0,
+     "tools": [],
+     "completion_tokens": 767,
+     "reasoning_tokens": 767
+    }
+   ],
+   "reply": "",
+   "error": null
+  }
+ ]
+}

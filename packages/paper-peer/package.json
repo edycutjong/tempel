@@ -4,7 +4,35 @@
   "description": "Signed paper agent cards: a printed QR that verifies offline and materialises an open-agentic-web peer network.",
   "type": "module",
   "license": "MIT",
-  "exports": { ".": "./src/index.js" },
-  "bin": { "paper-peer": "./bin/paper-peer.mjs" },
-  "engines": { "node": ">=22" }
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "paper-peer": "bin/paper-peer.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "agentic-web",
+    "qr-code",
+    "signed",
+    "ecdsa",
+    "verifiable",
+    "offline",
+    "agent"
+  ],
+  "homepage": "https://tempel.edycu.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edycutjong/tempel.git",
+    "directory": "packages/paper-peer"
+  },
+  "author": "Edy Cu"
 }

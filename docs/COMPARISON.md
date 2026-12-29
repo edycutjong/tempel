@@ -31,6 +31,9 @@ single-page app from its list row alone can miss features. If a cell is wrong, t
 - No real seller, no issuer other than the builder, no measured printer / copier / phone results (README, "Honest limits").
 - The field has a crowded trust and verification lane. The list grew from 51 sites (2026-12-01) to 358 (2026-12-27); 83 of the 358 descriptions use a signing,
   trust, pinning or conformance word (a keyword count, not a review of each site). We found no other printed or offline seller card in a keyword search of those rows; one we missed may exist.
+  Re-checked 2026-12-29 (407 rows): still no other seller card, but two entries come close. [Patok](https://github.com/Faiz-abdurrachman/patok-agentic-web) makes an offline
+  QR claim card that needs no domain and can be revoked; it carries a SHA-256 digest of a farm-lot claim, not a signature (its code lists signatures as queued for v2) and not a
+  seller's agent. MetroPass describes scannable QR vouchers with ECDSA P-256 receipts (read from its list entry only).
   The difference we rely on is paper. Signatures and revocation exist elsewhere on the list (Chit has both).
 - Why not give the stall a free website? For a seller who will keep one running, a site is better: it can change prices and needs no issuer. But the buyer
   still reaches it through a link or sticker at the stall, and nothing on that sticker shows who put it there. Tempel's card can be checked, if the buyer scans it inside
