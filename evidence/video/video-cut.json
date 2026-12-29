@@ -5,7 +5,7 @@
   "length_s": 117.6,
   "frame": "1920x1080, 30 fps",
   "transitions": "0.4 s wipe at every scene junction except S01→S02 (one continuous render)",
-  "voice": "none in the picture lock; the entrant records the narration in their own voice (no AI voice)"
+  "voice": "none in the picture lock; the published video's narration is an AI-generated voice reading the entrant's script"
  },
  "rules": [
   "no segment runs slower than real time",

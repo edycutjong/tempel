@@ -8,6 +8,7 @@
   <br/>
 
   [![Live Demo](https://img.shields.io/badge/🚀_Live-Demo-06b6d4?style=for-the-badge)](https://tempel.edycu.dev)
+  [![Demo Video](https://img.shields.io/badge/🎬_Demo-Video-e11d48?style=for-the-badge)](https://youtu.be/EIAbZ1BS0PE)
   [![Stamp Tour](https://img.shields.io/badge/🧾_Stamp-Tour_(no_key)-f59e0b?style=for-the-badge)](https://tempel.edycu.dev/judge)
   [![Pitch Deck](https://img.shields.io/badge/📊_Pitch-Deck-0f766e?style=for-the-badge)](https://tempel.edycu.dev/pitch)
   [![Card Spec](https://img.shields.io/badge/📄_Card-Spec-8b5cf6?style=for-the-badge)](docs/SPEC.md)
@@ -299,7 +300,8 @@ evidence/              raw outputs behind the measurements above
 ## 📽️ Demo Materials
 
 Live site: https://tempel.edycu.dev · Stamp tour (no key): https://tempel.edycu.dev/judge · Card spec: [`docs/SPEC.md`](docs/SPEC.md).
-Landing page: https://tempel.edycu.dev/about · Pitch deck: https://tempel.edycu.dev/pitch (slide 4 verifies six sheets live in the browser). The demo video is not linked yet.
+Landing page: https://tempel.edycu.dev/about · Pitch deck: https://tempel.edycu.dev/pitch (slide 4 verifies six sheets live in the browser). 
+Demo video (1:58, simulated photocopy, AI-generated narration): https://youtu.be/EIAbZ1BS0PE
 
 ## 📄 License
 
