@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/icon.svg" alt="Tempel icon" width="144">
+  <img src="docs/assets/icon-animated.svg" alt="Tempel icon" width="144">
   <h1>Tempel 🧾</h1>
   <p><em>An agent you can photocopy — a signed paper card that lets a stall with no website, no domain and no server join the open agentic web.</em></p>
 
