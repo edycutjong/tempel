@@ -162,7 +162,7 @@ Full table with sources and what we did **not** verify: [`docs/COMPARISON.md`](d
 | Check | Result | Evidence |
 |---|---|---|
 | One request, finished in one turn (real model) | 12 of 12 runs (3 of 6 before the reply-limit fix) | `evidence/eval-one-turn-after.json`, `evidence/eval-one-turn-before.json` |
-| Unit, golden, fuzz and trust-path tests | **155 tests, 0 failures** (`npm test`, run on HEAD) | `test/`, `packages/paper-peer/test/`, `consumer/tetangga/tests/` |
+| Unit, golden, fuzz and trust-path tests | **157 tests, 0 failures** (`npm test`, run on HEAD) | `test/`, `packages/paper-peer/test/`, `consumer/tetangga/tests/` |
 | Core end-to-end (judge tour, mirror 404 → bundle path, offline via SW, 3-stall compose, mid-session revoke) | **26 / 26** on Chromium, scripted model | `evidence/p1b-e2e.json` |
 | Core end-to-end on WebKit | **11 / 12** on the sections that ran (the compose/revoke/send section and A8 were skipped under WebKit); the failing check is the offline reload | `evidence/p1b-e2e-webkit.json` |
 | Sponsor conformance (`check_partner`, both directions) | exit 0 | `evidence/conformance.txt`, `evidence/consumer-conformance.txt` |
@@ -226,7 +226,7 @@ Node 22 or newer. No key is needed for the stamp tour or the tests.
 ```bash
 git clone https://github.com/edycutjong/tempel.git && cd tempel
 npm ci
-npm test                 # 155 tests
+npm test                 # 157 tests
 npm run check:network    # sponsor conformance of the network and manifest
 npm run serve            # http://localhost:8080
 ```
@@ -254,7 +254,7 @@ flowchart LR
 
 | Stage | What must pass |
 |---|---|
-| 1 · Quality | lint and 155 tests, on Node 22 and 24 |
+| 1 · Quality | lint and 157 tests, on Node 22 and 24 |
 | 2 · Security | gitleaks over the full history; `npm audit` on production dependencies |
 | 3 · Build and conformance | the sponsor's `build_network.mjs --check` for both sites; offline file list up to date; QR payload sizes reproduce |
 | 4 · End-to-end | core flow in Chromium with a scripted model; the card sheet at the form's limits |

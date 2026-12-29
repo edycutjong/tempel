@@ -1,0 +1,16 @@
+{
+  "ran_at": "2026-12-29T13:47:38.856Z",
+  "take": "4",
+  "why": "no WhatsApp review dialog after the send request",
+  "consents": [
+    "Ask Sate Ayam Pak Darto (DEMO)'s own agent?\nCard\nc2a0000000000002 (slot 2)\nIssuer\nTempel Demo Issuer (operated by the builder)\nRuns\nfrom the verified card's own bytes, pinned in this browser\n“Bisa minta bumbu kacang dipisah?”\nAllow once\nAllow this card for this visit\nDecline"
+  ],
+  "transcript": [
+    "Scan up to 3 stall cards. I read only cards that verified: what they sell, prices as printed, hours — and I total a basket for your budget, which you can send to each stall on WhatsApp.",
+    "Ask Sate Ayam Pak Darto (DEMO)'s own agent?\nCard\nc2a0000000000002 (slot 2)\nIssuer\nTempel Demo Issuer (operated by the builder)\nRuns\nfrom the verified card's own bytes, pinned in this browser\n“Bisa minta bumbu kacang dipisah?”\n✓ Allowed once",
+    "Basket Plan for 4 People (Pickup at 19:00 WIB)\n\nHere is a meal plan within your Rp150.000 budget:\n\nStall\tItem\tQty\tUnit Price\tSubtotal\nNasi Uduk Bu Sari (Slot 1)\tNasi uduk biasa (nu)\t4\tRp12.000\tRp48.000\nSate Ayam Pak Darto (Slot 2)\tSate ayam 10 tusuk (sa10)\t3\tRp25.000\tRp75.000\nEs Teh & Gorengan Mbak Lia (Slot 3)\tEs teh manis (et)\t4\tRp4.000\tRp16.000\nGrand Total\t\t\t\tRp139.000\nBudget: Rp150.000\nWithin Budget: Yes (Savings: Rp11.000)\nPrices as printed: 2026-12-05\nSatay Stall Policy: Peanut Sauce\n\nAccording to Sate Ayam Pak Darto:\n> Yes, peanut sauce can be served separately on request (\"Bumbu kacang terpisah kalau diminta\").\n\nLet me know if you would like to proceed with preparing the WhatsApp orders for any of these stalls!",
+    "The order could not be prepared because the requested pickup time (19:00 WIB) is already in the past (current time is 20:44 WIB, Tuesday, 2026-12-29).\n\nPlease let me know an updated pickup time (e.g. later tonight or for tomorrow) so I can prepare the WhatsApp order for Nasi Uduk Bu Sari."
+  ],
+  "llm_requests": 51,
+  "log": []
+}

@@ -1,5 +1,5 @@
 {
- "version": "70638276099e",
+ "version": "a46254697620",
  "files": [
   "/",
   "/kartu",
@@ -19,6 +19,7 @@
   "/icon.svg",
   "/index.html",
   "/js/app.js",
+  "/js/chat-links.js",
   "/js/kartu.js",
   "/js/market.js",
   "/js/mode.js",

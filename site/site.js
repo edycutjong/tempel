@@ -6,6 +6,7 @@
 // wrapper, Service Worker pin gate) installed right after boot.
 import { App } from "./js/app.js";
 import { ensureServiceWorker, wireEngine } from "./js/runtime-wiring.js";
+import { watchCardLinks } from "./js/chat-links.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -45,6 +46,7 @@ export class AssistantMount {
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
+      watchCardLinks(document.querySelector("#agent-app"));
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
