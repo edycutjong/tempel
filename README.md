@@ -8,11 +8,13 @@
   <br/>
 
   [![Live Demo](https://img.shields.io/badge/🚀_Live-Demo-06b6d4?style=for-the-badge)](https://tempel.edycu.dev)
-  [![Demo Video](https://img.shields.io/badge/🎬_Demo-Video-e11d48?style=for-the-badge)](https://youtu.be/w_ryeGduPaw)
+  [![Demo video on YouTube](https://img.shields.io/badge/YouTube-Demo_Video-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/w_ryeGduPaw)
   [![Stamp Tour](https://img.shields.io/badge/🧾_Stamp-Tour_(no_key)-f59e0b?style=for-the-badge)](https://tempel.edycu.dev/judge)
   [![Pitch Deck](https://img.shields.io/badge/📊_Pitch-Deck-0f766e?style=for-the-badge)](https://tempel.edycu.dev/pitch)
   [![Card Spec](https://img.shields.io/badge/📄_Card-Spec-8b5cf6?style=for-the-badge)](docs/SPEC.md)
-  [![Built for the Open Agentic Web Challenge](https://img.shields.io/badge/Devpost-Open_Agentic_Web-003e54?style=for-the-badge)](https://cognizant-agenticweb.devpost.com/)
+  [![Tempel on Devpost, Open Agentic Web Challenge](https://img.shields.io/badge/Devpost-Open_Agentic_Web-003E54?style=for-the-badge&logo=devpost&logoColor=white)](https://devpost.com/software/tempel-an-agent-you-can-photocopy)
+  [![Article on dev.to](https://img.shields.io/badge/dev.to-Read_the_Story-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white)](https://dev.to/edycutjong/a-food-cart-has-no-website-so-i-put-its-ai-agent-on-a-piece-of-paper-3cdo)
+  [![Post on X](https://img.shields.io/badge/Post-See_the_Clip-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/edycutjong/status/2137938935452164605)
 
   <br/>
 
