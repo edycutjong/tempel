@@ -3,8 +3,10 @@
 Sign, verify and revoke paper agent cards: a printed QR code that carries a seller's agent, checkable offline.
 Zero dependencies (WebCrypto and `CompressionStream`). Node 22 or newer, or a current browser.
 
+Not on npm yet. Install it from a clone of this repository:
+
 ```sh
-npm install paper-peer
+npm install ./packages/paper-peer
 npx paper-peer inspect "<text of the small QR>"
 npx paper-peer verify "<text of the small QR>" --bundle "<text of the large QR>" --tempel
 ```
